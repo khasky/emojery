@@ -225,10 +225,12 @@ test("aria structure: auth provider step", async () => {
         - listitem: /What's not/
         - listitem: /political or religious/
       - checkbox /I accept the Terms of Use/
-      - link "Terms of Use"
-      - link "Privacy Policy"
+      - paragraph:
+        - link "Terms of Use"
+        - link "Privacy Policy"
       - checkbox /I agree that every reaction I make is published/
-      - link /What's public/
+      - paragraph:
+        - link /What's public/
   `);
   await page.close();
 });
