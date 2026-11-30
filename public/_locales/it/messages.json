@@ -394,7 +394,7 @@
     "message": "Accedi per reagire"
   },
   "authSignInTagline": {
-    "message": "Accedi con un account che hai già, usando uno dei servizi qui sotto."
+    "message": "Tutto ciò con cui reagisci è pubblico e permanente: viene mostrato sotto un ID che non è il tuo nome. Il tuo nome, la tua email e il tuo IP non vengono mai mostrati. Gli archivi possono conservarne copie."
   },
   "authProviderBtn": {
     "message": "Continua con $PROVIDER$",
@@ -449,23 +449,8 @@
   "authRetryBtn": {
     "message": "Riprova"
   },
-  "authFactPublic": {
-    "message": "Cosa è pubblico: le tue reazioni, sotto uno pseudonimo — per sempre; archivi indipendenti possono conservarne copie anche dopo che avremo eliminato le nostre."
-  },
-  "authFactNotPublic": {
-    "message": "Cosa non lo è: il tuo nome, la tua email, il tuo IP."
-  },
-  "authFactSensitive": {
-    "message": "Le reazioni a post politici o religiosi possono rivelare le tue opinioni."
-  },
-  "authPersonalOnly": {
-    "message": "Gli account di lavoro o della scuola non sono supportati — usa un account Google o Microsoft personale."
-  },
-  "authSeparateAccounts": {
-    "message": "Accedere con un altro provider crea un account separato, con le sue reazioni e la sua cronologia."
-  },
   "authAgreeTerms": {
-    "message": "Accetto i Termini di utilizzo e confermo di avere almeno 16 anni."
+    "message": "Accetto i Termini di utilizzo e ho almeno 16 anni."
   },
   "authTermsLinkLabel": {
     "message": "Termini di utilizzo"
@@ -474,16 +459,7 @@
     "message": "Informativa sulla privacy"
   },
   "authAgreePublicLog": {
-    "message": "Acconsento a che ogni mia reazione sia pubblicata per chiunque, per sempre, nel registro pubblico di Emojery sotto il mio pseudonimo — comprese le reazioni che possono rivelare le mie opinioni politiche, religiose o di altro tipo, o la mia salute."
-  },
-  "authWhatIsPublicLink": {
-    "message": "Cosa è pubblico →"
-  },
-  "authObjectAnyTime": {
-    "message": "Puoi opporti in qualsiasi momento all'uso dei tuoi dati per il registro pubblico e la lotta agli abusi — vedi Informativa sulla privacy › I tuoi diritti. Eliminare l'account è la via più rapida."
-  },
-  "authDeletionNote": {
-    "message": "Se elimini l'account, togliamo le tue reazioni dai conteggi; le voci già pubblicate restano nel registro sotto il tuo pseudonimo."
+    "message": "Acconsento a che tutte le mie reazioni siano pubblicate, visibili a chiunque, per sempre, sotto il mio ID — anche quelle che possono rivelare le mie idee politiche, la mia religione o la mia salute."
   },
   "authDoneTitle": {
     "message": "Hai effettuato l'accesso"

@@ -394,7 +394,7 @@
     "message": "Log ind for at reagere"
   },
   "authSignInTagline": {
-    "message": "Log ind med en konto, du allerede har, via en af tjenesterne nedenfor."
+    "message": "Alt, du reagerer med, er offentligt og permanent — vist under et ID, der ikke er dit navn. Dit navn, din e-mail og din IP vises aldrig. Arkiver kan beholde kopier."
   },
   "authProviderBtn": {
     "message": "Fortsæt med $PROVIDER$",
@@ -449,23 +449,8 @@
   "authRetryBtn": {
     "message": "Prøv igen"
   },
-  "authFactPublic": {
-    "message": "Det er offentligt: dine reaktioner, under et pseudonym — permanent; uafhængige arkiver kan beholde kopier, selv efter vi har slettet vores."
-  },
-  "authFactNotPublic": {
-    "message": "Det er ikke offentligt: dit navn, din e-mail, din IP."
-  },
-  "authFactSensitive": {
-    "message": "Reaktioner på politiske eller religiøse opslag kan afsløre dine holdninger."
-  },
-  "authPersonalOnly": {
-    "message": "Arbejds- og skolekonti understøttes ikke — brug en personlig Google- eller Microsoft-konto."
-  },
-  "authSeparateAccounts": {
-    "message": "Logger du ind med en anden udbyder, oprettes en separat konto med sine egne reaktioner og sin egen historik."
-  },
   "authAgreeTerms": {
-    "message": "Jeg accepterer Brugsvilkårene og bekræfter, at jeg er 16 år eller ældre."
+    "message": "Jeg accepterer Brugsvilkårene og er 16 år eller ældre."
   },
   "authTermsLinkLabel": {
     "message": "Brugsvilkår"
@@ -474,16 +459,7 @@
     "message": "Privatlivspolitik"
   },
   "authAgreePublicLog": {
-    "message": "Jeg accepterer, at hver reaktion, jeg giver, offentliggøres for alle, permanent, i Emojerys offentlige log under mit pseudonym — også reaktioner, der kan afsløre mine politiske, religiøse eller andre holdninger eller mit helbred."
-  },
-  "authWhatIsPublicLink": {
-    "message": "Hvad er offentligt →"
-  },
-  "authObjectAnyTime": {
-    "message": "Du kan til enhver tid gøre indsigelse mod vores brug af dine data til den offentlige log og til misbrugsbekæmpelse — se Privatlivspolitik › Dine rettigheder. Den hurtigste vej er at slette din konto."
-  },
-  "authDeletionNote": {
-    "message": "Hvis du sletter din konto, fjerner vi dine reaktioner fra optællingerne; poster, der allerede er offentliggjort, bliver i loggen under dit pseudonym."
+    "message": "Jeg accepterer, at alle mine reaktioner offentliggøres, så alle kan se dem, for altid, under mit ID — også dem, der kan afsløre min politik, religion eller mit helbred."
   },
   "authDoneTitle": {
     "message": "Du er logget ind"

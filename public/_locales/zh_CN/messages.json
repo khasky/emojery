@@ -394,7 +394,7 @@
     "message": "登录以添加反应"
   },
   "authSignInTagline": {
-    "message": "使用下方任一服务，用你已有的账号登录。"
+    "message": "你的所有反应都是公开且永久的——以一个不是你名字的 ID 显示。你的名字、邮箱和 IP 永远不会显示。存档可能会保留副本。"
   },
   "authProviderBtn": {
     "message": "通过 $PROVIDER$ 继续",
@@ -449,23 +449,8 @@
   "authRetryBtn": {
     "message": "重试"
   },
-  "authFactPublic": {
-    "message": "公开的内容：你的反应，以化名形式——永久公开；即使我们删除了自己的副本，独立存档仍可能保留副本。"
-  },
-  "authFactNotPublic": {
-    "message": "不公开的内容：你的姓名、邮箱、IP。"
-  },
-  "authFactSensitive": {
-    "message": "对政治或宗教帖子的反应可能透露你的观点。"
-  },
-  "authPersonalOnly": {
-    "message": "不支持工作或学校账号——请使用个人 Google 或 Microsoft 账号。"
-  },
-  "authSeparateAccounts": {
-    "message": "使用其他提供方登录会创建一个独立的账号，拥有各自的反应和历史记录。"
-  },
   "authAgreeTerms": {
-    "message": "我接受使用条款，并确认我已年满 16 周岁。"
+    "message": "我接受使用条款，并且已年满 16 周岁。"
   },
   "authTermsLinkLabel": {
     "message": "使用条款"
@@ -474,16 +459,7 @@
     "message": "隐私政策"
   },
   "authAgreePublicLog": {
-    "message": "我同意我的每一个反应都以我的化名永久公开发布在 Emojery 的公开日志中，任何人都可查看——包括可能透露我的政治、宗教或其他观点或我的健康状况的反应。"
-  },
-  "authWhatIsPublicLink": {
-    "message": "哪些内容公开 →"
-  },
-  "authObjectAnyTime": {
-    "message": "你可以随时反对我们将你的数据用于公开日志和反滥用——参见 隐私政策 › 你的权利。删除账号是最快的方式。"
-  },
-  "authDeletionNote": {
-    "message": "如果你删除账号，我们会把你的反应从计数中移除；已发布的条目仍以你的化名保留在日志中。"
+    "message": "我同意我的所有反应以我的 ID 永久公开发布，任何人都可查看——包括可能透露我的政治立场、宗教或健康状况的反应。"
   },
   "authDoneTitle": {
     "message": "您已登录"

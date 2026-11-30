@@ -394,7 +394,7 @@
     "message": "Kirjaudu reagoidaksesi"
   },
   "authSignInTagline": {
-    "message": "Kirjaudu sisään tilillä, joka sinulla jo on, millä tahansa alla olevalla palvelulla."
+    "message": "Kaikki reaktiosi ovat julkisia ja pysyviä — ne näytetään tunnuksella, joka ei ole nimesi. Nimeäsi, sähköpostiasi ja IP-osoitettasi ei näytetä koskaan. Arkistot voivat säilyttää kopioita."
   },
   "authProviderBtn": {
     "message": "Jatka: $PROVIDER$",
@@ -449,23 +449,8 @@
   "authRetryBtn": {
     "message": "Yritä uudelleen"
   },
-  "authFactPublic": {
-    "message": "Julkista: reaktiosi nimimerkin alla — pysyvästi; riippumattomat arkistot voivat säilyttää kopioita senkin jälkeen, kun olemme poistaneet omamme."
-  },
-  "authFactNotPublic": {
-    "message": "Ei julkista: nimesi, sähköpostisi, IP-osoitteesi."
-  },
-  "authFactSensitive": {
-    "message": "Reaktiot poliittisiin tai uskonnollisiin julkaisuihin voivat paljastaa näkemyksesi."
-  },
-  "authPersonalOnly": {
-    "message": "Työ- ja koulutilejä ei tueta — käytä henkilökohtaista Google- tai Microsoft-tiliä."
-  },
-  "authSeparateAccounts": {
-    "message": "Kirjautuminen toisella palveluntarjoajalla luo erillisen tilin, jolla on omat reaktiot ja historia."
-  },
   "authAgreeTerms": {
-    "message": "Hyväksyn käyttöehdot ja vahvistan olevani vähintään 16-vuotias."
+    "message": "Hyväksyn käyttöehdot ja olen vähintään 16-vuotias."
   },
   "authTermsLinkLabel": {
     "message": "Käyttöehdot"
@@ -474,16 +459,7 @@
     "message": "Tietosuojakäytäntö"
   },
   "authAgreePublicLog": {
-    "message": "Hyväksyn, että jokainen reaktioni julkaistaan kaikkien nähtäväksi ja pysyvästi Emojeryn julkisessa lokissa nimimerkkini alla — myös reaktiot, jotka voivat paljastaa poliittiset, uskonnolliset tai muut näkemykseni tai terveyteni."
-  },
-  "authWhatIsPublicLink": {
-    "message": "Mikä on julkista →"
-  },
-  "authObjectAnyTime": {
-    "message": "Voit milloin tahansa vastustaa tietojesi käyttöä julkiseen lokiin ja väärinkäytösten torjuntaan — katso Tietosuojakäytäntö › Oikeutesi. Nopein tapa on poistaa tilisi."
-  },
-  "authDeletionNote": {
-    "message": "Jos poistat tilisi, poistamme reaktiosi laskureista; jo julkaistut merkinnät jäävät lokiin nimimerkkisi alle."
+    "message": "Hyväksyn, että kaikki reaktioni julkaistaan kaikkien nähtäväksi, ikuisesti, tunnukseni alla — myös ne, jotka voivat paljastaa politiikkani, uskontoni tai terveyteni."
   },
   "authDoneTitle": {
     "message": "Olet kirjautunut"
