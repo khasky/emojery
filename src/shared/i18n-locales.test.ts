@@ -47,7 +47,7 @@ describe("i18n locales", () => {
   it("reads every placeholder shape Chrome accepts", () => {
     const used = (message: string) => [...message.matchAll(PLACEHOLDER_RE)].map((m) => m[1]);
 
-    expect(used("Resend code in $time$")).toEqual(["time"]);
+    expect(used("Try again in $time$")).toEqual(["time"]);
     expect(used("Open $LINK1$ to continue")).toEqual(["LINK1"]);
     expect(used("$COUNT$ of $TOTAL$")).toEqual(["COUNT", "TOTAL"]);
     expect(used("Amount (in $$)")).toEqual([]);
