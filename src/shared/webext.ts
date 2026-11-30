@@ -163,6 +163,14 @@ export function removeTab(tabId: number): Promise<void> {
   return callChrome<void>((done) => chrome.tabs.remove(tabId, () => done()));
 }
 
+/** Closes the tab the calling extension page runs in. A page the browser shows
+ *  outside a tab has none to remove, and asks its window to close instead. */
+export async function closeCurrentTab(): Promise<void> {
+  const tab = await callChrome<chrome.tabs.Tab | undefined>((done) => chrome.tabs.getCurrent(done));
+  if (tab?.id === undefined) window.close();
+  else await removeTab(tab.id);
+}
+
 /** Raises the window a tab lives in. Absent on Firefox for Android, where there
  *  is only ever one window - the caller falls through to activating the tab. */
 export function focusWindow(windowId: number): Promise<void> {
