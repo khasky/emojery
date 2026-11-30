@@ -10,11 +10,11 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { type I18nKey, t } from "../../shared/i18n";
 import { armTriggerSeen, hasReactedOnce, hasSeenTrigger, watchOnboardingFlags } from "../../shared/onboarding";
 import { bootstrapPage } from "../../shared/page-bootstrap";
-import { CARD_CLASS, CONFETTI_CLASS, TAGLINE_CLASS } from "../../shared/page-dom";
+import { CARD_CLASS, CONFETTI_CLASS, COUNTDOWN_CLASS, TAGLINE_CLASS } from "../../shared/page-dom";
 import { SUPPORTED_SITES } from "../../shared/sites";
 import { TRY_IT_LIVE_URL, withExtensionUtm } from "../../shared/tracking-links";
 import { onceVisible } from "../../shared/visibility";
-import { getToolbarUserSettings } from "../../shared/webext";
+import { closeCurrentTab, getToolbarUserSettings } from "../../shared/webext";
 
 // The pin step re-checks on this cadence for as long as the page is open. No
 // event exists for pin/unpin, and the poll cannot stop at the first `true`:
@@ -128,6 +128,47 @@ function useCelebration(complete: boolean): boolean {
   return firing;
 }
 
+// A finished checklist has nothing left to do here: long enough to take in the
+// confetti and the ticks, then the tab closes itself.
+export const CLOSE_DELAY_SECONDS = 30;
+
+function closeTab(): void {
+  void closeCurrentTab().catch(() => {});
+}
+
+/** The finished checklist's way out, on the countdown the sign-in page's done step
+ *  runs: the seconds start when the tab is looked at, so a checklist finished in the
+ *  background is not closed unseen. */
+function ClosingCountdown() {
+  const [remaining, setRemaining] = useState(CLOSE_DELAY_SECONDS);
+  const [counting, setCounting] = useState(false);
+  useEffect(() => onceVisible(() => setCounting(true)), []);
+  useEffect(() => {
+    if (!counting) return;
+    if (remaining <= 0) {
+      closeTab();
+      return;
+    }
+    const id = setTimeout(() => setRemaining((s) => s - 1), 1000);
+    return () => clearTimeout(id);
+  }, [counting, remaining]);
+
+  return (
+    <>
+      {/* The sentence above carries this for the a11y tree, as on the sign-in page. */}
+      <div class={COUNTDOWN_CLASS} aria-hidden="true">
+        <span class="track">
+          <i style={{ animationDuration: `${CLOSE_DELAY_SECONDS}s`, animationPlayState: counting ? "running" : "paused" }} />
+        </span>
+        <span class="seconds">{remaining}</span>
+      </div>
+      <button class="primary" type="button" onClick={closeTab}>
+        {t("authDoneCloseNowBtn")}
+      </button>
+    </>
+  );
+}
+
 // Index-derived angles and distances rather than Math.random: a burst that looks
 // the same every time is easier to judge, and nothing here needs entropy.
 const Confetti = () => (
@@ -212,6 +253,8 @@ export function App() {
   useArmedChecklist();
   const pinned = usePinnedState();
   const { sawTrigger, reacted } = useOnboardingFlags();
+  // Every step below ticked; a pin step the browser cannot report is not on the list.
+  const complete = pinned !== false && sawTrigger && reacted;
 
   const steps: Step[] = [
     { key: "install", title: t("onboardingStepInstallTitle"), done: true },
@@ -235,10 +278,12 @@ export function App() {
           {/* Inside the step it ticks, so the button reads as the way to do this step.
               A new tab: this page is a live checklist, and following the
               link in place would throw away the very progress the visit is about to
-              tick off. */}
-          <a class="primary" href={TRY_IT_LIVE_URL} target="_blank" rel="noreferrer">
-            {t("onboardingTryBtn")}
-          </a>
+              tick off. A finished checklist has nothing left to try. */}
+          {complete ? null : (
+            <a class="primary" href={TRY_IT_LIVE_URL} target="_blank" rel="noreferrer">
+              {t("onboardingTryBtn")}
+            </a>
+          )}
         </>
       ),
     },
@@ -246,7 +291,6 @@ export function App() {
   ];
 
   const done = steps.filter((step) => step.done).length;
-  const complete = done === steps.length;
   const celebrating = useCelebration(complete);
 
   // The tab title carries the same count as the progress label, so the tab strip
@@ -292,8 +336,17 @@ export function App() {
           </span>
           <div>
             <h1>{t("onboardingTitle")}</h1>
-            <p class={TAGLINE_CLASS}>{t("onboardingTagline")}</p>
+            {/* Static text, so `status` announces the pending close once, as the sign-in
+                page's done step does; the countdown under it is hidden from the a11y tree. */}
+            {complete ? (
+              <p class={TAGLINE_CLASS} role="status">
+                {t("authDoneCloseTagline")}
+              </p>
+            ) : (
+              <p class={TAGLINE_CLASS}>{t("onboardingTagline")}</p>
+            )}
           </div>
+          {complete ? <ClosingCountdown /> : null}
           <a class="home" href={withExtensionUtm("https://emojery.app/", { campaign: "onboarding_page", content: "footer_link" })} target="_blank" rel="noreferrer">
             emojery.app
           </a>
