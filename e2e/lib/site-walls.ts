@@ -31,9 +31,12 @@ export function isBlockUrl(url: string): boolean {
 // heading varies with the challenge type while the body paragraph stays. IMDb
 // answers an automated browser with its own human-verification page, matched
 // from the apostrophe-free tail of its heading ("Let's confirm you are human")
-// plus its instruction line, which no title page renders.
+// plus its instruction line, which no title page renders. Facebook answers a
+// logged-out datacenter IP on a public Page with the Page's header and, in place
+// of the feed, "This page isn't available right now" - matched with the
+// apostrophe left as a wildcard, for the same quote-codepoint reason.
 export const WALL_SENTENCES_RE =
-  /Click the button below to continue shopping|Enter the characters you see below|we just need to make sure you're not a robot|detected unusual traffic|verif(?:y|ies|ying) (?:that )?you are (?:a )?(?:human|not a bot)|blocked by network security|Prove your humanity|Performing security verification|protect against malicious bots|confirm you are human|Complete the security check before continuing/i;
+  /Click the button below to continue shopping|Enter the characters you see below|we just need to make sure you're not a robot|detected unusual traffic|verif(?:y|ies|ying) (?:that )?you are (?:a )?(?:human|not a bot)|blocked by network security|Prove your humanity|Performing security verification|protect against malicious bots|confirm you are human|Complete the security check before continuing|This page isn.t available right now/i;
 
 // The one shared "this page is a wall, and here is why" verdict for suites that
 // hold a live Page: the URL gate first, then the exact wall sentences. The text
