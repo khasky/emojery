@@ -163,6 +163,14 @@ export function removeTab(tabId: number): Promise<void> {
   return callChrome<void>((done) => chrome.tabs.remove(tabId, () => done()));
 }
 
+/** Closes the tab the calling extension page runs in. A page the browser shows
+ *  outside a tab has none to remove, and asks its window to close instead. */
+export async function closeCurrentTab(): Promise<void> {
+  const tab = await callChrome<chrome.tabs.Tab | undefined>((done) => chrome.tabs.getCurrent(done));
+  if (tab?.id === undefined) window.close();
+  else await removeTab(tab.id);
+}
+
 /** Raises the window a tab lives in. Absent on Firefox for Android, where there
  *  is only ever one window - the caller falls through to activating the tab. */
 export function focusWindow(windowId: number): Promise<void> {
@@ -264,7 +272,39 @@ export function identityRedirectUrl(): string | null {
 export function launchWebAuthFlow(url: string): Promise<string | null> {
   const { launchWebAuthFlow: launch } = identityApi();
   if (!launch) return Promise.reject(new Error("identity.launchWebAuthFlow is unavailable"));
-  return callChrome<string | undefined>((done) => launch({ url, interactive: true }, done)).then((responseUrl) => responseUrl ?? null);
+  const stopGrowing = growAuthWindow();
+  return callChrome<string | undefined>((done) => launch({ url, interactive: true }, done))
+    .then((responseUrl) => responseUrl ?? null)
+    .finally(stopGrowing);
+}
+
+const AUTH_WINDOW = { width: 800, height: 760 };
+
+// Chrome gives the identity window no bounds of its own, so it takes the restored size
+// of the last normal window: a maximized window once restored small yields a sign-in
+// window too small to use. The first popup the flow opens is grown to a usable size,
+// centred over the window the sign-in started from; one already larger is left alone.
+function growAuthWindow(): () => void {
+  const windows = chrome.windows;
+  if (!windows?.onCreated || !windows.update || !windows.getLastFocused) return () => {};
+  const onCreated = (popup: chrome.windows.Window) => {
+    if (popup.type !== "popup" || popup.id === undefined) return;
+    windows.onCreated.removeListener(onCreated);
+    const id = popup.id;
+    const current = { width: popup.width ?? 0, height: popup.height ?? 0 };
+    if (current.width >= AUTH_WINDOW.width && current.height >= AUTH_WINDOW.height) return;
+    void callChrome<chrome.windows.Window>((done) => windows.getLastFocused({ windowTypes: ["normal"] }, done))
+      .then((base) => {
+        const width = Math.max(current.width, Math.min(AUTH_WINDOW.width, base.width ?? AUTH_WINDOW.width));
+        const height = Math.max(current.height, Math.min(AUTH_WINDOW.height, base.height ?? AUTH_WINDOW.height));
+        const left = Math.round((base.left ?? 0) + ((base.width ?? width) - width) / 2);
+        const top = Math.round((base.top ?? 0) + ((base.height ?? height) - height) / 2);
+        return callChrome<unknown>((done) => windows.update(id, { width, height, left, top }, done));
+      })
+      .catch(() => {});
+  };
+  windows.onCreated.addListener(onCreated);
+  return () => windows.onCreated.removeListener(onCreated);
 }
 
 type AlarmsApi = {

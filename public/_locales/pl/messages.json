@@ -394,7 +394,7 @@
     "message": "Zaloguj się, aby zareagować"
   },
   "authSignInTagline": {
-    "message": "Zaloguj się kontem, które już masz, korzystając z dowolnej usługi poniżej."
+    "message": "Wszystkie twoje reakcje są publiczne i trwałe — widoczne pod identyfikatorem, który nie jest twoim imieniem. Twoje imię, e-mail i IP nigdy nie są pokazywane. Archiwa mogą zachować kopie."
   },
   "authProviderBtn": {
     "message": "Kontynuuj z $PROVIDER$",
@@ -449,23 +449,8 @@
   "authRetryBtn": {
     "message": "Spróbuj ponownie"
   },
-  "authFactPublic": {
-    "message": "Co jest publiczne: twoje reakcje, pod pseudonimem — na zawsze; niezależne archiwa mogą zachować kopie nawet po usunięciu naszych."
-  },
-  "authFactNotPublic": {
-    "message": "Co nie jest: twoje imię i nazwisko, e-mail, IP."
-  },
-  "authFactSensitive": {
-    "message": "Reakcje na posty polityczne lub religijne mogą ujawnić twoje poglądy."
-  },
-  "authPersonalOnly": {
-    "message": "Konta służbowe i szkolne nie są obsługiwane — użyj prywatnego konta Google lub Microsoft."
-  },
-  "authSeparateAccounts": {
-    "message": "Zalogowanie się u innego dostawcy tworzy osobne konto z własnymi reakcjami i historią."
-  },
   "authAgreeTerms": {
-    "message": "Akceptuję Warunki korzystania i potwierdzam, że mam co najmniej 16 lat."
+    "message": "Akceptuję Warunki korzystania i mam co najmniej 16 lat."
   },
   "authTermsLinkLabel": {
     "message": "Warunki korzystania"
@@ -474,16 +459,7 @@
     "message": "Polityka prywatności"
   },
   "authAgreePublicLog": {
-    "message": "Zgadzam się, aby każda moja reakcja była publikowana dla wszystkich, na zawsze, w publicznym dzienniku Emojery pod moim pseudonimem — w tym reakcje, które mogą ujawnić moje poglądy polityczne, religijne lub inne albo mój stan zdrowia."
-  },
-  "authWhatIsPublicLink": {
-    "message": "Co jest publiczne →"
-  },
-  "authObjectAnyTime": {
-    "message": "W każdej chwili możesz wnieść sprzeciw wobec wykorzystywania twoich danych do publicznego dziennika i przeciwdziałania nadużyciom — zobacz Polityka prywatności › Twoje prawa. Najszybciej jest usunąć konto."
-  },
-  "authDeletionNote": {
-    "message": "Jeśli usuniesz konto, usuniemy twoje reakcje z liczników; wpisy już opublikowane pozostaną w dzienniku pod twoim pseudonimem."
+    "message": "Zgadzam się, aby wszystkie moje reakcje były publikowane, widoczne dla każdego, na zawsze, pod moim identyfikatorem — także te, które mogą ujawnić moje poglądy polityczne, religię lub stan zdrowia."
   },
   "authDoneTitle": {
     "message": "Zalogowano"

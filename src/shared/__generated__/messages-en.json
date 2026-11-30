@@ -394,7 +394,7 @@
   "message": "Sign in to react"
  },
  "authSignInTagline": {
-  "message": "Sign in with an account you already have, using any service below."
+  "message": "Everything you react with is public and permanent — shown under an ID that isn't your name. Your name, email and IP are never shown. Archives may keep copies."
  },
  "authProviderBtn": {
   "message": "Continue with $PROVIDER$",
@@ -447,23 +447,8 @@
  "authRetryBtn": {
   "message": "Try again"
  },
- "authFactPublic": {
-  "message": "What's public: your reactions, under a pseudonym — permanently; independent archives may keep copies even after we delete ours."
- },
- "authFactNotPublic": {
-  "message": "What's not: your name, email, IP."
- },
- "authFactSensitive": {
-  "message": "Reactions to political or religious posts can reveal your views."
- },
- "authPersonalOnly": {
-  "message": "Work or school accounts aren't supported — use a personal Google or Microsoft account."
- },
- "authSeparateAccounts": {
-  "message": "Signing in with a different provider creates a separate account with its own reactions and history."
- },
  "authAgreeTerms": {
-  "message": "I accept the Terms of Use and confirm I am 16 or older."
+  "message": "I accept the Terms of Use and I'm 16 or older."
  },
  "authTermsLinkLabel": {
   "message": "Terms of Use"
@@ -472,16 +457,7 @@
   "message": "Privacy Policy"
  },
  "authAgreePublicLog": {
-  "message": "I agree that every reaction I make is published to anyone, permanently, in Emojery's public log under my pseudonym — including reactions that may reveal my political, religious or other views or my health."
- },
- "authWhatIsPublicLink": {
-  "message": "What's public →"
- },
- "authObjectAnyTime": {
-  "message": "You can object at any time to our use of your data for the public log and anti-abuse — see Privacy Policy › Your rights. Deleting your account is the quickest way."
- },
- "authDeletionNote": {
-  "message": "If you delete your account, we remove your reactions from the counts; entries already published stay in the log under your pseudonym."
+  "message": "I agree that all my reactions are published for anyone to see, forever, under my ID — even ones that may reveal my politics, religion or health."
  },
  "authDoneTitle": {
   "message": "You're signed in"

@@ -16,8 +16,6 @@ import {
   AGREE_TERMS_CHECKBOX_SELECTOR,
   AUTH_ERROR_ID,
   AUTH_ERROR_SELECTOR,
-  CONSENT_FACTS_SELECTOR,
-  CONSENT_NOTE_SELECTOR,
   COUNTDOWN_SELECTOR,
   LAST_ACCOUNT_SELECTOR,
   MORE_PROVIDERS_SELECTOR,
@@ -129,27 +127,16 @@ describe("auth page - the provider step", () => {
     // reader names each box by what it commits the reader to.
     expect(termsBox().checked).toBe(false);
     expect(publicLogBox().checked).toBe(false);
-    expect(termsBox().closest("label")?.textContent).toBe("I accept the Terms of Use and confirm I am 16 or older.");
-    expect(publicLogBox().closest("label")?.textContent).toBe("I agree that every reaction I make is published to anyone, permanently, in Emojery's public log under my pseudonym — including reactions that may reveal my political, religious or other views or my health.");
+    expect(termsBox().closest("label")?.textContent).toBe("I accept the Terms of Use and I'm 16 or older.");
+    expect(publicLogBox().closest("label")?.textContent).toBe("I agree that all my reactions are published for anyone to see, forever, under my ID — even ones that may reveal my politics, religion or health.");
 
-    expect([...document.querySelectorAll(`${CONSENT_FACTS_SELECTOR} li`)].map((li) => li.textContent)).toEqual([
-      "What's public: your reactions, under a pseudonym — permanently; independent archives may keep copies even after we delete ours.",
-      "What's not: your name, email, IP.",
-      "Reactions to political or religious posts can reveal your views.",
-    ]);
-    expect([...document.querySelectorAll(CONSENT_NOTE_SELECTOR)].map((p) => p.textContent)).toEqual([
-      "Work or school accounts aren't supported — use a personal Google or Microsoft account.",
-      "Signing in with a different provider creates a separate account with its own reactions and history.",
-      "You can object at any time to our use of your data for the public log and anti-abuse — see Privacy Policy › Your rights. Deleting your account is the quickest way.",
-      "If you delete your account, we remove your reactions from the counts; entries already published stay in the log under your pseudonym.",
-    ]);
+    expect(document.querySelector(TAGLINE_SELECTOR)?.textContent).toBe("Everything you react with is public and permanent — shown under an ID that isn't your name. Your name, email and IP are never shown. Archives may keep copies.");
 
     // The links sit outside the labels, so following one never flips a box.
     const links = [...document.querySelectorAll<HTMLAnchorElement>("#app a")];
     expect(links.map((a) => [a.textContent, new URL(a.href).origin + new URL(a.href).pathname, a.target, a.closest("label")])).toEqual([
       ["Terms of Use", "https://emojery.app/terms", "_blank", null],
       ["Privacy Policy", "https://emojery.app/privacy", "_blank", null],
-      ["What's public →", "https://emojery.app/help/what-is-public", "_blank", null],
     ]);
     // In the focus order both boxes come before every provider button.
     const focusables = [...document.querySelectorAll<HTMLElement>("#app input, #app a, #app button")];

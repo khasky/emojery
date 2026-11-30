@@ -157,15 +157,8 @@ export const AGREE_SELECTOR = `.${AGREE_CLASS}`;
 export const AGREE_CHECKBOX_SELECTOR = `.${AGREE_CLASS} input[type=checkbox]`;
 export const AGREE_TERMS_CHECKBOX_SELECTOR = `.${AGREE_CLASS}[data-consent="terms"] input[type=checkbox]`;
 export const AGREE_PUBLIC_LOG_CHECKBOX_SELECTOR = `.${AGREE_CLASS}[data-consent="public-log"] input[type=checkbox]`;
-// The links under each consent row (the terms and the policy; what is public).
+// The links under the terms row (the terms and the policy).
 export const AGREE_LINKS_CLASS = "agree-links";
-// What the public log shows and does not, listed above the two boxes.
-export const CONSENT_FACTS_CLASS = "consent-facts";
-export const CONSENT_FACTS_SELECTOR = `.${CONSENT_FACTS_CLASS}`;
-// The lines around the boxes: personal accounts only, one account per provider,
-// the right to object, what deletion removes.
-export const CONSENT_NOTE_CLASS = "consent-note";
-export const CONSENT_NOTE_SELECTOR = `.${CONSENT_NOTE_CLASS}`;
 // The return-to-page timer on the done step.
 export const COUNTDOWN_CLASS = "countdown";
 export const COUNTDOWN_SELECTOR = `.${COUNTDOWN_CLASS}`;

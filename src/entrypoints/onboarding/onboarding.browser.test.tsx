@@ -5,11 +5,11 @@
 // tick fires the confetti exactly once.
 import { h, render } from "preact";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CONFETTI_SELECTOR, TAGLINE_SELECTOR } from "../../shared/page-dom";
+import { CONFETTI_SELECTOR, COUNTDOWN_SELECTOR, TAGLINE_SELECTOR } from "../../shared/page-dom";
 import { SUPPORTED_SITES } from "../../shared/sites";
 import { mountContainer, unmountContainer } from "../../test/browser-harness";
 import { type ChromeShimHandle, installChromeShim } from "../../test/chrome-shim";
-import { App, CONFETTI_MS, PIN_POLL_MS } from "./main";
+import { App, CLOSE_DELAY_SECONDS, CONFETTI_MS, PIN_POLL_MS } from "./main";
 
 let shim: ChromeShimHandle;
 let container: HTMLDivElement;
@@ -29,6 +29,18 @@ function stubPinState(isOnToolbar: boolean): (next: boolean) => void {
   return (next: boolean) => {
     current = next;
   };
+}
+
+// The tab this page runs in, and the ids `tabs.remove` was asked to close.
+function stubCurrentTab(id: number): number[] {
+  const removed: number[] = [];
+  const tabs = (globalThis as { chrome: { tabs: Record<string, unknown> } }).chrome.tabs;
+  tabs.getCurrent = (cb: (tab: { id: number }) => void) => cb({ id });
+  tabs.remove = (tabId: number, cb?: () => void) => {
+    removed.push(tabId);
+    cb?.();
+  };
+  return removed;
 }
 
 // The two latches the content script and the vote queue write; the page reads
@@ -229,6 +241,48 @@ describe("onboarding confetti", () => {
     expect(container.querySelectorAll(`${CONFETTI_SELECTOR} .piece`).length).toBeGreaterThan(10);
     expect(container.querySelector(".progress .label")?.textContent).toBe("All set!");
     expect(container.querySelector(".progress.complete")).not.toBeNull();
+  });
+
+  // The finished checklist trades its last call to action for a way out: the tab
+  // closes itself after the countdown, or at once from Close.
+  it("hides Try it live and closes the tab after the countdown once finished", async () => {
+    stubPinState(true);
+    const removed = stubCurrentTab(7);
+    seedFlags({ sawTrigger: true, reacted: true });
+    vi.useFakeTimers();
+    renderPage();
+
+    await expect.poll(() => container.querySelector(COUNTDOWN_SELECTOR)).not.toBeNull();
+    expect(container.querySelector("a.primary")).toBeNull();
+    expect(container.querySelector(TAGLINE_SELECTOR)?.textContent).toBe("This tab will be closed.");
+    expect(container.querySelector(`${COUNTDOWN_SELECTOR} .seconds`)?.textContent).toBe(String(CLOSE_DELAY_SECONDS));
+
+    await vi.advanceTimersByTimeAsync((CLOSE_DELAY_SECONDS - 1) * 1000);
+    expect(removed).toEqual([]);
+    await vi.advanceTimersByTimeAsync(1000);
+    await expect.poll(() => removed).toEqual([7]);
+  });
+
+  it("closes the tab at once from Close", async () => {
+    stubPinState(true);
+    const removed = stubCurrentTab(9);
+    seedFlags({ sawTrigger: true, reacted: true });
+    renderPage();
+
+    await expect.poll(() => container.querySelector<HTMLButtonElement>("button.primary")).not.toBeNull();
+    container.querySelector<HTMLButtonElement>("button.primary")?.click();
+
+    await expect.poll(() => removed).toEqual([9]);
+  });
+
+  it("keeps Try it live and no countdown while anything is still unticked", async () => {
+    stubPinState(true);
+    seedFlags({ sawTrigger: true, reacted: false });
+    renderPage();
+
+    await expect.poll(() => doneCount()).toBe(3);
+    expect(container.querySelector("a.primary")).not.toBeNull();
+    expect(container.querySelector(COUNTDOWN_SELECTOR)).toBeNull();
   });
 
   // Spent once per page: a checklist that flickers back and forth (unpin, pin)

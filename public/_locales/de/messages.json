@@ -394,7 +394,7 @@
     "message": "Zum Reagieren anmelden"
   },
   "authSignInTagline": {
-    "message": "Melde dich mit einem Konto an, das du schon hast, über einen der Dienste unten."
+    "message": "Alles, womit du reagierst, ist öffentlich und dauerhaft — angezeigt unter einer ID, die nicht dein Name ist. Dein Name, deine E-Mail und deine IP werden nie angezeigt. Archive können Kopien behalten."
   },
   "authProviderBtn": {
     "message": "Weiter mit $PROVIDER$",
@@ -449,23 +449,8 @@
   "authRetryBtn": {
     "message": "Erneut versuchen"
   },
-  "authFactPublic": {
-    "message": "Öffentlich: deine Reaktionen, unter einem Pseudonym — dauerhaft; unabhängige Archive können Kopien behalten, auch nachdem wir unsere gelöscht haben."
-  },
-  "authFactNotPublic": {
-    "message": "Nicht öffentlich: dein Name, deine E-Mail-Adresse, deine IP."
-  },
-  "authFactSensitive": {
-    "message": "Reaktionen auf politische oder religiöse Beiträge können deine Ansichten verraten."
-  },
-  "authPersonalOnly": {
-    "message": "Arbeits- oder Schulkonten werden nicht unterstützt — verwende ein privates Google- oder Microsoft-Konto."
-  },
-  "authSeparateAccounts": {
-    "message": "Wer sich mit einem anderen Anbieter anmeldet, erhält ein separates Konto mit eigenen Reaktionen und eigenem Verlauf."
-  },
   "authAgreeTerms": {
-    "message": "Ich akzeptiere die Nutzungsbedingungen und bestätige, dass ich mindestens 16 Jahre alt bin."
+    "message": "Ich akzeptiere die Nutzungsbedingungen und bin mindestens 16 Jahre alt."
   },
   "authTermsLinkLabel": {
     "message": "Nutzungsbedingungen"
@@ -474,16 +459,7 @@
     "message": "Datenschutzrichtlinie"
   },
   "authAgreePublicLog": {
-    "message": "Ich bin einverstanden, dass jede meiner Reaktionen für alle sichtbar und dauerhaft im öffentlichen Log von Emojery unter meinem Pseudonym veröffentlicht wird — auch Reaktionen, die meine politischen, religiösen oder sonstigen Ansichten oder meine Gesundheit offenbaren können."
-  },
-  "authWhatIsPublicLink": {
-    "message": "Was öffentlich ist →"
-  },
-  "authObjectAnyTime": {
-    "message": "Du kannst jederzeit widersprechen, dass wir deine Daten für das öffentliche Log und die Missbrauchsabwehr verwenden — siehe Datenschutzrichtlinie › Deine Rechte. Am schnellsten geht es, indem du dein Konto löschst."
-  },
-  "authDeletionNote": {
-    "message": "Wenn du dein Konto löschst, nehmen wir deine Reaktionen aus den Zählern; bereits veröffentlichte Einträge bleiben unter deinem Pseudonym im Log."
+    "message": "Ich bin einverstanden, dass alle meine Reaktionen für alle sichtbar und für immer unter meiner ID veröffentlicht werden — auch solche, die meine politische Haltung, Religion oder Gesundheit verraten können."
   },
   "authDoneTitle": {
     "message": "Sie sind angemeldet"

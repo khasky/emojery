@@ -11,10 +11,10 @@ import { type I18nKey, t } from "../../shared/i18n";
 import type { RuntimeResponse, SignInRefusal } from "../../shared/messages";
 import { type OidcProvider, providerAccountUrl, providerLabel, splitFeaturedProviders } from "../../shared/oidc-providers";
 import { bootstrapPage } from "../../shared/page-bootstrap";
-import { AGREE_CLASS, AGREE_LINKS_CLASS, AUTH_ERROR_CLASS, AUTH_ERROR_ID, CARD_CLASS, CONSENT_FACTS_CLASS, CONSENT_NOTE_CLASS, COUNTDOWN_CLASS, LAST_ACCOUNT_CLASS, MORE_PROVIDERS_CLASS, OTHER_ACCOUNT_CLASS, PROVIDER_BUTTON_CLASS, PROVIDER_LIST_CLASS, SPINNER_CLASS, TAGLINE_CLASS } from "../../shared/page-dom";
+import { AGREE_CLASS, AGREE_LINKS_CLASS, AUTH_ERROR_CLASS, AUTH_ERROR_ID, CARD_CLASS, COUNTDOWN_CLASS, LAST_ACCOUNT_CLASS, MORE_PROVIDERS_CLASS, OTHER_ACCOUNT_CLASS, PROVIDER_BUTTON_CLASS, PROVIDER_LIST_CLASS, SPINNER_CLASS, TAGLINE_CLASS } from "../../shared/page-dom";
 import { relativeTime } from "../../shared/relative-time";
 import { noteTermsAccepted, termsAccepted } from "../../shared/terms-consent";
-import { HELP_DEVICE_LIMIT_URL, HELP_SIGNING_IN_URL, HELP_WHAT_IS_PUBLIC_URL, withExtensionUtm } from "../../shared/tracking-links";
+import { HELP_DEVICE_LIMIT_URL, HELP_SIGNING_IN_URL, withExtensionUtm } from "../../shared/tracking-links";
 import { sendRuntimeMessage } from "../../shared/webext";
 
 // Fresh installs on pre-140 Firefox open this page with `?consent=1` (background/install.ts) to get
@@ -325,18 +325,9 @@ function ProviderStep({ providers, lastAccounts, chooserProviders, error, refuse
     <main class="wrap">
       <div class={CARD_CLASS}>
         <h1>{t("authSignInTitle")}</h1>
-        <p class={TAGLINE_CLASS}>{t("authSignInTagline")}</p>
         {/* What a sign-in commits the reader to, said before either box: what the
-            public log shows, what it does not, and what a reaction can reveal. */}
-        <ul class={CONSENT_FACTS_CLASS}>
-          <li>{t("authFactPublic")}</li>
-          <li>{t("authFactNotPublic")}</li>
-          <li>{t("authFactSensitive")}</li>
-        </ul>
-        {/* Before the provider round trip rather than after it: a work account is
-            refused only once the provider has answered. */}
-        <p class={CONSENT_NOTE_CLASS}>{t("authPersonalOnly")}</p>
-        <p class={CONSENT_NOTE_CLASS}>{t("authSeparateAccounts")}</p>
+            public log shows, what it does not, and that archives keep copies. */}
+        <p class={TAGLINE_CLASS}>{t("authSignInTagline")}</p>
         {/* The links sit beside each box, outside its label: a click on a link
             inside a label would also flip the box. */}
         <label class={AGREE_CLASS} data-consent="terms">
@@ -352,11 +343,6 @@ function ProviderStep({ providers, lastAccounts, chooserProviders, error, refuse
           <input type="checkbox" checked={consent.publicLog} onChange={(e: Event) => onConsent("publicLog", (e.target as HTMLInputElement).checked)} />
           <span>{t("authAgreePublicLog")}</span>
         </label>
-        <p class={AGREE_LINKS_CLASS}>{consentLink(HELP_WHAT_IS_PUBLIC_URL, "what_is_public", t("authWhatIsPublicLink"))}</p>
-        {/* Lines of their own at body size, not a footnote: the right to object is
-            stated where the agreement is given. */}
-        <p class={CONSENT_NOTE_CLASS}>{t("authObjectAnyTime")}</p>
-        <p class={CONSENT_NOTE_CLASS}>{t("authDeletionNote")}</p>
         {error ? (
           <div class={AUTH_ERROR_CLASS} id={AUTH_ERROR_ID} role="alert">
             {t(REFUSAL_COPY[error])}

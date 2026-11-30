@@ -394,7 +394,7 @@
     "message": "Logi sisse, et reageerida"
   },
   "authSignInTagline": {
-    "message": "Logi sisse kontoga, mis sul juba on, kasutades mõnda allolevat teenust."
+    "message": "Kõik sinu reaktsioonid on avalikud ja jäädavad — näidatud ID all, mis ei ole sinu nimi. Sinu nime, e-posti ega IP-d ei näidata kunagi. Arhiivid võivad koopiaid alles hoida."
   },
   "authProviderBtn": {
     "message": "Jätka: $PROVIDER$",
@@ -449,23 +449,8 @@
   "authRetryBtn": {
     "message": "Proovi uuesti"
   },
-  "authFactPublic": {
-    "message": "Avalik: sinu reaktsioonid, pseudonüümi all — jäädavalt; sõltumatud arhiivid võivad koopiaid alles hoida ka pärast seda, kui oleme enda omad kustutanud."
-  },
-  "authFactNotPublic": {
-    "message": "Mitte avalik: sinu nimi, e-post, IP."
-  },
-  "authFactSensitive": {
-    "message": "Reaktsioonid poliitilistele või usulistele postitustele võivad sinu vaateid paljastada."
-  },
-  "authPersonalOnly": {
-    "message": "Töö- ja koolikontosid ei toetata — kasuta isiklikku Google'i või Microsofti kontot."
-  },
-  "authSeparateAccounts": {
-    "message": "Teise teenusepakkujaga sisselogimine loob eraldi konto, millel on oma reaktsioonid ja ajalugu."
-  },
   "authAgreeTerms": {
-    "message": "Nõustun kasutustingimustega ja kinnitan, et olen vähemalt 16-aastane."
+    "message": "Nõustun kasutustingimustega ja olen vähemalt 16-aastane."
   },
   "authTermsLinkLabel": {
     "message": "Kasutustingimused"
@@ -474,16 +459,7 @@
     "message": "Privaatsuspoliitika"
   },
   "authAgreePublicLog": {
-    "message": "Nõustun, et iga minu reaktsioon avaldatakse kõigile ja jäädavalt Emojery avalikus logis minu pseudonüümi all — ka reaktsioonid, mis võivad paljastada minu poliitilised, usulised või muud vaated või minu tervise."
-  },
-  "authWhatIsPublicLink": {
-    "message": "Mis on avalik →"
-  },
-  "authObjectAnyTime": {
-    "message": "Võid igal ajal esitada vastuväite sinu andmete kasutamisele avaliku logi ja kuritarvituste tõkestamise jaoks — vt Privaatsuspoliitika › Sinu õigused. Kiireim viis on konto kustutamine."
-  },
-  "authDeletionNote": {
-    "message": "Kui kustutad oma konto, eemaldame sinu reaktsioonid loenduritest; juba avaldatud kirjed jäävad logisse sinu pseudonüümi all."
+    "message": "Nõustun, et kõik minu reaktsioonid avaldatakse kõigile nähtavalt ja igaveseks minu ID all — ka need, mis võivad paljastada minu poliitika, usu või tervise."
   },
   "authDoneTitle": {
     "message": "Olete sisse logitud"

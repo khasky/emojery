@@ -237,6 +237,25 @@
   margin-top: 12px;
 }
 
+/* The finished checklist's Close: the same button, as a <button>, across the aside
+   with the countdown above it - the sign-in page's done step, in the brand column. */
+button.primary {
+  appearance: none;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.side .countdown {
+  margin-top: 0;
+}
+
+.side .countdown,
+.side button.primary {
+  justify-self: stretch;
+}
+
 .home {
   font-size: 12.5px;
 }

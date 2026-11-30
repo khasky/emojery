@@ -394,7 +394,7 @@
     "message": "Logg inn for å reagere"
   },
   "authSignInTagline": {
-    "message": "Logg inn med en konto du allerede har, via en av tjenestene nedenfor."
+    "message": "Alt du reagerer med, er offentlig og permanent — vist under en ID som ikke er navnet ditt. Navnet ditt, e-posten din og IP-en din vises aldri. Arkiver kan beholde kopier."
   },
   "authProviderBtn": {
     "message": "Fortsett med $PROVIDER$",
@@ -449,23 +449,8 @@
   "authRetryBtn": {
     "message": "Prøv igjen"
   },
-  "authFactPublic": {
-    "message": "Dette er offentlig: reaksjonene dine, under et pseudonym — permanent; uavhengige arkiver kan beholde kopier selv etter at vi har slettet våre."
-  },
-  "authFactNotPublic": {
-    "message": "Dette er ikke offentlig: navnet ditt, e-posten din, IP-en din."
-  },
-  "authFactSensitive": {
-    "message": "Reaksjoner på politiske eller religiøse innlegg kan avsløre synspunktene dine."
-  },
-  "authPersonalOnly": {
-    "message": "Jobb- og skolekontoer støttes ikke — bruk en personlig Google- eller Microsoft-konto."
-  },
-  "authSeparateAccounts": {
-    "message": "Logger du inn med en annen leverandør, opprettes en egen konto med egne reaksjoner og egen historikk."
-  },
   "authAgreeTerms": {
-    "message": "Jeg godtar vilkårene for bruk og bekrefter at jeg er 16 år eller eldre."
+    "message": "Jeg godtar vilkårene for bruk og er 16 år eller eldre."
   },
   "authTermsLinkLabel": {
     "message": "Vilkår for bruk"
@@ -474,16 +459,7 @@
     "message": "Personvernerklæring"
   },
   "authAgreePublicLog": {
-    "message": "Jeg samtykker i at hver reaksjon jeg gir, publiseres for alle, permanent, i Emojerys offentlige logg under pseudonymet mitt — også reaksjoner som kan avsløre mine politiske, religiøse eller andre synspunkter eller helsen min."
-  },
-  "authWhatIsPublicLink": {
-    "message": "Hva som er offentlig →"
-  },
-  "authObjectAnyTime": {
-    "message": "Du kan når som helst protestere mot at vi bruker dataene dine til den offentlige loggen og til misbruksbekjempelse — se Personvernerklæring › Dine rettigheter. Raskest er å slette kontoen din."
-  },
-  "authDeletionNote": {
-    "message": "Hvis du sletter kontoen, fjerner vi reaksjonene dine fra tellingene; oppføringer som allerede er publisert, blir liggende i loggen under pseudonymet ditt."
+    "message": "Jeg samtykker i at alle reaksjonene mine publiseres slik at alle kan se dem, for alltid, under ID-en min — også de som kan avsløre politikken, religionen eller helsen min."
   },
   "authDoneTitle": {
     "message": "Du er innlogget"

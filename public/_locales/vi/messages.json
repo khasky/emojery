@@ -394,7 +394,7 @@
     "message": "Đăng nhập để bày tỏ cảm xúc"
   },
   "authSignInTagline": {
-    "message": "Đăng nhập bằng tài khoản bạn đã có, dùng bất kỳ dịch vụ nào bên dưới."
+    "message": "Mọi cảm xúc bạn bày tỏ đều công khai và vĩnh viễn — hiển thị dưới một ID không phải tên của bạn. Tên, email và IP của bạn không bao giờ được hiển thị. Các kho lưu trữ có thể giữ bản sao."
   },
   "authProviderBtn": {
     "message": "Tiếp tục với $PROVIDER$",
@@ -449,23 +449,8 @@
   "authRetryBtn": {
     "message": "Thử lại"
   },
-  "authFactPublic": {
-    "message": "Điều công khai: các cảm xúc của bạn, dưới một bút danh — vĩnh viễn; các kho lưu trữ độc lập có thể giữ bản sao ngay cả sau khi chúng tôi xóa bản của mình."
-  },
-  "authFactNotPublic": {
-    "message": "Điều không công khai: tên, email, IP của bạn."
-  },
-  "authFactSensitive": {
-    "message": "Cảm xúc với các bài đăng chính trị hoặc tôn giáo có thể để lộ quan điểm của bạn."
-  },
-  "authPersonalOnly": {
-    "message": "Không hỗ trợ tài khoản cơ quan hoặc trường học — hãy dùng tài khoản Google hoặc Microsoft cá nhân."
-  },
-  "authSeparateAccounts": {
-    "message": "Đăng nhập bằng nhà cung cấp khác sẽ tạo một tài khoản riêng với cảm xúc và lịch sử riêng."
-  },
   "authAgreeTerms": {
-    "message": "Tôi chấp nhận Điều khoản sử dụng và xác nhận mình từ 16 tuổi trở lên."
+    "message": "Tôi chấp nhận Điều khoản sử dụng và tôi từ 16 tuổi trở lên."
   },
   "authTermsLinkLabel": {
     "message": "Điều khoản sử dụng"
@@ -474,16 +459,7 @@
     "message": "Chính sách quyền riêng tư"
   },
   "authAgreePublicLog": {
-    "message": "Tôi đồng ý rằng mọi cảm xúc tôi bày tỏ đều được công bố cho bất kỳ ai, vĩnh viễn, trong nhật ký công khai của Emojery dưới bút danh của tôi — kể cả những cảm xúc có thể để lộ quan điểm chính trị, tôn giáo hoặc quan điểm khác, hay sức khỏe của tôi."
-  },
-  "authWhatIsPublicLink": {
-    "message": "Điều gì công khai →"
-  },
-  "authObjectAnyTime": {
-    "message": "Bạn có thể phản đối bất cứ lúc nào việc chúng tôi dùng dữ liệu của bạn cho nhật ký công khai và chống lạm dụng — xem Chính sách quyền riêng tư › Quyền của bạn. Xóa tài khoản là cách nhanh nhất."
-  },
-  "authDeletionNote": {
-    "message": "Nếu bạn xóa tài khoản, chúng tôi gỡ cảm xúc của bạn khỏi bộ đếm; các mục đã công bố vẫn nằm trong nhật ký dưới bút danh của bạn."
+    "message": "Tôi đồng ý rằng mọi cảm xúc của tôi được công bố cho bất kỳ ai xem, mãi mãi, dưới ID của tôi — kể cả những cảm xúc có thể để lộ quan điểm chính trị, tôn giáo hay sức khỏe của tôi."
   },
   "authDoneTitle": {
     "message": "Bạn đã đăng nhập"

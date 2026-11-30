@@ -394,7 +394,7 @@
     "message": "Prisijunkite, kad reaguotumėte"
   },
   "authSignInTagline": {
-    "message": "Prisijunk turima paskyra naudodamas bet kurią paslaugą žemiau."
+    "message": "Visos jūsų reakcijos yra viešos ir nuolatinės — rodomos su ID, kuris nėra jūsų vardas. Jūsų vardas, el. paštas ir IP niekada nerodomi. Archyvai gali išsaugoti kopijas."
   },
   "authProviderBtn": {
     "message": "Tęsti su $PROVIDER$",
@@ -449,23 +449,8 @@
   "authRetryBtn": {
     "message": "Bandyti dar kartą"
   },
-  "authFactPublic": {
-    "message": "Kas vieša: jūsų reakcijos, slapyvardžiu — visam laikui; nepriklausomi archyvai gali išsaugoti kopijas net ir mums ištrynus savąsias."
-  },
-  "authFactNotPublic": {
-    "message": "Kas nevieša: jūsų vardas, el. paštas, IP."
-  },
-  "authFactSensitive": {
-    "message": "Reakcijos į politinius ar religinius įrašus gali atskleisti jūsų pažiūras."
-  },
-  "authPersonalOnly": {
-    "message": "Darbo ar mokyklos paskyros nepalaikomos — naudokite asmeninę Google arba Microsoft paskyrą."
-  },
-  "authSeparateAccounts": {
-    "message": "Prisijungus per kitą teikėją sukuriama atskira paskyra su savomis reakcijomis ir istorija."
-  },
   "authAgreeTerms": {
-    "message": "Sutinku su Naudojimo sąlygomis ir patvirtinu, kad man yra 16 metų ar daugiau."
+    "message": "Sutinku su Naudojimo sąlygomis ir man yra 16 metų ar daugiau."
   },
   "authTermsLinkLabel": {
     "message": "Naudojimo sąlygos"
@@ -474,16 +459,7 @@
     "message": "Privatumo politika"
   },
   "authAgreePublicLog": {
-    "message": "Sutinku, kad kiekviena mano reakcija būtų paskelbta visiems, visam laikui, viešajame Emojery žurnale mano slapyvardžiu — įskaitant reakcijas, kurios gali atskleisti mano politines, religines ar kitas pažiūras arba mano sveikatą."
-  },
-  "authWhatIsPublicLink": {
-    "message": "Kas vieša →"
-  },
-  "authObjectAnyTime": {
-    "message": "Bet kada galite nesutikti, kad jūsų duomenis naudotume viešajam žurnalui ir piktnaudžiavimo prevencijai — žr. Privatumo politika › Jūsų teisės. Greičiausias būdas — ištrinti paskyrą."
-  },
-  "authDeletionNote": {
-    "message": "Ištrynus paskyrą, jūsų reakcijas pašaliname iš skaitiklių; jau paskelbti įrašai lieka žurnale jūsų slapyvardžiu."
+    "message": "Sutinku, kad visos mano reakcijos būtų paskelbtos visiems matomos, visam laikui, su mano ID — net ir tos, kurios gali atskleisti mano politines pažiūras, religiją ar sveikatą."
   },
   "authDoneTitle": {
     "message": "Esate prisijungę"
