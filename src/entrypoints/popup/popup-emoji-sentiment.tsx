@@ -13,7 +13,9 @@ import { DEFAULT_EMOJI_SENTIMENT, type Sentiment } from "../../shared/native-act
 import { SENTIMENT_CHIP_CLASS, SENTIMENT_CHIP_SELECTOR, SENTIMENT_EDITOR_CLASS, SENTIMENT_ZONE_TITLE_CLASS } from "../../shared/page-dom";
 import { REACTIONS } from "../../shared/reactions";
 import type { Settings } from "../../shared/storage";
+import { SPRITE_COLS } from "../../ui/__generated__/emoji-sprite-map";
 import { EmojiImg } from "../../ui/emoji-img";
+import { emojiSpriteCell } from "../../ui/emoji-sprite";
 import { SearchField } from "./popup-shared";
 
 // First page of the neutral grid.
@@ -64,18 +66,30 @@ export const EmojiSentimentEditor = ({ settings, update }: { settings: Settings;
         if (e.dataTransfer) {
           e.dataTransfer.setData("text/plain", emoji);
           // Default ghost snapshots a whole ancestor block (the chip's sprite
-          // <img> is the full sheet, only CSS-cropped) - draw the one glyph
-          // on a small canvas instead.
+          // <img> is the full sheet, only CSS-cropped) - draw the one cell
+          // (or the glyph, before the sheet loads) on a small canvas instead.
           const ghost = document.createElement("canvas");
           ghost.width = 32;
           ghost.height = 32;
           const ctx = ghost.getContext("2d");
           if (ctx) {
-            ctx.font = "26px serif";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText(emoji, 16, 18);
+            const cell = emojiSpriteCell(emoji);
+            const sheet = (e.currentTarget as HTMLElement).querySelector("img");
+            if (cell && sheet?.complete && sheet.naturalWidth) {
+              const size = sheet.naturalWidth / SPRITE_COLS;
+              ctx.drawImage(sheet, cell.col * size, cell.row * size, size, size, 2, 2, 28, 28);
+            } else {
+              ctx.font = "26px serif";
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.fillText(emoji, 16, 18);
+            }
+            // Chrome renders a non-<img> drag image only while it is in the
+            // document; a detached canvas falls back to the default ghost.
+            ghost.style.cssText = "position:fixed;left:-100px;top:-100px;pointer-events:none";
+            document.body.append(ghost);
             e.dataTransfer.setDragImage(ghost, 16, 16);
+            requestAnimationFrame(() => ghost.remove());
           }
         }
         setSelected(null);
