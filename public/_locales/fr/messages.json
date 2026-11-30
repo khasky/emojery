@@ -394,7 +394,7 @@
     "message": "Se connecter pour réagir"
   },
   "authSignInTagline": {
-    "message": "Connecte-toi avec un compte que tu as déjà, via l'un des services ci-dessous."
+    "message": "Tout ce avec quoi vous réagissez est public et permanent — affiché sous un identifiant qui n'est pas votre nom. Votre nom, votre e-mail et votre IP ne sont jamais affichés. Des archives peuvent en garder des copies."
   },
   "authProviderBtn": {
     "message": "Continuer avec $PROVIDER$",
@@ -449,23 +449,8 @@
   "authRetryBtn": {
     "message": "Réessayer"
   },
-  "authFactPublic": {
-    "message": "Ce qui est public : vos réactions, sous un pseudonyme — pour toujours ; des archives indépendantes peuvent en garder des copies même après que nous avons supprimé les nôtres."
-  },
-  "authFactNotPublic": {
-    "message": "Ce qui ne l'est pas : votre nom, votre e-mail, votre IP."
-  },
-  "authFactSensitive": {
-    "message": "Réagir à des publications politiques ou religieuses peut révéler vos opinions."
-  },
-  "authPersonalOnly": {
-    "message": "Les comptes professionnels ou scolaires ne sont pas pris en charge — utilisez un compte Google ou Microsoft personnel."
-  },
-  "authSeparateAccounts": {
-    "message": "Se connecter avec un autre fournisseur crée un compte distinct, avec ses propres réactions et son propre historique."
-  },
   "authAgreeTerms": {
-    "message": "J'accepte les Conditions d'utilisation et je confirme avoir 16 ans ou plus."
+    "message": "J'accepte les Conditions d'utilisation et j'ai 16 ans ou plus."
   },
   "authTermsLinkLabel": {
     "message": "Conditions d'utilisation"
@@ -474,16 +459,7 @@
     "message": "Politique de confidentialité"
   },
   "authAgreePublicLog": {
-    "message": "J'accepte que chacune de mes réactions soit publiée pour tous, pour toujours, dans le journal public d'Emojery sous mon pseudonyme — y compris les réactions susceptibles de révéler mes opinions politiques, religieuses ou autres, ou ma santé."
-  },
-  "authWhatIsPublicLink": {
-    "message": "Ce qui est public →"
-  },
-  "authObjectAnyTime": {
-    "message": "Vous pouvez vous opposer à tout moment à l'utilisation de vos données pour le journal public et la lutte contre les abus — voir Politique de confidentialité › Vos droits. Supprimer votre compte est le moyen le plus rapide."
-  },
-  "authDeletionNote": {
-    "message": "Si vous supprimez votre compte, nous retirons vos réactions des compteurs ; les entrées déjà publiées restent dans le journal sous votre pseudonyme."
+    "message": "J'accepte que toutes mes réactions soient publiées, visibles par tous, pour toujours, sous mon identifiant — même celles qui peuvent révéler mes opinions politiques, ma religion ou ma santé."
   },
   "authDoneTitle": {
     "message": "Vous êtes connecté"

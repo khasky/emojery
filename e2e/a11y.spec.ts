@@ -220,17 +220,12 @@ test("aria structure: auth provider step", async () => {
   await expect(page.locator("body")).toMatchAriaSnapshot(`
     - main:
       - heading [level=1]
-      - list:
-        - listitem: /What's public/
-        - listitem: /What's not/
-        - listitem: /political or religious/
+      - paragraph: /public and permanent/
       - checkbox /I accept the Terms of Use/
       - paragraph:
         - link "Terms of Use"
         - link "Privacy Policy"
-      - checkbox /I agree that every reaction I make is published/
-      - paragraph:
-        - link /What's public/
+      - checkbox /I agree that all my reactions are published/
   `);
   await page.close();
 });
