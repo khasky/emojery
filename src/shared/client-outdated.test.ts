@@ -26,6 +26,7 @@ describe("storeUrl", () => {
   it("picks the store this browser updates from", () => {
     expect(storeUrl("Mozilla/5.0 (Windows NT 10.0; rv:131.0) Gecko/20100101 Firefox/131.0")).toContain("addons.mozilla.org");
     expect(storeUrl("Mozilla/5.0 AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36 Edg/130.0.0.0")).toContain("microsoftedge.microsoft.com");
+    expect(storeUrl("Mozilla/5.0 AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36 OPR/115.0.0.0")).toContain("addons.opera.com");
     expect(storeUrl("Mozilla/5.0 AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36")).toContain("chromewebstore.google.com");
   });
 });
