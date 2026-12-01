@@ -34,11 +34,13 @@ const STORE_URLS = {
   chrome: "https://chromewebstore.google.com/detail/emojery/nlkebphkgappggophjobchogdmdiaajd",
   edge: "https://microsoftedge.microsoft.com/addons/detail/emojery/jbmbhihbhpnidhfmepifgkeblikjdpcp",
   firefox: "https://addons.mozilla.org/firefox/addon/emojery/",
+  opera: "https://addons.opera.com/extensions/details/emojery/",
 } as const;
 
 /** The store page this browser updates the extension from. */
 export function storeUrl(userAgent: string = typeof navigator !== "undefined" ? navigator.userAgent : ""): string {
   if (/\bFirefox\//.test(userAgent)) return STORE_URLS.firefox;
   if (/\bEdg\//.test(userAgent)) return STORE_URLS.edge;
+  if (/\bOPR\//.test(userAgent)) return STORE_URLS.opera;
   return STORE_URLS.chrome;
 }
