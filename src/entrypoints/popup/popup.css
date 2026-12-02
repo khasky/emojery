@@ -250,15 +250,19 @@ label {
     opacity 0.15s ease;
 }
 
-.primary:hover:not(:disabled) {
-  background: var(--khasky-emojery-fixed-primary-hover);
-}
-
 .primary:disabled {
   background: var(--khasky-emojery-primary-disabled-bg);
   color: var(--khasky-emojery-primary-disabled-fg);
   cursor: not-allowed;
   opacity: var(--khasky-emojery-primary-disabled-opacity);
+}
+
+.import-confirm-actions .primary {
+  margin-top: 0;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--khasky-emojery-fixed-primary-hover);
 }
 
 /* The SignInPrompt component (popup-shared.tsx). */
@@ -522,9 +526,6 @@ label {
   display: flex;
   align-items: center;
   gap: 14px;
-}
-.import-confirm-actions .primary {
-  margin-top: 0;
 }
 .primary.danger {
   background: var(--khasky-emojery-fixed-danger);
@@ -1139,12 +1140,12 @@ h1 {
   color: var(--khasky-emojery-muted);
   cursor: pointer;
 }
-.delete-cancel:hover:not(:disabled) {
-  color: var(--khasky-emojery-fg);
-}
 .delete-cancel:disabled {
   opacity: 0.5;
   cursor: default;
+}
+.delete-cancel:hover:not(:disabled) {
+  color: var(--khasky-emojery-fg);
 }
 
 .slide-confirm {

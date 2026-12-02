@@ -146,18 +146,6 @@
   transition: background-color 0.12s ease;
 }
 
-/* Grow to the native control's measured BOX height only when that control is a real filled
-   pill (e.g. YouTube's like/dislike): there the box IS the visible surface, so matching it
-   blends in. A transparent icon button (X, Facebook, Instagram, Reddit) reports a tap-target
-   box far taller than its visible icon, so flooring our bordered pill to that box would span
-   it across the whole row (the X detail-page overlap bug) - those rows size by glyph instead
-   (see --khasky-emojery-glyph above). max() keeps the two-state base floor so a filled
-   row with a failed measurement still gets no layout shift. */
-:host([data-khasky-emojery-filled]) .khasky-emojery-trigger,
-:host([data-khasky-emojery-filled]) .khasky-emojery-counter {
-  min-height: max(var(--khasky-emojery-row-h, 0px), var(--khasky-emojery-base-h));
-}
-
 /* Spinning conic-gradient masked to the 2px border band (content-box masked out,
    then XOR/exclude), so it reads as a glowing border over an opaque or a
    transparent `--khasky-emojery-site-bg`.
@@ -230,8 +218,7 @@
 }
 
 .khasky-emojery-trigger:focus-visible,
-.khasky-emojery-counter:focus-visible,
-.khasky-emojery-grid-item:focus-visible {
+.khasky-emojery-counter:focus-visible {
   outline: var(--khasky-emojery-focus-ring);
   outline-offset: 2px;
 }
@@ -239,6 +226,18 @@
 .khasky-emojery-trigger:hover,
 .khasky-emojery-counter:hover {
   background-color: var(--khasky-emojery-hover);
+}
+
+/* Grow to the native control's measured BOX height only when that control is a real filled
+   pill (e.g. YouTube's like/dislike): there the box IS the visible surface, so matching it
+   blends in. A transparent icon button (X, Facebook, Instagram, Reddit) reports a tap-target
+   box far taller than its visible icon, so flooring our bordered pill to that box would span
+   it across the whole row (the X detail-page overlap bug) - those rows size by glyph instead
+   (see --khasky-emojery-glyph above). max() keeps the two-state base floor so a filled
+   row with a failed measurement still gets no layout shift. */
+:host([data-khasky-emojery-filled]) .khasky-emojery-trigger,
+:host([data-khasky-emojery-filled]) .khasky-emojery-counter {
+  min-height: max(var(--khasky-emojery-row-h, 0px), var(--khasky-emojery-base-h));
 }
 
 .khasky-emojery-trigger[data-active="true"] {
@@ -344,16 +343,6 @@
   color: var(--khasky-emojery-site-fg, inherit);
 }
 
-/* Hover tint belongs on the circle, not the bare button. */
-:host([data-khasky-emojery-layout="icon-column"]) .khasky-emojery-trigger:hover,
-:host([data-khasky-emojery-layout="icon-column"]) .khasky-emojery-counter:hover {
-  background: transparent;
-}
-:host([data-khasky-emojery-layout="icon-column"]) .khasky-emojery-trigger:hover .khasky-emojery-trigger-icon,
-:host([data-khasky-emojery-layout="icon-column"]) .khasky-emojery-counter:hover .khasky-emojery-counter-emojis {
-  background: var(--khasky-emojery-hover);
-}
-
 /* Merged popover */
 
 .khasky-emojery-popover {
@@ -402,18 +391,6 @@
   /* Lives inside the scroll container, just above the emoji grid; the small bottom
      margin separates the input from the category bar. */
   margin-bottom: 0.4em;
-}
-
-/* One focus ring for every control inside the popover's scroll container, inset so it stays
-   within that container's `overflow-x: hidden` (a positive offset clips unevenly against the
-   scrollbar gutter). The search <input> itself carries `outline: none`, so its ring surfaces on
-   the row wrapper instead - the first-focused control in the popover still gets an indicator. */
-.khasky-emojery-search-row:focus-within,
-.khasky-emojery-cat-btn:focus-visible,
-.khasky-emojery-breakdown-row:focus-visible,
-.khasky-emojery-breakdown-more:focus-visible {
-  outline: var(--khasky-emojery-focus-ring);
-  outline-offset: -2px;
 }
 
 .khasky-emojery-search-icon {
@@ -622,6 +599,18 @@
   background: var(--khasky-emojery-accent-soft);
 }
 
+/* One focus ring for every control inside the popover's scroll container, inset so it stays
+   within that container's `overflow-x: hidden` (a positive offset clips unevenly against the
+   scrollbar gutter). The search <input> itself carries `outline: none`, so its ring surfaces on
+   the row wrapper instead - the first-focused control in the popover still gets an indicator. */
+.khasky-emojery-search-row:focus-within,
+.khasky-emojery-cat-btn:focus-visible,
+.khasky-emojery-breakdown-row:focus-visible,
+.khasky-emojery-breakdown-more:focus-visible {
+  outline: var(--khasky-emojery-focus-ring);
+  outline-offset: -2px;
+}
+
 /* Emoji grid (bottom of popover; shown signed out too, until a pick swaps in the gate) */
 
 .khasky-emojery-section-h {
@@ -690,6 +679,11 @@
   transition: background 0.08s ease;
 }
 
+.khasky-emojery-grid-item:focus-visible {
+  outline: var(--khasky-emojery-focus-ring);
+  outline-offset: 2px;
+}
+
 .khasky-emojery-grid-item:hover {
   background: var(--khasky-emojery-hover);
 }
@@ -737,6 +731,16 @@
 :host([data-khasky-emojery-coach="1"]) .khasky-emojery-trigger,
 :host([data-khasky-emojery-coach="1"]) .khasky-emojery-counter {
   animation: khasky-emojery-coach-pulse 1.6s ease-out infinite;
+}
+
+/* Hover tint belongs on the circle, not the bare button. */
+:host([data-khasky-emojery-layout="icon-column"]) .khasky-emojery-trigger:hover,
+:host([data-khasky-emojery-layout="icon-column"]) .khasky-emojery-counter:hover {
+  background: transparent;
+}
+:host([data-khasky-emojery-layout="icon-column"]) .khasky-emojery-trigger:hover .khasky-emojery-trigger-icon,
+:host([data-khasky-emojery-layout="icon-column"]) .khasky-emojery-counter:hover .khasky-emojery-counter-emojis {
+  background: var(--khasky-emojery-hover);
 }
 
 /* Reduced motion keeps the attention cue, just static. */

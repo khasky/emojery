@@ -38,15 +38,15 @@
     opacity 0.15s ease;
 }
 
-.primary:hover:not(:disabled) {
-  background: var(--khasky-emojery-fixed-primary-hover);
-}
-
 .primary:disabled {
   background: var(--khasky-emojery-primary-disabled-bg);
   color: var(--khasky-emojery-primary-disabled-fg);
   cursor: not-allowed;
   opacity: var(--khasky-emojery-primary-disabled-opacity);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--khasky-emojery-fixed-primary-hover);
 }
 
 .linkish {
@@ -66,14 +66,14 @@
   margin-bottom: -4px;
 }
 
-.linkish:hover:not(:disabled) {
-  text-decoration: underline;
-}
-
 .linkish:disabled {
   color: var(--khasky-emojery-disabled-text);
   cursor: default;
   text-decoration: none;
+}
+
+.linkish:hover:not(:disabled) {
+  text-decoration: underline;
 }
 
 /* Sign-in can take tens of seconds while the enrollment proof is built, and the
@@ -202,10 +202,6 @@
     opacity 0.15s ease;
 }
 
-.provider-button:hover:not(:disabled) {
-  border-color: var(--khasky-emojery-field-focus);
-}
-
 .provider-button:focus-visible {
   outline: none;
   border-color: var(--khasky-emojery-field-focus);
@@ -216,6 +212,10 @@
   color: var(--khasky-emojery-disabled-text);
   cursor: not-allowed;
   opacity: var(--khasky-emojery-primary-disabled-opacity);
+}
+
+.provider-button:hover:not(:disabled) {
+  border-color: var(--khasky-emojery-field-focus);
 }
 
 .provider-mark {
