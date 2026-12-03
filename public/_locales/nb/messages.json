@@ -459,7 +459,7 @@
     "message": "Personvernerklæring"
   },
   "authAgreePublicLog": {
-    "message": "Jeg samtykker i at alle reaksjonene mine publiseres slik at alle kan se dem, for alltid, under ID-en min — også de som kan avsløre politikken, religionen eller helsen min."
+    "message": "Jeg samtykker i at alle reaksjonene mine publiseres slik at alle kan se dem, permanent, under ID-en min — også de som kan avsløre politikken, religionen eller helsen min."
   },
   "authDoneTitle": {
     "message": "Du er innlogget"
