@@ -5,6 +5,7 @@
 | [adding-a-site.md](adding-a-site.md) | Teaching Emojery to place its picker on a new site — architecture, design invariants, the 11-step checklist |
 | [development.md](development.md) | Working with the `pnpm dev` watcher: what to reload after which change, and why the watcher looks stuck |
 | [localization.md](localization.md) | Touching emoji labels or multilingual search: where the CLDR data comes from, how it is pruned, bundled, and looked up |
+| [client-behaviors.md](client-behaviors.md) | Changing mounting, re-blending or scan triggers: the rationale behind a few non-obvious client behaviors the code comments only name |
 | [permissions.md](permissions.md) | Reviewing or changing the manifest: every permission, the code that needs it, and what is deliberately not requested |
 | [amo-reviewer-build.md](amo-reviewer-build.md) | Reproducing the Firefox package submitted to addons.mozilla.org |
 | [store-listing-copy.md](store-listing-copy.md) | Submitting to a store: the listing copy, permission justifications, data-usage answers and reviewer notes for CWS, Edge and AMO |
