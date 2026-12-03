@@ -459,7 +459,7 @@
     "message": "Tietosuojakäytäntö"
   },
   "authAgreePublicLog": {
-    "message": "Hyväksyn, että kaikki reaktioni julkaistaan kaikkien nähtäväksi, ikuisesti, tunnukseni alla — myös ne, jotka voivat paljastaa politiikkani, uskontoni tai terveyteni."
+    "message": "Hyväksyn, että kaikki reaktioni julkaistaan kaikkien nähtäväksi, pysyvästi, tunnukseni alla — myös ne, jotka voivat paljastaa politiikkani, uskontoni tai terveyteni."
   },
   "authDoneTitle": {
     "message": "Olet kirjautunut"

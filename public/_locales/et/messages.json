@@ -459,7 +459,7 @@
     "message": "Privaatsuspoliitika"
   },
   "authAgreePublicLog": {
-    "message": "Nõustun, et kõik minu reaktsioonid avaldatakse kõigile nähtavalt ja igaveseks minu ID all — ka need, mis võivad paljastada minu poliitika, usu või tervise."
+    "message": "Nõustun, et kõik minu reaktsioonid avaldatakse kõigile nähtavalt ja jäädavalt minu ID all — ka need, mis võivad paljastada minu poliitika, usu või tervise."
   },
   "authDoneTitle": {
     "message": "Olete sisse logitud"

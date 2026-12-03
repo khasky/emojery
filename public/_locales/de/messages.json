@@ -459,7 +459,7 @@
     "message": "Datenschutzrichtlinie"
   },
   "authAgreePublicLog": {
-    "message": "Ich bin einverstanden, dass alle meine Reaktionen für alle sichtbar und für immer unter meiner ID veröffentlicht werden — auch solche, die meine politische Haltung, Religion oder Gesundheit verraten können."
+    "message": "Ich bin einverstanden, dass alle meine Reaktionen für alle sichtbar und dauerhaft unter meiner ID veröffentlicht werden — auch solche, die meine politische Haltung, Religion oder Gesundheit verraten können."
   },
   "authDoneTitle": {
     "message": "Sie sind angemeldet"
