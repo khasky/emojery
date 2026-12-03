@@ -580,7 +580,7 @@
     "description": "Link beside the Terms of Use link under the first consent checkbox, opening the Privacy Policy page. Stands alone, so use the plain (nominative) form of the title."
   },
   "authAgreePublicLog": {
-    "message": "I agree that all my reactions are published for anyone to see, forever, under my ID — even ones that may reveal my politics, religion or health.",
+    "message": "I agree that all my reactions are published for anyone to see, permanently, under my ID — even ones that may reveal my politics, religion or health.",
     "description": "Label of the second required checkbox on the auth page: the user's own agreement that every reaction is published for anyone, permanently, under their ID (pseudonym), including reactions that may reveal political views, religion or health. Keep every element; it is a legal agreement."
   },
   "authDoneTitle": {
