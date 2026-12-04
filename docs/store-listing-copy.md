@@ -185,17 +185,13 @@ YOUR RIGHTS
 Delete your account from the extension's Account tab: your reactions are removed from the counts and the data the service holds about you is erased; entries already published stay in the log under your pseudonym. You can object at any time to the use of your data for the public log and anti-abuse; deleting your account is the quickest way. Access, rectification, restriction and portability under GDPR/UK GDPR/CCPA/PIPEDA/PIPA. Contact: hello@emojery.app
 ```
 
-## Release notes (AMO and the Opera changelog, 1.1.0)
+## Release notes (AMO and the Opera changelog, 1.1.1)
 
-Opera takes the same text without the Firefox picker clause in the last line.
+Opera takes the same text.
 
 ```text
-- Sign in with a personal Google, Apple or Microsoft account; the email code is gone. Each reaction is signed on your device and published in the open log under a pseudonym.
-- Reactions on five more sites: Rotten Tomatoes, TMDB, IMDb, Metacritic and OpenCritic.
-- Several accounts on one device, each with its own settings and its own emoji mark.
-- Reactions made offline or during a dropped connection are queued and sent later.
-- An outdated version now asks you to update instead of failing silently.
-- Fixes for Facebook, X, Threads, YouTube Shorts, GitHub and GitLab layouts, and for the picker in Firefox.
+- A shorter sign-in screen: one line on what is public, then the two agreements.
+- The provider's sign-in window now opens at a usable size instead of a tiny one.
 ```
 
 ## Notes to reviewer (AMO, 3000 characters)
