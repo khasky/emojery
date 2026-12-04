@@ -2,6 +2,17 @@
 
 All notable changes are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org/) and the version scheme is [Semantic Versioning](https://semver.org/).
 
+## [1.1.1](https://github.com/khasky/emojery/compare/v1.1.0...v1.1.1) (2026-12-04)
+
+### Features
+
+* **auth:** cut the sign-in screen to one notice and two agreements ([#89](https://github.com/khasky/emojery/issues/89)) ([6b78898](https://github.com/khasky/emojery/commit/6b78898d82c1ab49127f57970f5e69936fb4fae2))
+
+### Bug Fixes
+
+* **auth:** grow the sign-in window Chrome opens too small ([#86](https://github.com/khasky/emojery/issues/86)) ([27310a3](https://github.com/khasky/emojery/commit/27310a3bf6888a3d7e174ff828f8b77414f20412))
+* **auth:** say permanently, not forever, in the public-log agreement ([#99](https://github.com/khasky/emojery/issues/99)) ([20fbce6](https://github.com/khasky/emojery/commit/20fbce6339fb84d8e9635acb0b3a47955ab65266))
+
 ## [1.1.0](https://github.com/khasky/emojery/compare/v1.0.0...v1.1.0) (2026-11-26)
 
 ### Features
