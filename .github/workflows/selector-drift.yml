@@ -21,7 +21,7 @@ jobs:
   selector-drift:
     name: Selector drift
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -59,7 +59,7 @@ jobs:
       - name: Run selector drift probe
         env:
           PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/selector-drift.json
-        run: xvfb-run -a pnpm exec playwright test -c e2e/selector-drift/playwright.config.ts --reporter=list,json
+        run: node scripts/retry-later.mjs xvfb-run -a pnpm exec playwright test -c e2e/selector-drift/playwright.config.ts --reporter=list,json
 
       # These walls answer the runner's IP rather than its request: no fixture URL
       # or probe tweak gets past them, and failing daily on that only teaches
