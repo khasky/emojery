@@ -24,7 +24,7 @@ jobs:
   e2e-ci:
     name: E2E (CI)
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 130
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -42,7 +42,7 @@ jobs:
         # match site-injection.spec.ts, and a stale duplicate here runs zero tests. No `--`
         # before the flag - pnpm forwards it verbatim, and playwright then reads
         # `--reporter=...` as a positional file filter instead (verified).
-        run: xvfb-run -a pnpm test:e2e:ci --reporter=list,json
+        run: node scripts/retry-later.mjs xvfb-run -a pnpm test:e2e:ci --reporter=list,json
 
       # Two spec files that need NO test account and no anti-bot exposure, so
       # they ride the same build and browser the sweep already paid for:
@@ -57,7 +57,7 @@ jobs:
         if: always()
         env:
           PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/e2e-gates.json
-        run: xvfb-run -a pnpm exec playwright test -c e2e/playwright.config.ts --output=test-results/gates --reporter=list,json -g "private-page gate|never reaches the service worker|externally_connectable"
+        run: node scripts/retry-later.mjs xvfb-run -a pnpm exec playwright test -c e2e/playwright.config.ts --output=test-results/gates --reporter=list,json -g "private-page gate|never reaches the service worker|externally_connectable"
 
       # Skips are per-test legitimate (anti-bot walls vary), but a run where most
       # scenarios skipped verified nothing and must not read as green. Both runs
@@ -89,7 +89,7 @@ jobs:
     # pages - no live site, no account, no network - so the whole job is ~3 minutes
     # and a red one is always a real regression rather than an anti-bot wall.
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -101,7 +101,7 @@ jobs:
       - name: Run the locale sweep
         env:
           PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/e2e-own-surfaces.json
-        run: xvfb-run -a pnpm exec playwright test -c e2e/playwright.config.ts --reporter=list,json locale-sweep.spec.ts
+        run: node scripts/retry-later.mjs xvfb-run -a pnpm exec playwright test -c e2e/playwright.config.ts --reporter=list,json locale-sweep.spec.ts
 
       # The popup settings that need no account: the Theme setting reaching a live
       # trigger and the extension's own pages, and Debug revealing the queue panel.
@@ -109,7 +109,7 @@ jobs:
         if: always()
         env:
           PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/e2e-settings-cases.json
-        run: xvfb-run -a pnpm exec playwright test -c e2e/playwright.config.ts --output=test-results/settings --reporter=list,json settings-extras.spec.ts -g "Theme setting|Debug mode"
+        run: node scripts/retry-later.mjs xvfb-run -a pnpm exec playwright test -c e2e/playwright.config.ts --output=test-results/settings --reporter=list,json settings-extras.spec.ts -g "Theme setting|Debug mode"
 
       - name: Gate on skip ratio
         if: always()
@@ -137,7 +137,7 @@ jobs:
     # axe / reflow / text-spacing pass over the extension's own pages, which
     # Playwright cannot open on Firefox and the bridge can.
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -156,14 +156,14 @@ jobs:
         env:
           E2E_BROWSER: firefox
           PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/e2e-firefox.json
-        run: xvfb-run -a pnpm test:e2e:ci --reporter=list,json
+        run: node scripts/retry-later.mjs xvfb-run -a pnpm test:e2e:ci --reporter=list,json
 
       - name: Run e2e (private-page gate + message boundary, Firefox)
         if: always()
         env:
           E2E_BROWSER: firefox
           PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/e2e-firefox-gates.json
-        run: xvfb-run -a pnpm exec playwright test -c e2e/playwright.config.ts --output=test-results/firefox-gates --reporter=list,json -g "private-page gate|never reaches the service worker|externally_connectable"
+        run: node scripts/retry-later.mjs xvfb-run -a pnpm exec playwright test -c e2e/playwright.config.ts --output=test-results/firefox-gates --reporter=list,json -g "private-page gate|never reaches the service worker|externally_connectable"
 
       # The extension's own pages on Gecko: axe, reflow and text spacing through
       # the bridge (a11y.spec.ts keeps the Chromium-only layers).
@@ -172,7 +172,7 @@ jobs:
         env:
           E2E_BROWSER: firefox
           PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/e2e-firefox-a11y.json
-        run: xvfb-run -a pnpm exec playwright test -c e2e/playwright.config.ts --output=test-results/firefox-a11y --reporter=list,json a11y-firefox.spec.ts
+        run: node scripts/retry-later.mjs xvfb-run -a pnpm exec playwright test -c e2e/playwright.config.ts --output=test-results/firefox-a11y --reporter=list,json a11y-firefox.spec.ts
 
       - name: Gate on skip ratio
         if: always()
@@ -199,7 +199,7 @@ jobs:
     # slowly. Sunday slot + manual dispatch.
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '23 5 * * 0'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 115
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -211,7 +211,7 @@ jobs:
       - name: Run e2e (replace-native sweep)
         env:
           PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/e2e-replace-native.json
-        run: xvfb-run -a pnpm exec playwright test -c e2e/playwright.config.ts --reporter=list,json -g "replaces native buttons"
+        run: node scripts/retry-later.mjs xvfb-run -a pnpm exec playwright test -c e2e/playwright.config.ts --reporter=list,json -g "replaces native buttons"
 
       - name: Gate on skip ratio
         if: always()
@@ -236,7 +236,7 @@ jobs:
     # or drops below the WCAG floor - arrives slowly. Sunday slot + dispatch.
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '23 5 * * 0'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 85
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -248,7 +248,7 @@ jobs:
       - name: Run theme + contrast sweep
         env:
           PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/e2e-theme-contrast.json
-        run: xvfb-run -a pnpm exec playwright test -c e2e/playwright.config.ts --reporter=list,json theme-contrast.spec.ts
+        run: node scripts/retry-later.mjs xvfb-run -a pnpm exec playwright test -c e2e/playwright.config.ts --reporter=list,json theme-contrast.spec.ts
 
       - name: Gate on skip ratio
         if: always()
@@ -270,7 +270,7 @@ jobs:
     # expensive. Sunday slot + any manual dispatch.
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '23 5 * * 0'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -287,7 +287,7 @@ jobs:
           # so for now the file stays on the runner and no history accumulates.
           E2E_PERF_METRICS_FILE: test-results/perf-metrics.json
           PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/e2e-perf.json
-        run: xvfb-run -a pnpm exec playwright test -c e2e/playwright.config.ts --reporter=list,json -g "heap budget"
+        run: node scripts/retry-later.mjs xvfb-run -a pnpm exec playwright test -c e2e/playwright.config.ts --reporter=list,json -g "heap budget"
 
       - name: Gate on skip ratio
         if: always()

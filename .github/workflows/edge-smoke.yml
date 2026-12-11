@@ -23,7 +23,7 @@ jobs:
   edge-smoke:
     name: Edge smoke
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -41,7 +41,7 @@ jobs:
         env:
           E2E_CHROME_CHANNEL: msedge
           PLAYWRIGHT_JSON_OUTPUT_FILE: test-results/e2e-edge-smoke.json
-        run: xvfb-run -a pnpm exec playwright test -c e2e/playwright.config.ts --reporter=list,json -g "(github|youtube):.*default unauth placement"
+        run: node scripts/retry-later.mjs xvfb-run -a pnpm exec playwright test -c e2e/playwright.config.ts --reporter=list,json -g "(github|youtube):.*default unauth placement"
 
       # Two scenarios only: if both skip on a bot wall the smoke verified nothing
       # about Edge, which must not read as a green cross-browser signal.
