@@ -325,8 +325,8 @@ function ProviderStep({ providers, lastAccounts, chooserProviders, error, refuse
     <main class="wrap">
       <div class={CARD_CLASS}>
         <h1>{t("authSignInTitle")}</h1>
-        {/* What a sign-in commits the reader to, said before either box: what the
-            public log shows, what it does not, and that archives keep copies. */}
+        {/* What the public log shows of the reader and what it never does, said
+            before either box; the public-log box says the rest. */}
         <p class={TAGLINE_CLASS}>{t("authSignInTagline")}</p>
         {/* The links sit beside each box, outside its label: a click on a link
             inside a label would also flip the box. */}

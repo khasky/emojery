@@ -394,7 +394,7 @@
     "message": "Log masuk untuk bertindak balas"
   },
   "authSignInTagline": {
-    "message": "Setiap reaksi anda adalah awam dan kekal — dipaparkan di bawah ID yang bukan nama anda. Nama, e-mel dan IP anda tidak pernah dipaparkan. Arkib mungkin menyimpan salinan."
+    "message": "Hanya ID anda yang dipaparkan. Nama, e-mel dan IP anda kekal peribadi."
   },
   "authProviderBtn": {
     "message": "Teruskan dengan $PROVIDER$",
@@ -459,7 +459,7 @@
     "message": "Dasar Privasi"
   },
   "authAgreePublicLog": {
-    "message": "Saya bersetuju bahawa semua reaksi saya diterbitkan untuk dilihat oleh sesiapa sahaja, secara kekal, di bawah ID saya — termasuk reaksi yang mungkin mendedahkan pandangan politik, agama atau kesihatan saya."
+    "message": "Saya bersetuju bahawa reaksi saya dipaparkan secara awam di bawah ID saya dan disimpan secara kekal. Ini termasuk reaksi yang mungkin membayangkan pandangan politik, agama atau kesihatan saya."
   },
   "authDoneTitle": {
     "message": "Anda telah log masuk"

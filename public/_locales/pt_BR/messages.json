@@ -394,7 +394,7 @@
     "message": "Entre para reagir"
   },
   "authSignInTagline": {
-    "message": "Tudo com que você reage é público e permanente — mostrado sob um ID que não é o seu nome. Seu nome, e-mail e IP nunca são mostrados. Arquivos podem manter cópias."
+    "message": "Só o seu ID aparece. Seu nome, e-mail e IP continuam privados."
   },
   "authProviderBtn": {
     "message": "Continuar com $PROVIDER$",
@@ -459,7 +459,7 @@
     "message": "Política de Privacidade"
   },
   "authAgreePublicLog": {
-    "message": "Concordo que todas as minhas reações sejam publicadas para qualquer pessoa ver, de forma permanente, sob o meu ID — mesmo as que possam revelar minha posição política, religião ou saúde."
+    "message": "Concordo que minhas reações sejam exibidas publicamente sob meu ID e mantidas permanentemente. Isso inclui reações que podem sugerir minhas opiniões políticas, religião ou saúde."
   },
   "authDoneTitle": {
     "message": "Você entrou"

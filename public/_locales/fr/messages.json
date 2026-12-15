@@ -394,7 +394,7 @@
     "message": "Se connecter pour réagir"
   },
   "authSignInTagline": {
-    "message": "Tout ce avec quoi vous réagissez est public et permanent — affiché sous un identifiant qui n'est pas votre nom. Votre nom, votre e-mail et votre IP ne sont jamais affichés. Des archives peuvent en garder des copies."
+    "message": "Seul votre identifiant est affiché. Votre nom, votre e-mail et votre IP restent privés."
   },
   "authProviderBtn": {
     "message": "Continuer avec $PROVIDER$",
@@ -459,7 +459,7 @@
     "message": "Politique de confidentialité"
   },
   "authAgreePublicLog": {
-    "message": "J'accepte que toutes mes réactions soient publiées, visibles par tous, de façon permanente, sous mon identifiant — même celles qui peuvent révéler mes opinions politiques, ma religion ou ma santé."
+    "message": "J'accepte que mes réactions soient affichées publiquement sous mon identifiant et conservées de façon permanente. Cela inclut les réactions qui pourraient laisser deviner mes opinions politiques, ma religion ou ma santé."
   },
   "authDoneTitle": {
     "message": "Vous êtes connecté"

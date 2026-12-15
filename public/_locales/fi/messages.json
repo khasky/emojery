@@ -394,7 +394,7 @@
     "message": "Kirjaudu reagoidaksesi"
   },
   "authSignInTagline": {
-    "message": "Kaikki reaktiosi ovat julkisia ja pysyviä — ne näytetään tunnuksella, joka ei ole nimesi. Nimeäsi, sähköpostiasi ja IP-osoitettasi ei näytetä koskaan. Arkistot voivat säilyttää kopioita."
+    "message": "Vain tunnuksesi näytetään. Nimesi, sähköpostisi ja IP-osoitteesi pysyvät yksityisinä."
   },
   "authProviderBtn": {
     "message": "Jatka: $PROVIDER$",
@@ -459,7 +459,7 @@
     "message": "Tietosuojakäytäntö"
   },
   "authAgreePublicLog": {
-    "message": "Hyväksyn, että kaikki reaktioni julkaistaan kaikkien nähtäväksi, pysyvästi, tunnukseni alla — myös ne, jotka voivat paljastaa politiikkani, uskontoni tai terveyteni."
+    "message": "Hyväksyn, että reaktioni näytetään julkisesti tunnukseni alla ja säilytetään pysyvästi. Tämä koskee myös reaktioita, jotka voivat vihjata poliittisiin näkemyksiini, uskontooni tai terveyteeni."
   },
   "authDoneTitle": {
     "message": "Olet kirjautunut"

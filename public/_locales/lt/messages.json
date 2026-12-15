@@ -394,7 +394,7 @@
     "message": "Prisijunkite, kad reaguotumėte"
   },
   "authSignInTagline": {
-    "message": "Visos jūsų reakcijos yra viešos ir nuolatinės — rodomos su ID, kuris nėra jūsų vardas. Jūsų vardas, el. paštas ir IP niekada nerodomi. Archyvai gali išsaugoti kopijas."
+    "message": "Rodomas tik jūsų ID. Jūsų vardas, el. paštas ir IP lieka privatūs."
   },
   "authProviderBtn": {
     "message": "Tęsti su $PROVIDER$",
@@ -459,7 +459,7 @@
     "message": "Privatumo politika"
   },
   "authAgreePublicLog": {
-    "message": "Sutinku, kad visos mano reakcijos būtų paskelbtos visiems matomos, neterminuotai, su mano ID — net ir tos, kurios gali atskleisti mano politines pažiūras, religiją ar sveikatą."
+    "message": "Sutinku, kad mano reakcijos būtų viešai rodomos su mano ID ir saugomos visam laikui. Tai apima ir reakcijas, iš kurių galima numanyti mano politines pažiūras, religiją ar sveikatą."
   },
   "authDoneTitle": {
     "message": "Esate prisijungę"

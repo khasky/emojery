@@ -394,7 +394,7 @@
     "message": "Logga in för att reagera"
   },
   "authSignInTagline": {
-    "message": "Allt du reagerar med är offentligt och permanent — visas under ett ID som inte är ditt namn. Ditt namn, din e-post och din IP visas aldrig. Arkiv kan behålla kopior."
+    "message": "Bara ditt ID visas. Ditt namn, din e-post och din IP förblir privata."
   },
   "authProviderBtn": {
     "message": "Fortsätt med $PROVIDER$",
@@ -459,7 +459,7 @@
     "message": "Integritetspolicy"
   },
   "authAgreePublicLog": {
-    "message": "Jag godkänner att alla mina reaktioner publiceras så att alla kan se dem, permanent, under mitt ID — även de som kan avslöja min politik, religion eller hälsa."
+    "message": "Jag godkänner att mina reaktioner visas offentligt under mitt ID och sparas permanent. Det gäller även reaktioner som kan antyda min politiska åsikt, religion eller hälsa."
   },
   "authDoneTitle": {
     "message": "Du är inloggad"

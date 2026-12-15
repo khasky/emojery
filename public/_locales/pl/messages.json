@@ -394,7 +394,7 @@
     "message": "Zaloguj się, aby zareagować"
   },
   "authSignInTagline": {
-    "message": "Wszystkie twoje reakcje są publiczne i trwałe — widoczne pod identyfikatorem, który nie jest twoim imieniem. Twoje imię, e-mail i IP nigdy nie są pokazywane. Archiwa mogą zachować kopie."
+    "message": "Widoczny jest tylko twój identyfikator. Twoje imię, e-mail i IP pozostają prywatne."
   },
   "authProviderBtn": {
     "message": "Kontynuuj z $PROVIDER$",
@@ -459,7 +459,7 @@
     "message": "Polityka prywatności"
   },
   "authAgreePublicLog": {
-    "message": "Zgadzam się, aby wszystkie moje reakcje były publikowane, widoczne dla każdego, trwale, pod moim identyfikatorem — także te, które mogą ujawnić moje poglądy polityczne, religię lub stan zdrowia."
+    "message": "Zgadzam się, aby moje reakcje były wyświetlane publicznie pod moim identyfikatorem i przechowywane na stałe. Dotyczy to również reakcji, które mogą wskazywać na moje poglądy polityczne, religię lub zdrowie."
   },
   "authDoneTitle": {
     "message": "Zalogowano"
