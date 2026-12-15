@@ -394,7 +394,7 @@
     "message": "Log in om te reageren"
   },
   "authSignInTagline": {
-    "message": "Alles waarmee je reageert, is openbaar en permanent — getoond onder een ID dat niet je naam is. Je naam, e-mailadres en IP worden nooit getoond. Archieven kunnen kopieën bewaren."
+    "message": "Alleen je ID wordt getoond. Je naam, e-mail en IP blijven privé."
   },
   "authProviderBtn": {
     "message": "Doorgaan met $PROVIDER$",
@@ -459,7 +459,7 @@
     "message": "Privacybeleid"
   },
   "authAgreePublicLog": {
-    "message": "Ik ga ermee akkoord dat al mijn reacties voor iedereen zichtbaar en permanent worden gepubliceerd onder mijn ID — ook reacties die mijn politieke voorkeur, religie of gezondheid kunnen onthullen."
+    "message": "Ik ga ermee akkoord dat mijn reacties openbaar onder mijn ID worden getoond en permanent worden bewaard. Dit geldt ook voor reacties die iets kunnen zeggen over mijn politieke voorkeur, religie of gezondheid."
   },
   "authDoneTitle": {
     "message": "Je bent ingelogd"

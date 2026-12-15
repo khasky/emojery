@@ -394,7 +394,7 @@
   "message": "Sign in to react"
  },
  "authSignInTagline": {
-  "message": "Everything you react with is public and permanent — shown under an ID that isn't your name. Your name, email and IP are never shown. Archives may keep copies."
+  "message": "Only your ID is shown. Your name, email and IP stay private."
  },
  "authProviderBtn": {
   "message": "Continue with $PROVIDER$",
@@ -457,7 +457,7 @@
   "message": "Privacy Policy"
  },
  "authAgreePublicLog": {
-  "message": "I agree that all my reactions are published for anyone to see, permanently, under my ID — even ones that may reveal my politics, religion or health."
+  "message": "I agree that my reactions are shown publicly under my ID and kept permanently. This includes reactions that could suggest my politics, religion or health."
  },
  "authDoneTitle": {
   "message": "You're signed in"

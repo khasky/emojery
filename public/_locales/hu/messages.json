@@ -394,7 +394,7 @@
     "message": "Jelentkezzen be a reagáláshoz"
   },
   "authSignInTagline": {
-    "message": "Minden reakciód nyilvános és végleges — egy azonosító alatt jelenik meg, amely nem a neved. A neved, az e-mail-címed és az IP-címed soha nem jelenik meg. Archívumok másolatokat őrizhetnek meg."
+    "message": "Csak az azonosítód látszik. A neved, az e-mail-címed és az IP-címed privát marad."
   },
   "authProviderBtn": {
     "message": "Folytatás ezzel: $PROVIDER$",
@@ -459,7 +459,7 @@
     "message": "Adatvédelmi szabályzat"
   },
   "authAgreePublicLog": {
-    "message": "Hozzájárulok, hogy minden reakcióm bárki számára látható módon, véglegesen megjelenjen az azonosítóm alatt — azok is, amelyek elárulhatják a politikai nézetemet, a vallásomat vagy az egészségemet."
+    "message": "Elfogadom, hogy a reakcióim nyilvánosan, az azonosítóm alatt jelennek meg, és véglegesen megmaradnak. Ez azokra a reakciókra is vonatkozik, amelyekből következtetni lehet a politikai nézeteimre, a vallásomra vagy az egészségemre."
   },
   "authDoneTitle": {
     "message": "Bejelentkezett"

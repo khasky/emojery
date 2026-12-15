@@ -394,7 +394,7 @@
     "message": "登录以添加反应"
   },
   "authSignInTagline": {
-    "message": "你的所有反应都是公开且永久的——以一个不是你名字的 ID 显示。你的名字、邮箱和 IP 永远不会显示。存档可能会保留副本。"
+    "message": "只显示你的 ID。你的名字、邮箱和 IP 保持私密。"
   },
   "authProviderBtn": {
     "message": "通过 $PROVIDER$ 继续",
@@ -459,7 +459,7 @@
     "message": "隐私政策"
   },
   "authAgreePublicLog": {
-    "message": "我同意我的所有反应以我的 ID 永久公开发布，任何人都可查看——包括可能透露我的政治立场、宗教或健康状况的反应。"
+    "message": "我同意我的反应以我的 ID 公开显示并永久保存，包括可能透露我的政治立场、宗教或健康状况的反应。"
   },
   "authDoneTitle": {
     "message": "您已登录"

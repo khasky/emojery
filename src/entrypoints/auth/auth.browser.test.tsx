@@ -128,9 +128,9 @@ describe("auth page - the provider step", () => {
     expect(termsBox().checked).toBe(false);
     expect(publicLogBox().checked).toBe(false);
     expect(termsBox().closest("label")?.textContent).toBe("I accept the Terms of Use and I'm 16 or older.");
-    expect(publicLogBox().closest("label")?.textContent).toBe("I agree that all my reactions are published for anyone to see, permanently, under my ID — even ones that may reveal my politics, religion or health.");
+    expect(publicLogBox().closest("label")?.textContent).toBe("I agree that my reactions are shown publicly under my ID and kept permanently. This includes reactions that could suggest my politics, religion or health.");
 
-    expect(document.querySelector(TAGLINE_SELECTOR)?.textContent).toBe("Everything you react with is public and permanent — shown under an ID that isn't your name. Your name, email and IP are never shown. Archives may keep copies.");
+    expect(document.querySelector(TAGLINE_SELECTOR)?.textContent).toBe("Only your ID is shown. Your name, email and IP stay private.");
 
     // The links sit outside the labels, so following one never flips a box.
     const links = [...document.querySelectorAll<HTMLAnchorElement>("#app a")];

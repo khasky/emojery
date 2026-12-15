@@ -394,7 +394,7 @@
     "message": "Zum Reagieren anmelden"
   },
   "authSignInTagline": {
-    "message": "Alles, womit du reagierst, ist öffentlich und dauerhaft — angezeigt unter einer ID, die nicht dein Name ist. Dein Name, deine E-Mail und deine IP werden nie angezeigt. Archive können Kopien behalten."
+    "message": "Angezeigt wird nur deine ID. Dein Name, deine E-Mail und deine IP bleiben privat."
   },
   "authProviderBtn": {
     "message": "Weiter mit $PROVIDER$",
@@ -459,7 +459,7 @@
     "message": "Datenschutzrichtlinie"
   },
   "authAgreePublicLog": {
-    "message": "Ich bin einverstanden, dass alle meine Reaktionen für alle sichtbar und dauerhaft unter meiner ID veröffentlicht werden — auch solche, die meine politische Haltung, Religion oder Gesundheit verraten können."
+    "message": "Ich bin einverstanden, dass meine Reaktionen öffentlich unter meiner ID angezeigt und dauerhaft gespeichert werden. Das gilt auch für Reaktionen, die auf meine politische Haltung, Religion oder Gesundheit schließen lassen könnten."
   },
   "authDoneTitle": {
     "message": "Sie sind angemeldet"
