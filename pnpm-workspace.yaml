@@ -61,10 +61,17 @@ allowBuilds:
 # this repo's own config and ignore globs. The fix exists only in 11.x, which
 # neither parent's range accepts; drop both entries once they move off 3.x.
 # Revisit 2027-02.
+#
+# minimatch 10.2.6 (via web-ext>multimatch 8): GHSA-c859-jr93-m5j4. Dev-only - web-ext
+# matches build paths with it and escapes them itself; minimatch.escape(), the
+# affected function, is never called. The fix is only in 11.x, which multimatch's
+# ^10 range does not accept and whose matching semantics differ; drop both entries
+# once multimatch moves to 11.x. Revisit 2027-03.
 auditConfig:
   ignoreGhsas:
     - GHSA-gcqx-w48m-w2h4 # accepted 2026-11-03, revisit 2027-02
     - GHSA-g3hv-75wg-m249 # accepted 2026-11-03, revisit 2027-02
+    - GHSA-c859-jr93-m5j4 # accepted 2026-12-16, revisit 2027-03
 
 # A transitive dependency may only come from the registry - never a git, http
 # or local reference a compromised publish slipped into someone's manifest.

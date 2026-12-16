@@ -10,3 +10,7 @@ reason = "deepmerge via web-ext>addons-linter: dev-only, merges the linter's own
 [[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
 reason = "minimatch 3 via eslint 9 (web-ext>addons-linter) and commit-and-tag-version>dotgitignore: dev-only, expands this repo's own config and ignore globs; the fix is only in 11.x, which neither parent's range accepts. Accepted 2026-11-03, revisit 2027-02."
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "minimatch 10 via web-ext>multimatch 8: dev-only, web-ext's file filter matches build paths with multimatch and escapes them itself; minimatch.escape(), the affected function, is never called. The fix is only in 11.x, which multimatch's ^10 range does not accept and whose matching semantics differ. Accepted 2026-12-16, revisit 2027-03."
