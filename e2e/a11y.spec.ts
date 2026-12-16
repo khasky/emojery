@@ -220,12 +220,12 @@ test("aria structure: auth provider step", async () => {
   await expect(page.locator("body")).toMatchAriaSnapshot(`
     - main:
       - heading [level=1]
-      - paragraph: /public and permanent/
+      - paragraph: /Only your ID is shown/
       - checkbox /I accept the Terms of Use/
       - paragraph:
         - link "Terms of Use"
         - link "Privacy Policy"
-      - checkbox /I agree that all my reactions are published/
+      - checkbox /I agree that my reactions are shown publicly/
   `);
   await page.close();
 });
