@@ -505,7 +505,7 @@
   },
   "authSignInTagline": {
     "message": "Only your ID is shown. Your name, email and IP stay private.",
-    "description": "Subheading on the auth page, provider step, read before either agreement: reactions are public and permanent under an ID (a pseudonym) that is not the user's name; name, email and IP are never shown; archives may keep copies. Keep every element; it is the notice the agreements rest on."
+    "description": "Subheading on the auth page, provider step, read before either agreement: the only thing shown publicly about the user is their ID (a pseudonym, not their name); their name, email and IP stay private. Keep both elements; the second agreement says the rest."
   },
   "authProviderBtn": {
     "message": "Continue with $PROVIDER$",
