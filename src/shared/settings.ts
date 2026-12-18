@@ -3,7 +3,7 @@
 // The user's synced preferences.
 
 import type { SupportedSite } from "./adapter";
-import { DEFAULT_EMOJI_SENTIMENT, type EmojiSentiment } from "./native-actions";
+import { DEFAULT_EMOJI_SENTIMENT, type EmojiSentiment, SENTIMENT_REVISION, upgradeSentiment } from "./native-actions";
 import { DEFAULT_SITE_TOGGLES } from "./sites";
 import type { ThemePreference } from "./theme";
 import { storageLocalGet, storageLocalSet, storageSyncGet, storageSyncSet } from "./webext";
@@ -36,6 +36,12 @@ export interface Settings {
    */
   emojiSentiment: EmojiSentiment;
   /**
+   * Which revision of the default lists `emojiSentiment` was stored under. Every
+   * write stores the whole object, so without it an untouched old default cannot
+   * be told from a list the user arranged.
+   */
+  sentimentRevision: number;
+  /**
    * Reveal the popup's Debug tab (the pending reaction queue and the flush
    * loop's state). Off by default, and shipped in every build - a user setting
    * the build mode does not control.
@@ -54,6 +60,7 @@ export const DEFAULT_SETTINGS: Settings = {
     positive: [...DEFAULT_EMOJI_SENTIMENT.positive],
     negative: [...DEFAULT_EMOJI_SENTIMENT.negative],
   },
+  sentimentRevision: SENTIMENT_REVISION,
   debugMode: false,
   sites: { ...DEFAULT_SITE_TOGGLES },
 };
@@ -80,12 +87,17 @@ function storedSites(value: unknown): Record<SupportedSite, boolean> {
   return sites;
 }
 
+function isRevised(value: unknown): value is number {
+  return typeof value === "number" && value >= SENTIMENT_REVISION;
+}
+
 /** Turn a raw `settings` value out of storage.sync into a full Settings. The
  *  content script's watcher resolves the same shape out of a storage.onChanged
  *  snapshot, so both paths answer identically. */
 export function resolveSettings(raw: unknown): Settings {
   const storedSettings = raw as Partial<Settings> | undefined;
   const storedSentiment = storedSettings?.emojiSentiment;
+  const revised = isRevised(storedSettings?.sentimentRevision);
   const merged: Settings = {
     ...DEFAULT_SETTINGS,
     // Every declared field is re-derived below, so this spread survives for one
@@ -105,8 +117,9 @@ export function resolveSettings(raw: unknown): Settings {
       positive: Array.isArray(storedSentiment?.positive) ? storedSentiment.positive : [...DEFAULT_SETTINGS.emojiSentiment.positive],
       negative: Array.isArray(storedSentiment?.negative) ? storedSentiment.negative : [...DEFAULT_SETTINGS.emojiSentiment.negative],
     },
+    sentimentRevision: revised ? (storedSettings?.sentimentRevision as number) : SENTIMENT_REVISION,
   };
-  return merged;
+  return revised ? merged : { ...merged, emojiSentiment: upgradeSentiment(merged.emojiSentiment) };
 }
 
 // --- where settings live ---------------------------------------------------
@@ -165,6 +178,8 @@ export function changedFromDefaults(settings: Settings): Partial<Settings> {
     const fallback = DEFAULT_SETTINGS[key as keyof Settings];
     if (JSON.stringify(value) !== JSON.stringify(fallback)) patch[key] = value;
   }
+  // Arranged lists carry the revision they were arranged under, default or not.
+  if (patch.emojiSentiment) patch.sentimentRevision = settings.sentimentRevision;
   return patch as Partial<Settings>;
 }
 
@@ -181,7 +196,7 @@ async function withAccountSettings(account: string, patch: Partial<Settings>): P
  *  time - gets the defaults, which is what "settings follow the account" means. */
 export async function settingsForAccount(account: string): Promise<Settings> {
   const stored = await storageLocalGet([SETTINGS_BY_ACCOUNT_KEY]);
-  return mergeSettings(resolveSettings(undefined), asAccountSettings(stored[SETTINGS_BY_ACCOUNT_KEY])[account] ?? {});
+  return resolveSettings(asAccountSettings(stored[SETTINGS_BY_ACCOUNT_KEY])[account]);
 }
 
 // The one-time move from "one set of settings on this device" to "one per account".
