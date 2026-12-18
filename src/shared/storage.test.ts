@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { installFakeChrome } from "../test/fixtures";
 import type { TargetRef } from "./adapter";
 import { READ_CACHE_TTL_MS } from "./config";
+import { activateAccountSettings } from "./settings";
 import type { CachedTarget } from "./storage";
 import {
   applyOptimisticReaction,
@@ -366,6 +367,38 @@ describe("getSettings emojiSentiment merge", () => {
     const s = await getSettings();
     expect(s.emojiSentiment.positive.length).toBeGreaterThan(0);
     expect(s.emojiSentiment.negative.length).toBeGreaterThan(0);
+  });
+});
+
+describe("the default lists gaining an emoji", () => {
+  const current = DEFAULT_SETTINGS.emojiSentiment;
+  const before = { positive: current.positive.filter((emoji) => emoji !== "👌"), negative: current.negative };
+
+  it("reaches a stored list nobody arranged", async () => {
+    installFakeChrome({ sync: { settings: { emojiSentiment: before } } });
+    expect((await getSettings()).emojiSentiment).toEqual(current);
+  });
+
+  it("leaves an arranged list alone", async () => {
+    const arranged = { positive: ["👍", "❤️"], negative: ["👎"] };
+    installFakeChrome({ sync: { settings: { emojiSentiment: arranged } } });
+    expect((await getSettings()).emojiSentiment).toEqual(arranged);
+  });
+
+  it("does not add an emoji the user put on the negative side", async () => {
+    const moved = { ...before, negative: [...before.negative, "👌"] };
+    installFakeChrome({ sync: { settings: { emojiSentiment: moved } } });
+    expect((await getSettings()).emojiSentiment).toEqual(moved);
+  });
+
+  it("stays removed once the user takes it out, also across a sign-in", async () => {
+    installFakeChrome({ sync: { settings: { emojiSentiment: before } } });
+    await setSettings({ emojiSentiment: before });
+    expect((await getSettings()).emojiSentiment).toEqual(before);
+    await activateAccountSettings("u_1");
+    expect((await getSettings()).emojiSentiment).toEqual(current);
+    await activateAccountSettings("");
+    expect((await getSettings()).emojiSentiment).toEqual(before);
   });
 });
 

@@ -71,6 +71,7 @@ const DEFAULT_POSITIVE: readonly string[] = [
   "😇",
   "😋",
   "🤗",
+  "👌",
   "👏",
   "🙌",
   "💪",
@@ -101,6 +102,20 @@ export const DEFAULT_EMOJI_SENTIMENT: EmojiSentiment = {
   positive: [...DEFAULT_POSITIVE],
   negative: [...DEFAULT_NEGATIVE],
 };
+
+/** Bumped when the default lists change; stored next to the lists (Settings.sentimentRevision). */
+export const SENTIMENT_REVISION = 1;
+
+// The positive default before revision 1.
+const UNREVISED_POSITIVE = JSON.stringify(DEFAULT_POSITIVE.filter((emoji) => emoji !== "👌"));
+
+/** Lists stored before revision 1. A positive list still equal to the default of
+ *  its time was never arranged by the user, so it moves on to the current one -
+ *  unless the user put the added emoji on the negative side. */
+export function upgradeSentiment(lists: EmojiSentiment): EmojiSentiment {
+  if (JSON.stringify(lists.positive) !== UNREVISED_POSITIVE || lists.negative.includes("👌")) return lists;
+  return { ...lists, positive: [...DEFAULT_POSITIVE] };
+}
 
 export function resolveSentiment(emoji: string, lists: EmojiSentiment): Sentiment {
   if (lists.positive.includes(emoji)) return "positive";
