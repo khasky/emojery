@@ -134,6 +134,13 @@
       "targetId": "12090",
       "variantUrls": ["https://opencritic.com/game/12090/elden-ring/", "https://opencritic.com/game/12090/elden-ring?utm_source=x", "https://opencritic.com/game/12090/a-completely-wrong-slug", "https://opencritic.com/game/12090/Elden-Ring"],
       "noTargetUrls": ["https://opencritic.com/game/12090", "https://opencritic.com/game/12090/elden-ring/reviews", "https://opencritic.com/outlet/56/ign", "https://opencritic.com/browse/all", "https://evil.example/game/12090/elden-ring"]
+    },
+    {
+      "site": "truthsocial",
+      "url": "https://truthsocial.com/@realDonaldTrump/posts/117808651866525796",
+      "targetId": "117808651866525796",
+      "variantUrls": ["https://truthsocial.com/@realDonaldTrump/117808651866525796", "https://truthsocial.com/@i/posts/117808651866525796", "https://truthsocial.com/group/photographs/posts/117808651866525796", "https://truthsocial.com/@realDonaldTrump/posts/117808651866525796/?x=1"],
+      "noTargetUrls": ["https://truthsocial.com/@realDonaldTrump", "https://truthsocial.com/@realDonaldTrump/posts/117808651866525796/retruths", "https://evil.example/@realDonaldTrump/posts/117808651866525796"]
     }
   ],
   "notUrlDerivable": [{ "site": "gitlab", "why": "the canonical id is GitLab's numeric project id, read from the page" }, { "site": "facebook", "why": "photo and lazy-permalink identities are resolved from the DOM" }]
