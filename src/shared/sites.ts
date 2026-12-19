@@ -114,6 +114,8 @@ export const SUPPORTED_SITES = [
   { site: "metacritic", label: "Metacritic", hosts: ["www.metacritic.com"], homeUrl: "https://www.metacritic.com/" },
   // OpenCritic serves the bare apex; `www.opencritic.com` 301s to it.
   { site: "opencritic", label: "OpenCritic", hosts: ["opencritic.com"], homeUrl: "https://opencritic.com/" },
+  // The dashboard host only: a blog's own `<name>.tumblr.com` page is a theme of its author's.
+  { site: "tumblr", label: "Tumblr", hosts: ["www.tumblr.com"], urlHosts: ["tumblr.com", "www.tumblr.com"], homeUrl: "https://www.tumblr.com/" },
 ] as const satisfies readonly SiteDescriptorInput[];
 
 // DERIVED single source of truth for the site-id union - adding a row above adds
