@@ -15,10 +15,13 @@
 import type { TargetRef } from "../shared/adapter";
 import { detectSupportedSite } from "../shared/sites";
 import { amazonTargetFromAsin, asinFromPathname } from "./amazon";
+import { blueskyTargetFromRef, extractBlueskyPostRef } from "./bluesky";
 import { githubTargetFromRef, repoRefFromHref } from "./github";
 import { extractImdbTitleRef, imdbTargetFromRef } from "./imdb";
 import { extractInstagramShortcode, instagramTargetFromRef } from "./instagram";
+import { extractMastodonStatusRef, mastodonTargetFromRef } from "./mastodon";
 import { extractMetacriticProductRef, metacriticTargetFromRef } from "./metacritic";
+import { extractMindsPostRef, mindsTargetFromRef } from "./minds";
 import { extractOpenCriticGameRef, opencriticTargetFromRef } from "./opencritic";
 import { extractRedditPostRef, redditTargetFromRef } from "./reddit";
 import { extractRottenTomatoesTitleRef, rottentomatoesTargetFromRef } from "./rottentomatoes";
@@ -35,7 +38,7 @@ interface DerivedTarget {
   url: string;
 }
 
-export const URL_DERIVABLE_SITES = ["x", "youtube", "reddit", "instagram", "threads", "github", "amazon", "rottentomatoes", "tmdb", "imdb", "metacritic", "opencritic", "truthsocial"] as const;
+export const URL_DERIVABLE_SITES = ["x", "youtube", "reddit", "instagram", "threads", "github", "amazon", "rottentomatoes", "tmdb", "imdb", "metacritic", "opencritic", "bluesky", "mastodon", "minds", "truthsocial"] as const;
 
 function derived(target: TargetRef | null): DerivedTarget | null {
   return target ? { targetId: target.targetId, url: target.url } : null;
@@ -103,6 +106,18 @@ export function deriveTargetFromUrl(site: string, url: string): DerivedTarget | 
     case "opencritic": {
       const ref = extractOpenCriticGameRef(url);
       return derived(ref && opencriticTargetFromRef(ref));
+    }
+    case "bluesky": {
+      const ref = extractBlueskyPostRef(url);
+      return derived(ref && blueskyTargetFromRef(ref));
+    }
+    case "mastodon": {
+      const ref = extractMastodonStatusRef(url);
+      return derived(ref && mastodonTargetFromRef(ref));
+    }
+    case "minds": {
+      const ref = extractMindsPostRef(url);
+      return derived(ref && mindsTargetFromRef(ref));
     }
     case "truthsocial": {
       const ref = extractTruthSocialPostRef(url);
