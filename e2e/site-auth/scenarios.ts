@@ -18,8 +18,8 @@ export type SiteId = SupportedSite;
 // Every site runs the reaction round-trip and the lifecycle mount / no-duplicate-keys
 // check; "deep" sites additionally get the heavy-feed passes (deep = the bot-sensitive,
 // feed-heavy platforms; smoke = the stable ones).
-export const DEEP_SITES: readonly SiteId[] = ["facebook", "instagram", "reddit", "threads", "x"];
-export const SMOKE_SITES: readonly SiteId[] = ["youtube", "github", "gitlab", "amazon", "rottentomatoes", "tmdb", "imdb", "metacritic", "opencritic", "wonderful"];
+export const DEEP_SITES: readonly SiteId[] = ["facebook", "instagram", "reddit", "threads", "x", "bluesky", "mastodon", "truthsocial", "tumblr"];
+export const SMOKE_SITES: readonly SiteId[] = ["youtube", "github", "gitlab", "amazon", "rottentomatoes", "tmdb", "imdb", "metacritic", "opencritic", "minds", "wonderful"];
 
 // NO live URLs in code: every fixture lives in `.env.e2e.example` (the
 // checked-in set) or a tester's `.env.e2e` / `.env.e2e.local` override. A

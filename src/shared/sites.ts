@@ -114,6 +114,15 @@ export const SUPPORTED_SITES = [
   { site: "metacritic", label: "Metacritic", hosts: ["www.metacritic.com"], homeUrl: "https://www.metacritic.com/" },
   // OpenCritic serves the bare apex; `www.opencritic.com` 301s to it.
   { site: "opencritic", label: "OpenCritic", hosts: ["opencritic.com"], homeUrl: "https://opencritic.com/" },
+  { site: "bluesky", label: "Bluesky", hosts: ["bsky.app"], homeUrl: "https://bsky.app/" },
+  // One server: status ids are local to the server that shows them, so another server needs
+  // an id form of its own.
+  { site: "mastodon", label: "Mastodon", hosts: ["mastodon.social"], homeUrl: "https://mastodon.social/" },
+  // The bare apex 301s to www, but still shows up in shared links.
+  { site: "minds", label: "Minds", hosts: ["www.minds.com"], urlHosts: ["minds.com", "www.minds.com"], homeUrl: "https://www.minds.com/" },
+  { site: "truthsocial", label: "Truth Social", hosts: ["truthsocial.com"], homeUrl: "https://truthsocial.com/" },
+  // The dashboard host only: a blog's own `<name>.tumblr.com` page is a theme of its author's.
+  { site: "tumblr", label: "Tumblr", hosts: ["www.tumblr.com"], urlHosts: ["tumblr.com", "www.tumblr.com"], homeUrl: "https://www.tumblr.com/" },
   { site: "wonderful", label: "wonderful.dev", hosts: ["wonderful.dev"], homeUrl: "https://wonderful.dev/" },
 ] as const satisfies readonly SiteDescriptorInput[];
 

@@ -168,7 +168,8 @@ export async function waitForMountEvidence(page: Page, site: SupportedSiteScenar
       // remaining steps of a pass entered just before the deadline would run
       // past it, and this wait sits inside the caller's own test budget.
       if (Date.now() >= deadline) break;
-      await page.evaluate((top) => window.scrollTo({ top, behavior: "auto" }), y);
+      // A wall that reloads itself can drop the page mid-scroll; the evidence read below decides.
+      await page.evaluate((top) => window.scrollTo({ top, behavior: "auto" }), y).catch(() => {});
       await settlePage(page, site);
       last = await collectMountEvidence(page, site);
       // An interstitial won't become a post by scrolling or waiting - bail immediately.
