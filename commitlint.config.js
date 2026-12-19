@@ -35,6 +35,7 @@ const scopes = [
   "imdb",
   "instagram",
   "metacritic",
+  "minds",
   "mount",
   "onboarding",
   "opencritic",
