@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { describe, expect, it } from "vitest";
 import { expectMatchesRegistryHosts } from "./test-fixtures";
-import wonderfulAdapter, { extractWonderfulPostRef, wonderfulTargetFromRef } from "./wonderful";
+import wonderfulAdapter, { extractWonderfulPostRef, ownReactionFromClasses, wonderfulTargetFromRef } from "./wonderful";
 
 describe("wonderful adapter", () => {
   it("matches its registry hosts only", () => {
@@ -29,5 +29,16 @@ describe("extractWonderfulPostRef", () => {
     const target = wonderfulTargetFromRef(extractWonderfulPostRef("https://wonderful.dev/khasky/post/thread_qvh4l82zbt0c2se5u44qphc6")!);
     expect(target).toEqual({ site: "wonderful", targetId: "thread_qvh4l82zbt0c2se5u44qphc6", url: "https://wonderful.dev/khasky/post/thread_qvh4l82zbt0c2se5u44qphc6" });
     expect(wonderfulTargetFromRef(extractWonderfulPostRef(target.url)!)).toEqual(target);
+  });
+});
+
+describe("ownReactionFromClasses", () => {
+  it("tells a chip of one's own from another person's", () => {
+    expect(ownReactionFromClasses("relative h-8 bg-primary/10 text-primary hover:bg-primary/20")).toBe(true);
+    expect(ownReactionFromClasses("relative h-8 text-muted-foreground")).toBe(false);
+  });
+
+  it("gives no answer once the classes are gone", () => {
+    expect(ownReactionFromClasses("relative h-8")).toBeNull();
   });
 });
