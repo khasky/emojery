@@ -11,11 +11,13 @@ const REVIEW_LINE_SELECTOR = ":scope > .user_reviews_summary_row";
 const REVIEW_TEXT_SELECTOR = ".summary";
 const RELEASE_DATE_SELECTOR = ":scope > .release_date";
 
-// Room the trigger takes with a couple of emoji and a count in it.
-const TRIGGER_ROOM_PX = 96;
-// Zero height keeps the trigger out of the rows' layout: it hangs at the end of an 18px
-// line, centered, and neither the line nor its columns move.
-const LINE_END_WRAPPER = { tagName: "div", style: "position: relative; top: 9px; margin-left: auto; display: flex; justify-content: flex-end; align-items: center; height: 0" };
+// Space between the words of a line and the trigger after them.
+const TRIGGER_GAP_PX = 40;
+// Room for that space and a trigger with an emoji or two and a count.
+const TRIGGER_ROOM_PX = TRIGGER_GAP_PX + 80;
+// Zero height keeps the trigger out of the rows' layout: it hangs beside an 18px line,
+// centered, and neither the line nor its columns move.
+const BESIDE_LINE_STYLE = "position: relative; top: 9px; display: flex; align-items: center; height: 0";
 
 // `/app/<id>/<name>/`, the name optional and ignored. The age gate answers the same path
 // under `/agecheck`. A DLC, a demo or a soundtrack is an app with an id of its own.
@@ -35,12 +37,17 @@ const steamAdapter = defineSiteAdapter({
     // A long verdict ("Overwhelmingly Positive (399,470)") fills its line; the release date
     // below always leaves room.
     const releaseDate = reviews.parentElement?.querySelector<HTMLElement>(RELEASE_DATE_SELECTOR);
-    const fits = lines.every((line) => reviews.getBoundingClientRect().right - textRight(line) >= TRIGGER_ROOM_PX);
-    if (fits || !releaseDate) return { anchor: firstLine, position: "before", wrapper: LINE_END_WRAPPER };
-    return { anchor: releaseDate, position: "append", wrapper: LINE_END_WRAPPER };
+    const column = reviews.getBoundingClientRect();
+    const fits = lines.every((line) => column.right - textRight(line) >= TRIGGER_ROOM_PX);
+    if (fits || !releaseDate) return { anchor: firstLine, position: "before", wrapper: besideLineWrapper(textRight(firstLine) - column.left + TRIGGER_GAP_PX) };
+    return { anchor: releaseDate, position: "append", wrapper: besideLineWrapper(TRIGGER_GAP_PX) };
   },
   observer: { navKey: "pathname" },
 });
+
+function besideLineWrapper(marginLeft: number) {
+  return { tagName: "div", style: `${BESIDE_LINE_STYLE}; margin-left: ${Math.round(marginLeft)}px` };
+}
 
 // Where the words end, not their box: the column stretches to the end of the line.
 function textRight(line: HTMLElement): number {
