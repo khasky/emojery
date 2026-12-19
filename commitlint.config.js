@@ -56,6 +56,7 @@ const scopes = [
   "threads",
   "tmdb",
   "trigger",
+  "truthsocial",
   "ui",
   "vote",
   "x",
