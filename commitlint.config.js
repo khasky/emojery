@@ -13,6 +13,7 @@ const scopes = [
   "auth",
   "background",
   "badge",
+  "bluesky",
   "brand",
   "browser",
   "build",
