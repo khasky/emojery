@@ -129,6 +129,7 @@ describe("matchPatternsForSite", () => {
       "https://www.imdb.com/*",
       "https://www.metacritic.com/*",
       "https://opencritic.com/*",
+      "https://mastodon.social/*",
     ]);
   });
 });
