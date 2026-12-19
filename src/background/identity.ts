@@ -100,6 +100,7 @@ export type SignInResult = { ok: true } | { ok: false; refusal: SignInRefusal };
 const BUILD_CODES: Readonly<Record<string, string>> = {
   nlkebphkgappggophjobchogdmdiaajd: "chrome",
   jbmbhihbhpnidhfmepifgkeblikjdpcp: "edge",
+  mhhocfjdlfpckobonejmkgcakgejinad: "opera",
   aooajklhnjjhmmffihjjofjkhpekbpaa: "staging",
   "extension@emojery.app": "firefox",
 };
