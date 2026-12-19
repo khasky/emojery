@@ -193,6 +193,34 @@ describe("runAutoPress", () => {
     expect(await getAutoNative(target, "u1")).toBeNull();
   });
 
+  it("goes through the site's menu where it has one, and clears the earlier entry on a switch", async () => {
+    const opener = connectedButton(false);
+    const own = new Set<string>();
+    const choose = vi.fn(async (action: "like" | "dislike", pressed: boolean) => {
+      if (pressed) own.add(action);
+      else own.delete(action);
+      return true;
+    });
+    const point = makePoint({ like: opener, dislike: opener, likePressed: () => own.has("like"), dislikePressed: () => own.has("dislike"), choose });
+    const press = vi.fn();
+
+    await runAutoPress(point, "👍", "u1", { press, pickFb: vi.fn() });
+    expect([...own]).toEqual(["like"]);
+    await runAutoPress(point, "👎", "u1", { press, pickFb: vi.fn() });
+    expect([...own]).toEqual(["dislike"]);
+    expect(await getAutoNative(target, "u1")).toBe("dislike");
+    await runAutoPress(point, null, "u1", { press, pickFb: vi.fn() });
+    expect([...own]).toEqual([]);
+    expect(press).not.toHaveBeenCalled();
+  });
+
+  it("records nothing when the menu entry could not be reached", async () => {
+    const opener = connectedButton(false);
+    const point = makePoint({ like: opener, likePressed: () => false, choose: vi.fn().mockResolvedValue(false) });
+    await runAutoPress(point, "👍", "u1", { press: vi.fn(), pickFb: vi.fn() });
+    expect(await getAutoNative(target, "u1")).toBeNull();
+  });
+
   it("never presses a disconnected control", async () => {
     const like = document.createElement("button");
     like.setAttribute("aria-pressed", "false");

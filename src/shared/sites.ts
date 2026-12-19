@@ -123,6 +123,7 @@ export const SUPPORTED_SITES = [
   { site: "truthsocial", label: "Truth Social", hosts: ["truthsocial.com"], homeUrl: "https://truthsocial.com/" },
   // The dashboard host only: a blog's own `<name>.tumblr.com` page is a theme of its author's.
   { site: "tumblr", label: "Tumblr", hosts: ["www.tumblr.com"], urlHosts: ["tumblr.com", "www.tumblr.com"], homeUrl: "https://www.tumblr.com/" },
+  { site: "wonderful", label: "wonderful.dev", hosts: ["wonderful.dev"], homeUrl: "https://wonderful.dev/" },
 ] as const satisfies readonly SiteDescriptorInput[];
 
 // DERIVED single source of truth for the site-id union - adding a row above adds

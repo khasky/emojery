@@ -63,6 +63,7 @@ const scopes = [
   "tumblr",
   "ui",
   "vote",
+  "wonderful",
   "x",
   "youtube",
 ];

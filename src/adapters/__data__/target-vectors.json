@@ -175,6 +175,13 @@
       "targetId": "828009069026721792",
       "variantUrls": ["https://www.tumblr.com/staff/828009069026721792/premium-just-got-better", "https://www.tumblr.com/Staff/828009069026721792/?source=share", "https://tumblr.com/staff/828009069026721792"],
       "noTargetUrls": ["https://www.tumblr.com/staff", "https://www.tumblr.com/tagged/2026", "https://staff.tumblr.com/post/828009069026721792"]
+    },
+    {
+      "site": "wonderful",
+      "url": "https://wonderful.dev/khasky/post/thread_qvh4l82zbt0c2se5u44qphc6",
+      "targetId": "thread_qvh4l82zbt0c2se5u44qphc6",
+      "variantUrls": ["https://wonderful.dev/khasky/post/thread_qvh4l82zbt0c2se5u44qphc6/", "https://wonderful.dev/khasky/post/thread_qvh4l82zbt0c2se5u44qphc6?x=1"],
+      "noTargetUrls": ["https://wonderful.dev/khasky", "https://wonderful.dev/khasky/post/thread_short", "https://evil.example/khasky/post/thread_qvh4l82zbt0c2se5u44qphc6"]
     }
   ],
   "notUrlDerivable": [{ "site": "gitlab", "why": "the canonical id is GitLab's numeric project id, read from the page" }, { "site": "facebook", "why": "photo and lazy-permalink identities are resolved from the DOM" }]

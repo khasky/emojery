@@ -134,6 +134,7 @@ describe("matchPatternsForSite", () => {
       "https://www.minds.com/*",
       "https://truthsocial.com/*",
       "https://www.tumblr.com/*",
+      "https://wonderful.dev/*",
     ]);
   });
 });
