@@ -12,6 +12,7 @@ const STATUS_SELECTOR = '[id^="status-"]';
 // A group may turn on voting, and Upvote then stands where Like does.
 const LIKE_BUTTON_SELECTOR = 'button[aria-label="Like"], button[aria-label="Upvote"]';
 const DATE_LINK_SELECTOR = "a[href]:has(time)";
+const QUOTED_POST_SELECTOR = '[data-testid="quoted-status"]';
 
 const POST_PATH_RE = /^\/@([A-Za-z0-9_.-]+)\/(?:posts\/)?([1-9]\d{0,19})\/?$/;
 const GROUP_POST_PATH_RE = /^\/group\/[^/]+\/posts\/([1-9]\d{0,19})\/?$/;
@@ -52,16 +53,15 @@ export function likePressedFromClasses(className: string): boolean | null {
   return classes.includes("hover:text-secondary-500") ? false : null;
 }
 
-// The row element names its own post; the date link adds the author for the URL. A quoted
-// post has a date link too, so a link counts only when it agrees with the row.
+// The date link names the post a row shows. A ReTruth's own row id belongs to the ReTruth, not
+// to that post, and a quoted post brings a date link of its own. The opened post has no date
+// link, so there the row id stands.
 function ownPostRef(status: HTMLElement): TruthSocialPostRef | null {
+  const dateLink = queryAll<HTMLAnchorElement>(status, [DATE_LINK_SELECTOR]).find((link) => !link.closest(QUOTED_POST_SELECTOR));
+  const shown = extractTruthSocialPostRef(dateLink?.getAttribute("href") ?? null);
+  if (shown) return shown;
   const postId = status.id.match(/^status-([1-9]\d{0,19})$/)?.[1];
-  if (!postId) return null;
-  for (const link of queryAll<HTMLAnchorElement>(status, [DATE_LINK_SELECTOR])) {
-    const ref = extractTruthSocialPostRef(link.getAttribute("href"));
-    if (ref?.postId === postId) return ref;
-  }
-  return { postId };
+  return postId ? { postId } : null;
 }
 
 interface TruthSocialPostRef {
