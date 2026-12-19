@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { describe, expect, it } from "vitest";
 import { expectMatchesRegistryHosts } from "./test-fixtures";
-import tumblrAdapter, { extractTumblrPostRef, tumblrTargetFromRef } from "./tumblr";
+import tumblrAdapter, { extractTumblrPostRef, likePressedFromIcon, tumblrTargetFromRef } from "./tumblr";
 
 describe("tumblr adapter", () => {
   it("matches its registry hosts only", () => {
@@ -33,5 +33,17 @@ describe("extractTumblrPostRef", () => {
 
   it("does not read the site's own sections as blogs", () => {
     for (const section of ["tagged", "search", "post", "Explore"]) expect(extractTumblrPostRef(`https://www.tumblr.com/${section}/828009069026721792`)).toBeNull();
+  });
+});
+
+describe("likePressedFromIcon", () => {
+  it("reads the filled and the outlined heart at any size", () => {
+    expect(likePressedFromIcon("#managed-icon__ds-like-filled-24")).toBe(true);
+    expect(likePressedFromIcon("#managed-icon__ds-like-outline-20")).toBe(false);
+  });
+
+  it("gives no answer for another icon or none", () => {
+    expect(likePressedFromIcon("#managed-icon__heart")).toBeNull();
+    expect(likePressedFromIcon(null)).toBeNull();
   });
 });
