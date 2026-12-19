@@ -208,6 +208,7 @@ Curious what's next? Check the [roadmap](https://emojery.app/roadmap?utm_source=
 | [Metacritic](https://emojery.app/metacritic-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Movies · TV shows · Seasons · Games |
 | [OpenCritic](https://emojery.app/opencritic-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Games |
 | [Bluesky](https://emojery.app/bluesky-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Posts |
+| [Mastodon](https://emojery.app/mastodon-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Posts on mastodon.social |
 
 [250+ more sites on the roadmap](https://emojery.app/roadmap?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites).
 

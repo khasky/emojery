@@ -87,6 +87,7 @@ describe("unauthenticated e2e scenarios cover every registered site", () => {
       metacritic: "https://www.metacritic.com/movie/resident-evil-2026/",
       opencritic: "https://opencritic.com/game/12090/elden-ring",
       bluesky: "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l",
+      mastodon: "https://mastodon.social/@Mastodon/117762358651459689",
     };
     for (const site of URL_DERIVABLE_SITES) {
       const url = representativeUrl[site];

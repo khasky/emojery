@@ -130,6 +130,7 @@ describe("matchPatternsForSite", () => {
       "https://www.metacritic.com/*",
       "https://opencritic.com/*",
       "https://bsky.app/*",
+      "https://mastodon.social/*",
     ]);
   });
 });

@@ -141,6 +141,19 @@
       "targetId": "bsky.app/3l6oveex3ii2l",
       "variantUrls": ["https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l/", "https://bsky.app/profile/Bsky.App/post/3l6oveex3ii2l?ref=x"],
       "noTargetUrls": ["https://bsky.app/profile/bsky.app", "https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur/post/3l6oveex3ii2l", "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l/liked-by", "https://evil.example/profile/bsky.app/post/3l6oveex3ii2l"]
+    },
+    {
+      "site": "mastodon",
+      "url": "https://mastodon.social/@Mastodon/117762358651459689",
+      "targetId": "117762358651459689",
+      "variantUrls": [
+        "https://mastodon.social/@Mastodon/117762358651459689/",
+        "https://mastodon.social/deck/@Mastodon/117762358651459689",
+        "https://mastodon.social/@user@example.org/117762358651459689",
+        "https://mastodon.social/users/Mastodon/statuses/117762358651459689",
+        "https://mastodon.social/statuses/117762358651459689"
+      ],
+      "noTargetUrls": ["https://mastodon.social/@Mastodon", "https://mastodon.social/@Mastodon/117762358651459689/reblogs", "https://mastodon.online/@Mastodon/117762358651459689"]
     }
   ],
   "notUrlDerivable": [{ "site": "gitlab", "why": "the canonical id is GitLab's numeric project id, read from the page" }, { "site": "facebook", "why": "photo and lazy-permalink identities are resolved from the DOM" }]
