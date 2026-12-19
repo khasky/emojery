@@ -9,7 +9,8 @@ import { parseSiteHref } from "./url-target";
 const ACTION_ROW_SELECTORS = ['[data-testid="status-action-bar"]'];
 const STATUS_SELECTOR = '[id^="status-"]';
 // The site ships in English only, so the label is a stable handle.
-const LIKE_BUTTON_SELECTOR = 'button[aria-label="Like"], button[aria-label="Liked"], button[aria-label="Unlike"]';
+// A group may turn on voting, and Upvote then stands where Like does.
+const LIKE_BUTTON_SELECTOR = 'button[aria-label="Like"], button[aria-label="Upvote"]';
 const DATE_LINK_SELECTOR = "a[href]:has(time)";
 
 const POST_PATH_RE = /^\/@([A-Za-z0-9_.-]+)\/(?:posts\/)?([1-9]\d{0,19})\/?$/;
@@ -33,7 +34,7 @@ const truthsocialAdapter = defineSiteAdapter({
   },
   resolveBinding: (row, _ctx, { likeButton }) => {
     const slot = slotOrSelf(likeButton, row);
-    return { anchor: slot, position: "after", nativeElement: likeButton, replaceElement: slot };
+    return { anchor: slot, position: "after", nativeElement: likeButton, replaceElement: slot, nativeVote: { like: likeButton, likePressed: () => likePressedFromClasses(likeButton.className) } };
   },
   observer: {
     attributeFilter: ["href", "id"],
@@ -42,6 +43,14 @@ const truthsocialAdapter = defineSiteAdapter({
     plugins: [urlChangeRescan()],
   },
 });
+
+// The button's label and role never change, only its color: the accent is applied outright
+// once pressed and on hover before that. Neither class means the page was restyled.
+export function likePressedFromClasses(className: string): boolean | null {
+  const classes = className.split(/\s+/);
+  if (classes.includes("text-secondary-500")) return true;
+  return classes.includes("hover:text-secondary-500") ? false : null;
+}
 
 // The row element names its own post; the date link adds the author for the URL. A quoted
 // post has a date link too, so a link counts only when it agrees with the row.

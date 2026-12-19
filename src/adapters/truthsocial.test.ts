@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { describe, expect, it } from "vitest";
 import { expectMatchesRegistryHosts } from "./test-fixtures";
-import truthsocialAdapter, { extractTruthSocialPostRef, truthsocialTargetFromRef } from "./truthsocial";
+import truthsocialAdapter, { extractTruthSocialPostRef, likePressedFromClasses, truthsocialTargetFromRef } from "./truthsocial";
 
 describe("truthsocial adapter", () => {
   it("matches its registry hosts only", () => {
@@ -39,5 +39,16 @@ describe("extractTruthSocialPostRef", () => {
 
   it("links a post by its id when the page gives no author", () => {
     expect(truthsocialTargetFromRef({ postId: "117808651866525796" }).url).toBe("https://truthsocial.com/@i/posts/117808651866525796");
+  });
+});
+
+describe("likePressedFromClasses", () => {
+  it("tells a pressed Like from one that only lights up on hover", () => {
+    expect(likePressedFromClasses("flex w-full text-secondary-500")).toBe(true);
+    expect(likePressedFromClasses("flex w-full hover:text-secondary-500")).toBe(false);
+  });
+
+  it("gives no answer once the classes are gone", () => {
+    expect(likePressedFromClasses("flex w-full")).toBeNull();
   });
 });
