@@ -58,6 +58,7 @@ const scopes = [
   "trigger",
   "ui",
   "vote",
+  "wonderful",
   "x",
   "youtube",
 ];

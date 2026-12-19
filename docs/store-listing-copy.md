@@ -115,7 +115,7 @@ Used to inject the extension's packaged content scripts into already-open suppor
 ## Host permission justification
 
 ```text
-Access to the listed Facebook, Instagram, Reddit, YouTube, X, Threads, GitHub, GitLab, Amazon, Rotten Tomatoes, TMDB, IMDb, Metacritic and OpenCritic hosts is required to identify supported public content, insert the reaction interface and display its counts. User-enabled settings can hide native controls and link an emoji selection to a native reaction or vote on the current page; Auto-press is off by default. Access to api.emojery.app supports count lookups, the provider sign-in and the registration of the device key that signs reactions, reaction submissions and removals, account deletion and user-submitted bug reports. Access to emojery.app lets a packaged script expose the installed version and handle reaction links. Content scripts run only on the declared supported hosts, not arbitrary websites.
+Access to the listed Facebook, Instagram, Reddit, YouTube, X, Threads, GitHub, GitLab, Amazon, Rotten Tomatoes, TMDB, IMDb, Metacritic, OpenCritic and wonderful.dev hosts is required to identify supported public content, insert the reaction interface and display its counts. User-enabled settings can hide native controls and link an emoji selection to a native reaction or vote on the current page; Auto-press is off by default. Access to api.emojery.app supports count lookups, the provider sign-in and the registration of the device key that signs reactions, reaction submissions and removals, account deletion and user-submitted bug reports. Access to emojery.app lets a packaged script expose the installed version and handle reaction links. Content scripts run only on the declared supported hosts, not arbitrary websites.
 ```
 
 ## Homepage URL
@@ -211,7 +211,7 @@ Two things in the source are absent from that output by a build-time constant in
 
 HOW TO TEST
 
-The reaction button and counts appear without signing in on the 14 supported sites (x.com, facebook.com, reddit.com, instagram.com, youtube.com, github.com, gitlab.com, threads.com, amazon.com, rottentomatoes.com, themoviedb.org, imdb.com, metacritic.com, opencritic.com). github.com/torvalds/linux is a reliable page.
+The reaction button and counts appear without signing in on the 15 supported sites (x.com, facebook.com, reddit.com, instagram.com, youtube.com, github.com, gitlab.com, threads.com, amazon.com, rottentomatoes.com, themoviedb.org, imdb.com, metacritic.com, opencritic.com, wonderful.dev). github.com/torvalds/linux is a reliable page.
 
 To test reacting (desktop Firefox): open the extension, choose Sign in, tick both boxes and pick Google, Apple or Microsoft; sign in with a personal account on the provider's own page in the window that opens. Firefox for Android has no identity.launchWebAuthFlow, so there the add-on shows counts only.
 
@@ -253,7 +253,7 @@ Site access is limited to the listed sites - no <all_urls>. Two further hosts be
 
 HOW TO TEST
 
-No account is needed to see the reaction button and the counts. Open any supported page (youtube.com, reddit.com, github.com, gitlab.com, x.com, threads.com, facebook.com, instagram.com, amazon.com, rottentomatoes.com, themoviedb.org, imdb.com, metacritic.com, opencritic.com); github.com/torvalds/linux is a reliable page to check.
+No account is needed to see the reaction button and the counts. Open any supported page (youtube.com, reddit.com, github.com, gitlab.com, x.com, threads.com, facebook.com, instagram.com, amazon.com, rottentomatoes.com, themoviedb.org, imdb.com, metacritic.com, opencritic.com, wonderful.dev); github.com/torvalds/linux is a reliable page to check.
 
 To test reacting: open the popup, choose Sign in, tick both boxes and pick a provider (Google, Apple or Microsoft); sign in with a personal account on the provider's own page in the window that opens.
 
@@ -334,7 +334,7 @@ Emojery adds an emoji reaction control next to the native Like, Star and vote bu
 
 Site access is limited to those sites - no <all_urls>, and no wildcard host match beyond each site's own subdomains. Two further hosts belong to the extension itself: emojery.app for the sign-in hand-off and an installed-version marker, and api.emojery.app, the backend that serves counts, accepts reactions and completes the provider sign-in. No remote code is executed; the content security policy is script-src 'self'.
 
-No account is needed to see the reaction button and the counts. Install the extension and open any supported page (youtube.com, reddit.com, github.com, gitlab.com, x.com, threads.com, facebook.com, instagram.com, amazon.com, rottentomatoes.com, themoviedb.org, imdb.com, metacritic.com, opencritic.com). github.com/torvalds/linux is a reliable page to check.
+No account is needed to see the reaction button and the counts. Install the extension and open any supported page (youtube.com, reddit.com, github.com, gitlab.com, x.com, threads.com, facebook.com, instagram.com, amazon.com, rottentomatoes.com, themoviedb.org, imdb.com, metacritic.com, opencritic.com, wonderful.dev). github.com/torvalds/linux is a reliable page to check.
 
 To test reacting: open the popup, choose Sign in, tick both boxes and pick a provider (Google, Apple or Microsoft); sign in with a personal account on the provider's own page in the window that opens. The identity permission is what opens that window; the extension never hosts the provider's form.
 

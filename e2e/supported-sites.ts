@@ -334,6 +334,30 @@ export const SUPPORTED_SITE_SCENARIOS: SiteScenarioSpec[] = [
     expectHiddenNativeOnReplace: false,
   },
   {
+    site: "wonderful",
+    label: "wonderful.dev profile feed",
+    urlKey: "WONDERFUL_USER",
+    mountKeyPattern: "^wonderful:thread_[a-z0-9]{24}$",
+    nativeSelectors: ['[id^="timeline_thread_"] button:has(svg)'],
+    containerSelectors: ['[id^="timeline_thread_"]'],
+    scrollSteps: [0, 450, 900],
+    settleMs: 4_000,
+    // Signed out, the site offers no reaction of its own to hide.
+    expectHiddenNativeOnReplace: false,
+  },
+  {
+    site: "wonderful",
+    label: "wonderful.dev post detail",
+    urlKey: "WONDERFUL_POST",
+    mountKeyPattern: "^wonderful:thread_[a-z0-9]{24}$",
+    nativeSelectors: ['[id^="timeline_thread_"] button:has(svg)'],
+    containerSelectors: ['[id^="timeline_thread_"]'],
+    settleMs: 4_000,
+    maxHosts: 1,
+    // Signed out, the site offers no reaction of its own to hide.
+    expectHiddenNativeOnReplace: false,
+  },
+  {
     site: "facebook",
     label: "Facebook public page feed",
     urlKey: "FACEBOOK_PAGE",
