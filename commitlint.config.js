@@ -52,6 +52,7 @@ const scopes = [
   "site-auth",
   "sites",
   "staging",
+  "steam",
   "test",
   "threads",
   "tmdb",

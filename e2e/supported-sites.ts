@@ -334,6 +334,27 @@ export const SUPPORTED_SITE_SCENARIOS: SiteScenarioSpec[] = [
     expectHiddenNativeOnReplace: false,
   },
   {
+    site: "steam",
+    label: "Steam game page",
+    urlKey: "STEAM_GAME",
+    mountKeyPattern: "^steam:\\d+$",
+    nativeSelectors: ["#userReviews", "#userReviews .user_reviews_summary_row"],
+    containerSelectors: [".glance_ctn"],
+    maxHosts: 1,
+    expectHiddenNativeOnReplace: false,
+  },
+  {
+    site: "steam",
+    label: "Steam game page with a long review verdict",
+    urlKey: "STEAM_GAME_LONG_VERDICT",
+    mountKeyPattern: "^steam:\\d+$",
+    // No room beside the verdict, so the trigger sits on the release date line.
+    nativeSelectors: ["#userReviews", "#userReviews .user_reviews_summary_row"],
+    containerSelectors: [".glance_ctn"],
+    maxHosts: 1,
+    expectHiddenNativeOnReplace: false,
+  },
+  {
     site: "facebook",
     label: "Facebook public page feed",
     urlKey: "FACEBOOK_PAGE",
