@@ -114,6 +114,9 @@ export const SUPPORTED_SITES = [
   { site: "metacritic", label: "Metacritic", hosts: ["www.metacritic.com"], homeUrl: "https://www.metacritic.com/" },
   // OpenCritic serves the bare apex; `www.opencritic.com` 301s to it.
   { site: "opencritic", label: "OpenCritic", hosts: ["opencritic.com"], homeUrl: "https://opencritic.com/" },
+  // One server: status ids are local to the server that shows them, so another server needs
+  // an id form of its own.
+  { site: "mastodon", label: "Mastodon", hosts: ["mastodon.social"], homeUrl: "https://mastodon.social/" },
 ] as const satisfies readonly SiteDescriptorInput[];
 
 // DERIVED single source of truth for the site-id union - adding a row above adds
