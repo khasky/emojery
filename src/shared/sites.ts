@@ -118,6 +118,8 @@ export const SUPPORTED_SITES = [
   // One server: status ids are local to the server that shows them, so another server needs
   // an id form of its own.
   { site: "mastodon", label: "Mastodon", hosts: ["mastodon.social"], homeUrl: "https://mastodon.social/" },
+  // The bare apex 301s to www, but still shows up in shared links.
+  { site: "minds", label: "Minds", hosts: ["www.minds.com"], urlHosts: ["minds.com", "www.minds.com"], homeUrl: "https://www.minds.com/" },
 ] as const satisfies readonly SiteDescriptorInput[];
 
 // DERIVED single source of truth for the site-id union - adding a row above adds
