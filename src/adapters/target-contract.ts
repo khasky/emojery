@@ -19,6 +19,7 @@ import { githubTargetFromRef, repoRefFromHref } from "./github";
 import { extractImdbTitleRef, imdbTargetFromRef } from "./imdb";
 import { extractInstagramShortcode, instagramTargetFromRef } from "./instagram";
 import { extractMetacriticProductRef, metacriticTargetFromRef } from "./metacritic";
+import { extractMindsPostRef, mindsTargetFromRef } from "./minds";
 import { extractOpenCriticGameRef, opencriticTargetFromRef } from "./opencritic";
 import { extractRedditPostRef, redditTargetFromRef } from "./reddit";
 import { extractRottenTomatoesTitleRef, rottentomatoesTargetFromRef } from "./rottentomatoes";
@@ -34,7 +35,7 @@ interface DerivedTarget {
   url: string;
 }
 
-export const URL_DERIVABLE_SITES = ["x", "youtube", "reddit", "instagram", "threads", "github", "amazon", "rottentomatoes", "tmdb", "imdb", "metacritic", "opencritic"] as const;
+export const URL_DERIVABLE_SITES = ["x", "youtube", "reddit", "instagram", "threads", "github", "amazon", "rottentomatoes", "tmdb", "imdb", "metacritic", "opencritic", "minds"] as const;
 
 function derived(target: TargetRef | null): DerivedTarget | null {
   return target ? { targetId: target.targetId, url: target.url } : null;
@@ -102,6 +103,10 @@ export function deriveTargetFromUrl(site: string, url: string): DerivedTarget | 
     case "opencritic": {
       const ref = extractOpenCriticGameRef(url);
       return derived(ref && opencriticTargetFromRef(ref));
+    }
+    case "minds": {
+      const ref = extractMindsPostRef(url);
+      return derived(ref && mindsTargetFromRef(ref));
     }
     case "amazon": {
       const path = amazonPathname(url);
