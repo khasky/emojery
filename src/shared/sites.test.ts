@@ -133,6 +133,7 @@ describe("matchPatternsForSite", () => {
       "https://mastodon.social/*",
       "https://www.minds.com/*",
       "https://truthsocial.com/*",
+      "https://www.tumblr.com/*",
     ]);
   });
 });

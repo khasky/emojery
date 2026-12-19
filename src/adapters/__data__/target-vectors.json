@@ -168,6 +168,13 @@
       "targetId": "117808651866525796",
       "variantUrls": ["https://truthsocial.com/@realDonaldTrump/117808651866525796", "https://truthsocial.com/@i/posts/117808651866525796", "https://truthsocial.com/group/photographs/posts/117808651866525796", "https://truthsocial.com/@realDonaldTrump/posts/117808651866525796/?x=1"],
       "noTargetUrls": ["https://truthsocial.com/@realDonaldTrump", "https://truthsocial.com/@realDonaldTrump/posts/117808651866525796/retruths", "https://evil.example/@realDonaldTrump/posts/117808651866525796"]
+    },
+    {
+      "site": "tumblr",
+      "url": "https://www.tumblr.com/staff/828009069026721792",
+      "targetId": "828009069026721792",
+      "variantUrls": ["https://www.tumblr.com/staff/828009069026721792/premium-just-got-better", "https://www.tumblr.com/Staff/828009069026721792/?source=share", "https://tumblr.com/staff/828009069026721792"],
+      "noTargetUrls": ["https://www.tumblr.com/staff", "https://www.tumblr.com/tagged/2026", "https://staff.tumblr.com/post/828009069026721792"]
     }
   ],
   "notUrlDerivable": [{ "site": "gitlab", "why": "the canonical id is GitLab's numeric project id, read from the page" }, { "site": "facebook", "why": "photo and lazy-permalink identities are resolved from the DOM" }]

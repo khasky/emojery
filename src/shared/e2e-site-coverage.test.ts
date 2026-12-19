@@ -90,6 +90,7 @@ describe("unauthenticated e2e scenarios cover every registered site", () => {
       mastodon: "https://mastodon.social/@Mastodon/117762358651459689",
       minds: "https://www.minds.com/newsfeed/1980957025361727492",
       truthsocial: "https://truthsocial.com/@realDonaldTrump/posts/117808651866525796",
+      tumblr: "https://www.tumblr.com/staff/828009069026721792",
     };
     for (const site of URL_DERIVABLE_SITES) {
       const url = representativeUrl[site];

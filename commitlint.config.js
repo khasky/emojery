@@ -60,6 +60,7 @@ const scopes = [
   "tmdb",
   "trigger",
   "truthsocial",
+  "tumblr",
   "ui",
   "vote",
   "x",
