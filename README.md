@@ -213,6 +213,7 @@ Curious what's next? Check the [roadmap](https://emojery.app/roadmap?utm_source=
 | [Truth Social](https://emojery.app/truthsocial-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Posts |
 | [Tumblr](https://emojery.app/tumblr-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Posts |
 | [wonderful.dev](https://emojery.app/wonderful-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Posts |
+| [Steam](https://emojery.app/steam-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Games |
 
 [250+ more sites on the roadmap](https://emojery.app/roadmap?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites).
 

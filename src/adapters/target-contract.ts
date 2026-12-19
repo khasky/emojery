@@ -25,6 +25,7 @@ import { extractMindsPostRef, mindsTargetFromRef } from "./minds";
 import { extractOpenCriticGameRef, opencriticTargetFromRef } from "./opencritic";
 import { extractRedditPostRef, redditTargetFromRef } from "./reddit";
 import { extractRottenTomatoesTitleRef, rottentomatoesTargetFromRef } from "./rottentomatoes";
+import { extractSteamAppRef, steamTargetFromRef } from "./steam";
 import { extractThreadsPostRef, threadsTargetFromRef } from "./threads";
 import { extractTmdbTitleRef, tmdbTargetFromRef } from "./tmdb";
 import { extractTruthSocialPostRef, truthsocialTargetFromRef } from "./truthsocial";
@@ -40,7 +41,7 @@ interface DerivedTarget {
   url: string;
 }
 
-export const URL_DERIVABLE_SITES = ["x", "youtube", "reddit", "instagram", "threads", "github", "amazon", "rottentomatoes", "tmdb", "imdb", "metacritic", "opencritic", "bluesky", "mastodon", "minds", "truthsocial", "tumblr", "wonderful"] as const;
+export const URL_DERIVABLE_SITES = ["x", "youtube", "reddit", "instagram", "threads", "github", "amazon", "rottentomatoes", "tmdb", "imdb", "metacritic", "opencritic", "bluesky", "mastodon", "minds", "truthsocial", "tumblr", "wonderful", "steam"] as const;
 
 function derived(target: TargetRef | null): DerivedTarget | null {
   return target ? { targetId: target.targetId, url: target.url } : null;
@@ -132,6 +133,10 @@ export function deriveTargetFromUrl(site: string, url: string): DerivedTarget | 
     case "wonderful": {
       const ref = extractWonderfulPostRef(url);
       return derived(ref && wonderfulTargetFromRef(ref));
+    }
+    case "steam": {
+      const ref = extractSteamAppRef(url);
+      return derived(ref && steamTargetFromRef(ref));
     }
     case "amazon": {
       const path = amazonPathname(url);

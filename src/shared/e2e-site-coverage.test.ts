@@ -92,6 +92,7 @@ describe("unauthenticated e2e scenarios cover every registered site", () => {
       truthsocial: "https://truthsocial.com/@realDonaldTrump/posts/117808651866525796",
       tumblr: "https://www.tumblr.com/staff/828009069026721792",
       wonderful: "https://wonderful.dev/khasky/post/thread_qvh4l82zbt0c2se5u44qphc6",
+      steam: "https://store.steampowered.com/app/578080/PUBG_BATTLEGROUNDS/",
     };
     for (const site of URL_DERIVABLE_SITES) {
       const url = representativeUrl[site];

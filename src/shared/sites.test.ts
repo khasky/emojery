@@ -135,6 +135,7 @@ describe("matchPatternsForSite", () => {
       "https://truthsocial.com/*",
       "https://www.tumblr.com/*",
       "https://wonderful.dev/*",
+      "https://store.steampowered.com/*",
     ]);
   });
 });

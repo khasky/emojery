@@ -182,6 +182,13 @@
       "targetId": "thread_qvh4l82zbt0c2se5u44qphc6",
       "variantUrls": ["https://wonderful.dev/khasky/post/thread_qvh4l82zbt0c2se5u44qphc6/", "https://wonderful.dev/khasky/post/thread_qvh4l82zbt0c2se5u44qphc6?x=1"],
       "noTargetUrls": ["https://wonderful.dev/khasky", "https://wonderful.dev/khasky/post/thread_short", "https://evil.example/khasky/post/thread_qvh4l82zbt0c2se5u44qphc6"]
+    },
+    {
+      "site": "steam",
+      "url": "https://store.steampowered.com/app/578080/PUBG_BATTLEGROUNDS/",
+      "targetId": "578080",
+      "variantUrls": ["https://store.steampowered.com/app/578080", "https://store.steampowered.com/app/578080/?l=german", "https://store.steampowered.com/agecheck/app/578080/"],
+      "noTargetUrls": ["https://store.steampowered.com/sub/54029/", "https://store.steampowered.com/bundle/232/", "https://steamcommunity.com/app/578080"]
     }
   ],
   "notUrlDerivable": [{ "site": "gitlab", "why": "the canonical id is GitLab's numeric project id, read from the page" }, { "site": "facebook", "why": "photo and lazy-permalink identities are resolved from the DOM" }]
