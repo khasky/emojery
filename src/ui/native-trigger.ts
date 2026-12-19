@@ -372,23 +372,28 @@ export async function runAutoPress(point: PickerInsertionPoint, reaction: Reacti
     hasDislike: !!nv.dislike,
     hasFbMenu: !!fbMenu,
     likePressed: readPressed(nv.like, nv.likePressed),
-    dislikePressed: readPressed(nv.dislike),
+    dislikePressed: readPressed(nv.dislike, nv.dislikePressed),
     recorded,
   });
 
   switch (decision.kind) {
     case "none":
       return;
-    case "press-like": {
-      if (!nv.like?.isConnected) return;
-      deps.press(nv.like);
-      await setAutoNative(point.target, "like", userId);
-      return;
-    }
+    case "press-like":
     case "press-dislike": {
-      if (!nv.dislike?.isConnected) return;
-      deps.press(nv.dislike);
-      await setAutoNative(point.target, "dislike", userId);
+      const action = decision.kind === "press-like" ? "like" : "dislike";
+      const el = nv[action];
+      if (!el?.isConnected) return;
+      if (!nv.choose) {
+        deps.press(el);
+      } else {
+        if (recorded && recorded !== action) {
+          await undoRecordedPress(nv, recorded, deps);
+          await setAutoNative(point.target, null, userId);
+        }
+        if (!(await nv.choose(action, true))) return;
+      }
+      await setAutoNative(point.target, action, userId);
       return;
     }
     case "unpress": {
@@ -422,13 +427,15 @@ async function undoRecordedPress(nv: NativeVoteActions, recorded: NativeAutoActi
     const el = nv.like;
     if (!el?.isConnected) return; // nothing to undo against; the record is cleared either way
     if (readPressed(el, nv.likePressed) === false) return; // user already undid it
-    deps.press(el);
+    if (nv.choose) await nv.choose("like", false);
+    else deps.press(el);
     return;
   }
   if (recorded === "dislike") {
     const el = nv.dislike;
     if (!el?.isConnected) return;
-    if (readPressed(el) === false) return;
-    deps.press(el);
+    if (readPressed(el, nv.dislikePressed) === false) return;
+    if (nv.choose) await nv.choose("dislike", false);
+    else deps.press(el);
   }
 }

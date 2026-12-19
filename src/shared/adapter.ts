@@ -25,6 +25,15 @@ export interface NativeVoteActions {
    * unknown state can toggle a manual like off.
    */
   likePressed?: () => boolean | null;
+  /** The same read for `dislike`. */
+  dislikePressed?: () => boolean | null;
+  /**
+   * Sets or clears one action on a site that offers both as entries of one menu, where
+   * `like` and `dislike` name the button that opens it and a click on that does nothing
+   * by itself. Resolves false when the entry could not be reached. Such a site keeps the
+   * two side by side, so a switch between them has to clear the earlier one.
+   */
+  choose?: (action: "like" | "dislike", pressed: boolean) => Promise<boolean>;
   /**
    * Facebook's hover flyout with the 7 reactions; `trigger` is the Like
    * button that opens it. `findMenu` locates the OPENED flyout's reaction

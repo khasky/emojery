@@ -134,6 +134,13 @@
       "targetId": "12090",
       "variantUrls": ["https://opencritic.com/game/12090/elden-ring/", "https://opencritic.com/game/12090/elden-ring?utm_source=x", "https://opencritic.com/game/12090/a-completely-wrong-slug", "https://opencritic.com/game/12090/Elden-Ring"],
       "noTargetUrls": ["https://opencritic.com/game/12090", "https://opencritic.com/game/12090/elden-ring/reviews", "https://opencritic.com/outlet/56/ign", "https://opencritic.com/browse/all", "https://evil.example/game/12090/elden-ring"]
+    },
+    {
+      "site": "wonderful",
+      "url": "https://wonderful.dev/khasky/post/thread_qvh4l82zbt0c2se5u44qphc6",
+      "targetId": "thread_qvh4l82zbt0c2se5u44qphc6",
+      "variantUrls": ["https://wonderful.dev/khasky/post/thread_qvh4l82zbt0c2se5u44qphc6/", "https://wonderful.dev/khasky/post/thread_qvh4l82zbt0c2se5u44qphc6?x=1"],
+      "noTargetUrls": ["https://wonderful.dev/khasky", "https://wonderful.dev/khasky/post/thread_short", "https://evil.example/khasky/post/thread_qvh4l82zbt0c2se5u44qphc6"]
     }
   ],
   "notUrlDerivable": [{ "site": "gitlab", "why": "the canonical id is GitLab's numeric project id, read from the page" }, { "site": "facebook", "why": "photo and lazy-permalink identities are resolved from the DOM" }]
