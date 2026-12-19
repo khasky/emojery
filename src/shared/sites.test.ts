@@ -132,6 +132,7 @@ describe("matchPatternsForSite", () => {
       "https://bsky.app/*",
       "https://mastodon.social/*",
       "https://www.minds.com/*",
+      "https://truthsocial.com/*",
     ]);
   });
 });

@@ -120,6 +120,7 @@ export const SUPPORTED_SITES = [
   { site: "mastodon", label: "Mastodon", hosts: ["mastodon.social"], homeUrl: "https://mastodon.social/" },
   // The bare apex 301s to www, but still shows up in shared links.
   { site: "minds", label: "Minds", hosts: ["www.minds.com"], urlHosts: ["minds.com", "www.minds.com"], homeUrl: "https://www.minds.com/" },
+  { site: "truthsocial", label: "Truth Social", hosts: ["truthsocial.com"], homeUrl: "https://truthsocial.com/" },
 ] as const satisfies readonly SiteDescriptorInput[];
 
 // DERIVED single source of truth for the site-id union - adding a row above adds

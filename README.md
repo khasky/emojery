@@ -210,6 +210,7 @@ Curious what's next? Check the [roadmap](https://emojery.app/roadmap?utm_source=
 | [Bluesky](https://emojery.app/bluesky-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Posts |
 | [Mastodon](https://emojery.app/mastodon-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Posts on mastodon.social |
 | [Minds](https://emojery.app/minds-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Posts |
+| [Truth Social](https://emojery.app/truthsocial-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Posts |
 
 [250+ more sites on the roadmap](https://emojery.app/roadmap?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites).
 
