@@ -50,7 +50,7 @@ PRIVACY AND DATA
 
 SUPPORTED SITES
 
-Emojery currently supports 14 sites, including Facebook, Instagram, Reddit, YouTube and GitHub. Check https://emojery.app for the full list and supported content types.
+Emojery works on Facebook, Instagram, Reddit, YouTube, GitHub and more. See https://emojery.app for all supported sites and content types.
 
 Reactions are available on supported public content. Site support and fixes come through extension updates. You can request another site in the source repository.
 
@@ -185,13 +185,16 @@ YOUR RIGHTS
 Delete your account from the extension's Account tab: your reactions are removed from the counts and the data the service holds about you is erased; entries already published stay in the log under your pseudonym. You can object at any time to the use of your data for the public log and anti-abuse; deleting your account is the quickest way. Access, rectification, restriction and portability under GDPR/UK GDPR/CCPA/PIPEDA/PIPA. Contact: hello@emojery.app
 ```
 
-## Release notes (AMO and the Opera changelog, 1.1.1)
+## Release notes (AMO and the Opera changelog, 1.2.0)
 
 Opera takes the same text.
 
 ```text
-- A shorter sign-in screen: one line on what is public, then the two agreements.
-- The provider's sign-in window now opens at a usable size instead of a tiny one.
+- New sites: react on Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr and wonderful.dev posts, and on Steam game pages.
+- The browser may ask you to allow access to these sites after the update.
+- Auto-press: the OK hand emoji now presses Like by default.
+- TMDB: the reaction button sits in the icon row on every title layout.
+- The auto-press editor drags one emoji at a time, and the finished setup checklist closes by itself.
 ```
 
 ## Notes to reviewer (AMO, 3000 characters)
@@ -211,15 +214,15 @@ Two things in the source are absent from that output by a build-time constant in
 
 HOW TO TEST
 
-The reaction button and counts appear without signing in on the 21 supported sites (x.com, facebook.com, reddit.com, instagram.com, youtube.com, github.com, gitlab.com, threads.com, amazon.com, rottentomatoes.com, themoviedb.org, imdb.com, metacritic.com, opencritic.com, bsky.app, mastodon.social, minds.com, truthsocial.com, tumblr.com, wonderful.dev, store.steampowered.com). github.com/torvalds/linux is a reliable page.
+The reaction button and counts appear without signing in on every supported site (x.com, facebook.com, reddit.com, instagram.com, youtube.com, github.com, gitlab.com, threads.com, amazon.com, rottentomatoes.com, themoviedb.org, imdb.com, metacritic.com, opencritic.com, bsky.app, mastodon.social, minds.com, truthsocial.com, tumblr.com, wonderful.dev, store.steampowered.com). github.com/torvalds/linux is a reliable page.
 
 To test reacting (desktop Firefox): open the extension, choose Sign in, tick both boxes and pick Google, Apple or Microsoft; sign in with a personal account on the provider's own page in the window that opens. Firefox for Android has no identity.launchWebAuthFlow, so there the add-on shows counts only.
 
-VALIDATION WARNINGS: 0 errors, 17 warnings, all expected
+VALIDATION WARNINGS: no errors, two kinds of warnings, both expected
 
-15 x "Unsafe assignment to innerHTML" - one per bundle that carries Preact (the 14 site content scripts and the shared tracking-links chunk). Each hit is Preact's own dangerouslySetInnerHTML branch (f.__html == e.innerHTML || (e.innerHTML = f.__html)), inlined because content scripts are standalone bundles. Nothing reaches it: "grep -rn dangerouslySetInnerHTML src" returns nothing, and the only innerHTML in src is the unit-test DOM reset, which does not ship.
+"Unsafe assignment to innerHTML" - one per bundle that carries Preact (each site content script and the shared tracking-links chunk). Each hit is Preact's own dangerouslySetInnerHTML branch (f.__html == e.innerHTML || (e.innerHTML = f.__html)), inlined because content scripts are standalone bundles. Nothing reaches it: "grep -rn dangerouslySetInnerHTML src" returns nothing, and every innerHTML in src is in a test file, which does not ship.
 
-2 x "Manifest key not supported by the specified minimum version" - strict_min_version is 130.0 (the device key needs Ed25519 in WebCrypto), below the 140/142 that introduced data_collection_permissions. Firefox 130 to 139 get the extension's own data-collection disclosure on install instead.
+"Manifest key not supported by the specified minimum version" - strict_min_version is 130.0 (the device key needs Ed25519 in WebCrypto), below the 140/142 that introduced data_collection_permissions. Firefox 130 to 139 get the extension's own data-collection disclosure on install instead.
 ```
 
 ## Test Instructions (CWS, 500 characters)
@@ -235,7 +238,7 @@ To test reacting: open the popup, choose Sign in, tick both boxes and pick Googl
 ## Message to moderators (Opera)
 
 ```text
-Emojery adds an emoji reaction control next to the native Like, Star and vote buttons on 14 explicitly listed sites and shows the public reaction count for the item. The package is the same Chromium MV3 build submitted to the Chrome Web Store and Edge Add-ons.
+Emojery adds an emoji reaction control next to the native Like, Star and vote buttons on an explicit list of sites and shows the public reaction count for the item. The package is the same Chromium MV3 build submitted to the Chrome Web Store and Edge Add-ons.
 
 BUILD INSTRUCTIONS
 
@@ -330,7 +333,7 @@ Certifications (all 3 ticked, and what keeps each true):
 ## Notes for certification (Edge, 2000 characters)
 
 ```text
-Emojery adds an emoji reaction control next to the native Like, Star and vote buttons on 14 explicitly listed sites and shows the public reaction count for the item.
+Emojery adds an emoji reaction control next to the native Like, Star and vote buttons on an explicit list of sites and shows the public reaction count for the item.
 
 Site access is limited to those sites - no <all_urls>, and no wildcard host match beyond each site's own subdomains. Two further hosts belong to the extension itself: emojery.app for the sign-in hand-off and an installed-version marker, and api.emojery.app, the backend that serves counts, accepts reactions and completes the provider sign-in. No remote code is executed; the content security policy is script-src 'self'.
 

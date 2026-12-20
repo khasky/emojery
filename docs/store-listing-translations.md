@@ -1,10 +1,10 @@
 # Store Listing Translations
 
-The store listing in every locale the package ships, for stores that ask for a listing per language. Opera, for one, takes its language list from the package's `_locales` and wants a Summary and a Description in each language, not English. One section per shipped locale, for version 1.1.0.
+The store listing in every locale the package ships, for stores that ask for a listing per language. Opera, for one, takes its language list from the package's `_locales` and wants a Summary and a Description in each language, not English. One section per shipped locale, for version 1.2.0.
 
 - Summary: the locale's `extDescription` from the package; stores that read the manifest fill it in on their own.
 - Description: a shorter version of the English listing in `store-listing-copy.md`, with the public-log disclosure kept.
-- Changelog: the 1.1.0 release notes, without the Firefox-only item.
+- Changelog: the 1.2.0 release notes, without the minor interface item.
 
 ## Bangla (bn)
 
@@ -25,7 +25,7 @@ Emojery সমর্থিত ওয়েবসাইটগুলোতে Like
 
 কোনো বিজ্ঞাপন, ট্র্যাকার বা অ্যানালিটিক্স নেই। আপনার ইতিহাস আপনার ডিভাইসেই থাকে।
 
-Facebook, Instagram, Reddit, YouTube ও GitHub সহ ১৪টি সাইট সমর্থিত: https://emojery.app
+Facebook, Instagram, Reddit, YouTube, GitHub ও আরও অনেক সাইটে কাজ করে। সব সমর্থিত সাইট: https://emojery.app
 গোপনীয়তা নীতি: https://emojery.app/privacy
 সোর্স কোড: https://github.com/khasky/emojery
 ```
@@ -33,12 +33,10 @@ Facebook, Instagram, Reddit, YouTube ও GitHub সহ ১৪টি সাইট
 Changelog:
 
 ```text
-- ব্যক্তিগত Google, Apple বা Microsoft অ্যাকাউন্ট দিয়ে সাইন ইন; ইমেল কোড আর নেই। প্রতিটি প্রতিক্রিয়া আপনার ডিভাইসে স্বাক্ষরিত হয় এবং ছদ্মনামে পাবলিক লগে প্রকাশিত হয়।
-- আরও পাঁচটি সাইটে প্রতিক্রিয়া: Rotten Tomatoes, TMDB, IMDb, Metacritic ও OpenCritic।
-- এক ডিভাইসে একাধিক অ্যাকাউন্ট, প্রতিটির নিজস্ব সেটিংস ও নিজস্ব ইমোজি চিহ্ন।
-- অফলাইনে বা সংযোগ বিচ্ছিন্ন অবস্থায় দেওয়া প্রতিক্রিয়া সারিতে রাখা হয় এবং পরে পাঠানো হয়।
-- পুরনো সংস্করণ এখন নীরবে ব্যর্থ না হয়ে আপডেট করতে বলে।
-- Facebook, X, Threads, YouTube Shorts, GitHub ও GitLab-এর লেআউটের জন্য সংশোধন।
+- নতুন সাইট: Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr ও wonderful.dev-এর পোস্টে এবং Steam-এর গেম পেজে প্রতিক্রিয়া দিন।
+- আপডেটের পর ব্রাউজার এই সাইটগুলোতে অ্যাক্সেসের অনুমতি চাইতে পারে।
+- স্বয়ংক্রিয় চাপ: 👌 ইমোজি এখন ডিফল্টভাবে Like চাপে।
+- TMDB: প্রতিটি লেআউটে প্রতিক্রিয়ার বোতাম আইকনের সারিতে থাকে।
 ```
 
 ## Danish (da)
@@ -60,7 +58,7 @@ Der kræves ingen konto for at se antallet. For at reagere skal du logge ind med
 
 Ingen annoncer, ingen trackere, ingen analyse. Din historik bliver på din enhed.
 
-Understøtter 14 websteder, bl.a. Facebook, Instagram, Reddit, YouTube og GitHub: https://emojery.app
+Virker på Facebook, Instagram, Reddit, YouTube, GitHub og flere. Alle understøttede websteder: https://emojery.app
 Privatlivspolitik: https://emojery.app/privacy
 Kildekode: https://github.com/khasky/emojery
 ```
@@ -68,12 +66,10 @@ Kildekode: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Log ind med en personlig Google-, Apple- eller Microsoft-konto; e-mailkoden er væk. Hver reaktion signeres på din enhed og offentliggøres i den åbne log under et pseudonym.
-- Reaktioner på fem nye websteder: Rotten Tomatoes, TMDB, IMDb, Metacritic og OpenCritic.
-- Flere konti på én enhed, hver med egne indstillinger og eget emoji-mærke.
-- Reaktioner afgivet offline eller under et forbindelsestab sættes i kø og sendes senere.
-- En forældet version beder dig nu om at opdatere i stedet for at fejle i stilhed.
-- Rettelser til layoutet på Facebook, X, Threads, YouTube Shorts, GitHub og GitLab.
+- Nye websteder: reager på opslag på Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr og wonderful.dev samt på spilsider på Steam.
+- Browseren kan bede dig om at give adgang til disse websteder efter opdateringen.
+- Automatisk tryk: 👌 trykker nu som standard på Like.
+- TMDB: reaktionsknappen sidder i ikonrækken i alle layouts.
 ```
 
 ## German (de)
@@ -95,7 +91,7 @@ Zum Ansehen der Zahlen brauchst du kein Konto. Um zu reagieren, melde dich mit e
 
 Keine Werbung, keine Tracker, keine Analyse. Dein Verlauf bleibt auf deinem Gerät.
 
-Unterstützt 14 Websites, darunter Facebook, Instagram, Reddit, YouTube und GitHub: https://emojery.app
+Funktioniert auf Facebook, Instagram, Reddit, YouTube, GitHub und weiteren Websites. Alle unterstützten Websites: https://emojery.app
 Datenschutzerklärung: https://emojery.app/privacy
 Quellcode: https://github.com/khasky/emojery
 ```
@@ -103,12 +99,10 @@ Quellcode: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Anmeldung mit einem privaten Google-, Apple- oder Microsoft-Konto; der E-Mail-Code entfällt. Jede Reaktion wird auf deinem Gerät signiert und unter einem Pseudonym im offenen Log veröffentlicht.
-- Reaktionen auf fünf weiteren Websites: Rotten Tomatoes, TMDB, IMDb, Metacritic und OpenCritic.
-- Mehrere Konten auf einem Gerät, jedes mit eigenen Einstellungen und eigenem Emoji-Kennzeichen.
-- Reaktionen ohne Verbindung oder bei Verbindungsabbruch werden in eine Warteschlange gestellt und später gesendet.
-- Eine veraltete Version fordert jetzt zum Update auf, statt stillschweigend zu scheitern.
-- Korrekturen für die Layouts von Facebook, X, Threads, YouTube Shorts, GitHub und GitLab.
+- Neue Websites: Reagiere auf Beiträge bei Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr und wonderful.dev sowie auf Spieleseiten bei Steam.
+- Der Browser fragt nach dem Update möglicherweise nach dem Zugriff auf diese Websites.
+- Automatisches Drücken: 👌 drückt jetzt standardmäßig „Gefällt mir“.
+- TMDB: Der Reaktionsbutton sitzt in jedem Layout in der Symbolreihe.
 ```
 
 ## English (en)
@@ -130,7 +124,7 @@ No account is needed to read counts. To react, sign in with a personal Google, A
 
 No ads, no trackers, no analytics. Your history stays on your device.
 
-Supports 14 sites, including Facebook, Instagram, Reddit, YouTube and GitHub: https://emojery.app
+Works on Facebook, Instagram, Reddit, YouTube, GitHub and more. All supported sites: https://emojery.app
 Privacy policy: https://emojery.app/privacy
 Source code: https://github.com/khasky/emojery
 ```
@@ -138,12 +132,10 @@ Source code: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Sign in with a personal Google, Apple or Microsoft account; the email code is gone. Each reaction is signed on your device and published in the open log under a pseudonym.
-- Reactions on five more sites: Rotten Tomatoes, TMDB, IMDb, Metacritic and OpenCritic.
-- Several accounts on one device, each with its own settings and its own emoji mark.
-- Reactions made offline or during a dropped connection are queued and sent later.
-- An outdated version now asks you to update instead of failing silently.
-- Fixes for Facebook, X, Threads, YouTube Shorts, GitHub and GitLab layouts.
+- New sites: react on Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr and wonderful.dev posts, and on Steam game pages.
+- The browser may ask you to allow access to these sites after the update.
+- Auto-press: the OK hand emoji now presses Like by default.
+- TMDB: the reaction button sits in the icon row on every title layout.
 ```
 
 ## Spanish (es)
@@ -165,7 +157,7 @@ No necesitas cuenta para ver los recuentos. Para reaccionar, inicia sesión con 
 
 Sin anuncios, sin rastreadores, sin analíticas. Tu historial se queda en tu dispositivo.
 
-Compatible con 14 sitios, entre ellos Facebook, Instagram, Reddit, YouTube y GitHub: https://emojery.app
+Funciona en Facebook, Instagram, Reddit, YouTube, GitHub y otros sitios. Todos los sitios compatibles: https://emojery.app
 Política de privacidad: https://emojery.app/privacy
 Código fuente: https://github.com/khasky/emojery
 ```
@@ -173,12 +165,10 @@ Código fuente: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Inicio de sesión con una cuenta personal de Google, Apple o Microsoft; el código por correo desaparece. Cada reacción se firma en tu dispositivo y se publica en el registro abierto bajo un seudónimo.
-- Reacciones en cinco sitios más: Rotten Tomatoes, TMDB, IMDb, Metacritic y OpenCritic.
-- Varias cuentas en un mismo dispositivo, cada una con sus propios ajustes y su propio emoji distintivo.
-- Las reacciones hechas sin conexión o durante un corte se ponen en cola y se envían después.
-- Una versión obsoleta ahora te pide actualizar en lugar de fallar sin avisar.
-- Correcciones para los diseños de Facebook, X, Threads, YouTube Shorts, GitHub y GitLab.
+- Sitios nuevos: reacciona a publicaciones de Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr y wonderful.dev, y en las páginas de juegos de Steam.
+- Tras la actualización, el navegador puede pedirte permiso para acceder a estos sitios.
+- Pulsación automática: 👌 ahora pulsa Me gusta de forma predeterminada.
+- TMDB: el botón de reacción aparece en la fila de iconos en todos los diseños.
 ```
 
 ## Estonian (et)
@@ -200,7 +190,7 @@ Arvude vaatamiseks pole kontot vaja. Reageerimiseks logi sisse isikliku Google'i
 
 Reklaamideta, jälgijateta, analüütikata. Sinu ajalugu jääb sinu seadmesse.
 
-Toetab 14 saiti, sealhulgas Facebook, Instagram, Reddit, YouTube ja GitHub: https://emojery.app
+Töötab Facebookis, Instagramis, Redditis, YouTube’is, GitHubis ja mujal. Kõik toetatud saidid: https://emojery.app
 Privaatsuspoliitika: https://emojery.app/privacy
 Lähtekood: https://github.com/khasky/emojery
 ```
@@ -208,12 +198,10 @@ Lähtekood: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Sisselogimine isikliku Google'i, Apple'i või Microsofti kontoga; e-posti kood kadus. Iga reaktsioon allkirjastatakse sinu seadmes ja avaldatakse avatud logis pseudonüümi all.
-- Reaktsioonid veel viiel saidil: Rotten Tomatoes, TMDB, IMDb, Metacritic ja OpenCritic.
-- Mitu kontot ühes seadmes, igaühel oma seaded ja oma emoji-tähis.
-- Võrguühenduseta või katkenud ühenduse ajal tehtud reaktsioonid pannakse järjekorda ja saadetakse hiljem.
-- Aegunud versioon palub nüüd uuendada, selle asemel et vaikselt ebaõnnestuda.
-- Parandused Facebooki, X-i, Threadsi, YouTube Shortsi, GitHubi ja GitLabi paigutustele.
+- Uued saidid: reageeri Bluesky, Mastodoni (mastodon.social), Mindsi, Truth Sociali, Tumblri ja wonderful.dev-i postitustele ning Steami mängulehtedel.
+- Pärast uuendust võib brauser küsida luba neile saitidele juurdepääsuks.
+- Automaatne vajutamine: 👌 vajutab nüüd vaikimisi meeldimise nuppu.
+- TMDB: reaktsiooninupp on igas paigutuses ikoonide reas.
 ```
 
 ## Finnish (fi)
@@ -235,7 +223,7 @@ Määrien katsomiseen ei tarvita tiliä. Reagoidaksesi kirjaudu henkilökohtaise
 
 Ei mainoksia, ei seurantaa, ei analytiikkaa. Historiasi pysyy laitteellasi.
 
-Tukee 14 sivustoa, mm. Facebook, Instagram, Reddit, YouTube ja GitHub: https://emojery.app
+Toimii Facebookissa, Instagramissa, Redditissä, YouTubessa, GitHubissa ja muualla. Kaikki tuetut sivustot: https://emojery.app
 Tietosuojakäytäntö: https://emojery.app/privacy
 Lähdekoodi: https://github.com/khasky/emojery
 ```
@@ -243,12 +231,10 @@ Lähdekoodi: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Kirjautuminen henkilökohtaisella Google-, Apple- tai Microsoft-tilillä; sähköpostikoodi poistui. Jokainen reaktio allekirjoitetaan laitteellasi ja julkaistaan avoimessa lokissa salanimellä.
-- Reaktiot viidellä uudella sivustolla: Rotten Tomatoes, TMDB, IMDb, Metacritic ja OpenCritic.
-- Useita tilejä samalla laitteella, kullakin omat asetukset ja oma emoji-tunnus.
-- Ilman yhteyttä tai yhteyskatkon aikana tehdyt reaktiot jonotetaan ja lähetetään myöhemmin.
-- Vanhentunut versio pyytää nyt päivittämään sen sijaan, että se epäonnistuisi hiljaa.
-- Korjauksia Facebookin, X:n, Threadsin, YouTube Shortsin, GitHubin ja GitLabin asetteluihin.
+- Uudet sivustot: reagoi julkaisuihin Blueskyssa, Mastodonissa (mastodon.social), Mindsissa, Truth Socialissa, Tumblrissa ja wonderful.devissä sekä Steamin pelisivuilla.
+- Selain voi päivityksen jälkeen pyytää lupaa käyttää näitä sivustoja.
+- Automaattinen painallus: 👌 painaa nyt oletuksena tykkäystä.
+- TMDB: reaktiopainike on kuvakerivillä kaikissa asetteluissa.
 ```
 
 ## French (fr)
@@ -270,7 +256,7 @@ Aucun compte n'est nécessaire pour voir les compteurs. Pour réagir, connectez-
 
 Pas de publicité, pas de traceurs, pas d'analytique. Votre historique reste sur votre appareil.
 
-Prend en charge 14 sites, dont Facebook, Instagram, Reddit, YouTube et GitHub : https://emojery.app
+Fonctionne sur Facebook, Instagram, Reddit, YouTube, GitHub et d’autres sites. Tous les sites pris en charge : https://emojery.app
 Politique de confidentialité : https://emojery.app/privacy
 Code source : https://github.com/khasky/emojery
 ```
@@ -278,12 +264,10 @@ Code source : https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Connexion avec un compte personnel Google, Apple ou Microsoft ; le code par e-mail disparaît. Chaque réaction est signée sur votre appareil et publiée dans le journal ouvert sous un pseudonyme.
-- Réactions sur cinq nouveaux sites : Rotten Tomatoes, TMDB, IMDb, Metacritic et OpenCritic.
-- Plusieurs comptes sur un même appareil, chacun avec ses propres réglages et son propre emoji distinctif.
-- Les réactions faites hors ligne ou pendant une coupure sont mises en file d'attente et envoyées plus tard.
-- Une version obsolète demande désormais une mise à jour au lieu d'échouer en silence.
-- Corrections pour les mises en page de Facebook, X, Threads, YouTube Shorts, GitHub et GitLab.
+- Nouveaux sites : réagissez aux publications de Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr et wonderful.dev, et sur les pages de jeux de Steam.
+- Après la mise à jour, le navigateur peut vous demander d’autoriser l’accès à ces sites.
+- Appui automatique : 👌 appuie désormais sur J’aime par défaut.
+- TMDB : le bouton de réaction se trouve dans la rangée d’icônes sur toutes les mises en page.
 ```
 
 ## Hindi (hi)
@@ -305,7 +289,7 @@ Emojery समर्थित वेबसाइटों पर Like, Star औ�
 
 कोई विज्ञापन, ट्रैकर या एनालिटिक्स नहीं। आपका इतिहास आपके डिवाइस पर ही रहता है।
 
-Facebook, Instagram, Reddit, YouTube और GitHub सहित 14 साइटें समर्थित: https://emojery.app
+Facebook, Instagram, Reddit, YouTube, GitHub और अन्य साइटों पर काम करता है। सभी समर्थित साइटें: https://emojery.app
 गोपनीयता नीति: https://emojery.app/privacy
 सोर्स कोड: https://github.com/khasky/emojery
 ```
@@ -313,12 +297,10 @@ Facebook, Instagram, Reddit, YouTube और GitHub सहित 14 साइट�
 Changelog:
 
 ```text
-- निजी Google, Apple या Microsoft खाते से साइन इन; ईमेल कोड अब नहीं है। हर प्रतिक्रिया आपके डिवाइस पर हस्ताक्षरित होती है और छद्म नाम के तहत खुले लॉग में प्रकाशित होती है।
-- पाँच और साइटों पर प्रतिक्रियाएँ: Rotten Tomatoes, TMDB, IMDb, Metacritic और OpenCritic।
-- एक डिवाइस पर कई खाते, हर एक की अपनी सेटिंग्स और अपना इमोजी चिह्न।
-- ऑफ़लाइन या कनेक्शन टूटने के दौरान दी गई प्रतिक्रियाएँ कतार में रखी जाती हैं और बाद में भेजी जाती हैं।
-- पुराना संस्करण अब चुपचाप विफल होने के बजाय अपडेट करने को कहता है।
-- Facebook, X, Threads, YouTube Shorts, GitHub और GitLab के लेआउट के लिए सुधार।
+- नई साइटें: Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr और wonderful.dev की पोस्ट पर और Steam के गेम पेजों पर प्रतिक्रिया दें।
+- अपडेट के बाद ब्राउज़र इन साइटों के एक्सेस की अनुमति माँग सकता है।
+- अपने आप दबाना: 👌 अब डिफ़ॉल्ट रूप से Like दबाता है।
+- TMDB: हर लेआउट में प्रतिक्रिया बटन आइकन की पंक्ति में रहता है।
 ```
 
 ## Hungarian (hu)
@@ -340,7 +322,7 @@ A számok megtekintéséhez nem kell fiók. Reagáláshoz jelentkezz be személy
 
 Nincs hirdetés, nincs nyomkövető, nincs analitika. Az előzményeid az eszközödön maradnak.
 
-14 webhelyet támogat, köztük a Facebookot, Instagramot, Redditet, YouTube-ot és GitHubot: https://emojery.app
+Működik a Facebookon, az Instagramon, a Redditen, a YouTube-on, a GitHubon és más webhelyeken. Az összes támogatott webhely: https://emojery.app
 Adatvédelmi irányelvek: https://emojery.app/privacy
 Forráskód: https://github.com/khasky/emojery
 ```
@@ -348,12 +330,10 @@ Forráskód: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Bejelentkezés személyes Google-, Apple- vagy Microsoft-fiókkal; az e-mailes kód megszűnt. Minden reakciót az eszközöd aláír, és álnéven megjelenik a nyílt naplóban.
-- Reakciók további öt webhelyen: Rotten Tomatoes, TMDB, IMDb, Metacritic és OpenCritic.
-- Több fiók egy eszközön, mindegyik saját beállításokkal és saját emoji-jelöléssel.
-- A kapcsolat nélkül vagy megszakadt kapcsolat alatt adott reakciók sorba kerülnek, és később mennek el.
-- Az elavult verzió most frissítést kér ahelyett, hogy csendben hibázna.
-- Javítások a Facebook, X, Threads, YouTube Shorts, GitHub és GitLab elrendezéséhez.
+- Új webhelyek: reagálj a Bluesky, a Mastodon (mastodon.social), a Minds, a Truth Social, a Tumblr és a wonderful.dev bejegyzéseire, valamint a Steam játékoldalain.
+- A frissítés után a böngésző engedélyt kérhet a webhelyek eléréséhez.
+- Automatikus megnyomás: a 👌 mostantól alapértelmezés szerint a Tetszik gombot nyomja meg.
+- TMDB: a reakciógomb minden elrendezésben az ikonsorban van.
 ```
 
 ## Italian (it)
@@ -375,7 +355,7 @@ Per vedere i conteggi non serve un account. Per reagire, accedi con un account p
 
 Niente pubblicità, niente tracker, niente analisi. La tua cronologia resta sul tuo dispositivo.
 
-Supporta 14 siti, tra cui Facebook, Instagram, Reddit, YouTube e GitHub: https://emojery.app
+Funziona su Facebook, Instagram, Reddit, YouTube, GitHub e altri siti. Tutti i siti supportati: https://emojery.app
 Informativa sulla privacy: https://emojery.app/privacy
 Codice sorgente: https://github.com/khasky/emojery
 ```
@@ -383,12 +363,10 @@ Codice sorgente: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Accesso con un account personale Google, Apple o Microsoft; il codice via email non c'è più. Ogni reazione viene firmata sul tuo dispositivo e pubblicata nel registro aperto con uno pseudonimo.
-- Reazioni su altri cinque siti: Rotten Tomatoes, TMDB, IMDb, Metacritic e OpenCritic.
-- Più account sullo stesso dispositivo, ognuno con impostazioni e simbolo emoji propri.
-- Le reazioni date offline o durante un'interruzione della connessione vengono messe in coda e inviate più tardi.
-- Una versione obsoleta ora chiede di aggiornare invece di fallire senza avvisare.
-- Correzioni ai layout di Facebook, X, Threads, YouTube Shorts, GitHub e GitLab.
+- Nuovi siti: reagisci ai post di Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr e wonderful.dev e alle pagine dei giochi di Steam.
+- Dopo l'aggiornamento il browser può chiederti di consentire l'accesso a questi siti.
+- Pressione automatica: 👌 ora preme Mi piace per impostazione predefinita.
+- TMDB: il pulsante di reazione si trova nella riga delle icone in ogni layout.
 ```
 
 ## Japanese (ja)
@@ -410,7 +388,7 @@ Emojery は、対応サイトの「いいね」、Star、投票ボタンの横�
 
 広告、トラッカー、分析はありません。履歴はお使いのデバイスに保存されます。
 
-Facebook、Instagram、Reddit、YouTube、GitHub など 14 サイトに対応: https://emojery.app
+Facebook、Instagram、Reddit、YouTube、GitHub などで使えます。対応サイトの一覧: https://emojery.app
 プライバシーポリシー: https://emojery.app/privacy
 ソースコード: https://github.com/khasky/emojery
 ```
@@ -418,12 +396,10 @@ Facebook、Instagram、Reddit、YouTube、GitHub など 14 サイトに対応: h
 Changelog:
 
 ```text
-- 個人の Google、Apple、Microsoft アカウントでサインインできるようになり、メールのコードは廃止されました。各リアクションはデバイス上で署名され、仮名で公開ログに公開されます。
-- 新たに 5 サイトでリアクション可能: Rotten Tomatoes、TMDB、IMDb、Metacritic、OpenCritic。
-- 1 台のデバイスで複数のアカウントを利用でき、それぞれに独自の設定と絵文字マークがあります。
-- オフライン時や接続が切れたときのリアクションはキューに入り、後で送信されます。
-- 古いバージョンは、黙って失敗する代わりに更新を促すようになりました。
-- Facebook、X、Threads、YouTube Shorts、GitHub、GitLab のレイアウトを修正。
+- 対応サイトを追加: Bluesky、Mastodon（mastodon.social）、Minds、Truth Social、Tumblr、wonderful.dev の投稿と、Steam のゲームページでリアクションできます。
+- 更新後、これらのサイトへのアクセス許可をブラウザーが求める場合があります。
+- 自動で押す機能: 👌 は既定で「いいね」を押すようになりました。
+- TMDB: どのレイアウトでもリアクションボタンがアイコンの列に表示されます。
 ```
 
 ## Korean (ko)
@@ -445,7 +421,7 @@ Emojery는 지원되는 웹사이트의 좋아요, Star, 투표 버튼 옆에 60
 
 광고, 추적기, 분석이 없습니다. 기록은 기기에만 저장됩니다.
 
-Facebook, Instagram, Reddit, YouTube, GitHub 등 14개 사이트 지원: https://emojery.app
+Facebook, Instagram, Reddit, YouTube, GitHub 등에서 사용할 수 있습니다. 지원되는 모든 사이트: https://emojery.app
 개인정보 처리방침: https://emojery.app/privacy
 소스 코드: https://github.com/khasky/emojery
 ```
@@ -453,12 +429,10 @@ Facebook, Instagram, Reddit, YouTube, GitHub 등 14개 사이트 지원: https:/
 Changelog:
 
 ```text
-- 개인 Google, Apple 또는 Microsoft 계정으로 로그인합니다. 이메일 코드는 없어졌습니다. 각 반응은 기기에서 서명되어 가명으로 공개 로그에 게시됩니다.
-- 다섯 개 사이트에서 새로 반응 가능: Rotten Tomatoes, TMDB, IMDb, Metacritic, OpenCritic.
-- 한 기기에서 여러 계정을 사용할 수 있으며, 계정마다 설정과 이모지 표시가 따로 있습니다.
-- 오프라인이거나 연결이 끊긴 동안 남긴 반응은 대기열에 넣었다가 나중에 전송합니다.
-- 오래된 버전은 이제 조용히 실패하는 대신 업데이트를 안내합니다.
-- Facebook, X, Threads, YouTube Shorts, GitHub, GitLab 레이아웃 수정.
+- 새 사이트: Bluesky, Mastodon(mastodon.social), Minds, Truth Social, Tumblr, wonderful.dev 게시물과 Steam 게임 페이지에서 반응을 남길 수 있습니다.
+- 업데이트 후 브라우저가 이 사이트들에 대한 접근 권한을 요청할 수 있습니다.
+- 자동 누르기: 이제 👌가 기본으로 좋아요를 누릅니다.
+- TMDB: 모든 레이아웃에서 반응 버튼이 아이콘 줄에 표시됩니다.
 ```
 
 ## Lithuanian (lt)
@@ -480,7 +454,7 @@ Skaičiams matyti paskyros nereikia. Norėdami reaguoti, prisijunkite su asmenin
 
 Jokių reklamų, sekiklių ar analitikos. Jūsų istorija lieka jūsų įrenginyje.
 
-Palaikoma 14 svetainių, tarp jų Facebook, Instagram, Reddit, YouTube ir GitHub: https://emojery.app
+Veikia „Facebook“, „Instagram“, „Reddit“, „YouTube“, „GitHub“ ir kitose svetainėse. Visos palaikomos svetainės: https://emojery.app
 Privatumo politika: https://emojery.app/privacy
 Šaltinio kodas: https://github.com/khasky/emojery
 ```
@@ -488,12 +462,10 @@ Privatumo politika: https://emojery.app/privacy
 Changelog:
 
 ```text
-- Prisijungimas su asmenine Google, Apple ar Microsoft paskyra; el. pašto kodo nebėra. Kiekviena reakcija pasirašoma jūsų įrenginyje ir skelbiama atvirame žurnale slapyvardžiu.
-- Reakcijos dar penkiose svetainėse: Rotten Tomatoes, TMDB, IMDb, Metacritic ir OpenCritic.
-- Kelios paskyros viename įrenginyje, kiekviena su savo nustatymais ir savo jaustuko žyme.
-- Reakcijos, pateiktos neprisijungus ar nutrūkus ryšiui, įtraukiamos į eilę ir išsiunčiamos vėliau.
-- Pasenusi versija dabar prašo atnaujinti, užuot tyliai nepavykusi.
-- Facebook, X, Threads, YouTube Shorts, GitHub ir GitLab išdėstymo pataisymai.
+- Naujos svetainės: reaguokite į „Bluesky“, „Mastodon“ (mastodon.social), „Minds“, „Truth Social“, „Tumblr“ ir wonderful.dev įrašus bei „Steam“ žaidimų puslapiuose.
+- Po atnaujinimo naršyklė gali paprašyti leisti pasiekti šias svetaines.
+- Automatinis spaudimas: 👌 dabar pagal numatytuosius nustatymus spaudžia „Patinka“.
+- TMDB: reakcijos mygtukas visuose išdėstymuose yra piktogramų eilutėje.
 ```
 
 ## Malay (ms)
@@ -515,7 +487,7 @@ Akaun tidak diperlukan untuk melihat kiraan. Untuk bertindak balas, log masuk de
 
 Tiada iklan, tiada penjejak, tiada analitik. Sejarah anda kekal pada peranti anda.
 
-Menyokong 14 laman, termasuk Facebook, Instagram, Reddit, YouTube dan GitHub: https://emojery.app
+Berfungsi di Facebook, Instagram, Reddit, YouTube, GitHub dan banyak lagi. Semua laman yang disokong: https://emojery.app
 Dasar privasi: https://emojery.app/privacy
 Kod sumber: https://github.com/khasky/emojery
 ```
@@ -523,12 +495,10 @@ Kod sumber: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Log masuk dengan akaun Google, Apple atau Microsoft peribadi; kod e-mel telah dibuang. Setiap reaksi ditandatangani pada peranti anda dan diterbitkan dalam log terbuka di bawah nama samaran.
-- Reaksi di lima laman lagi: Rotten Tomatoes, TMDB, IMDb, Metacritic dan OpenCritic.
-- Beberapa akaun pada satu peranti, setiap satu dengan tetapan dan tanda emoji tersendiri.
-- Reaksi yang dibuat semasa luar talian atau ketika sambungan terputus dimasukkan ke dalam baris gilir dan dihantar kemudian.
-- Versi lama kini meminta anda mengemas kini dan tidak lagi gagal secara senyap.
-- Pembetulan untuk susun atur Facebook, X, Threads, YouTube Shorts, GitHub dan GitLab.
+- Laman baharu: beri reaksi pada hantaran Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr dan wonderful.dev, serta pada halaman permainan Steam.
+- Selepas kemas kini, pelayar mungkin meminta kebenaran untuk mengakses laman ini.
+- Tekan automatik: 👌 kini menekan Suka secara lalai.
+- TMDB: butang reaksi berada dalam baris ikon pada setiap reka letak.
 ```
 
 ## Norwegian Bokmål (nb)
@@ -550,7 +520,7 @@ Du trenger ingen konto for å se tallene. For å reagere logger du på med en pe
 
 Ingen reklame, ingen sporere, ingen analyse. Historikken din blir på enheten din.
 
-Støtter 14 nettsteder, blant annet Facebook, Instagram, Reddit, YouTube og GitHub: https://emojery.app
+Fungerer på Facebook, Instagram, Reddit, YouTube, GitHub og flere. Alle støttede nettsteder: https://emojery.app
 Personvernerklæring: https://emojery.app/privacy
 Kildekode: https://github.com/khasky/emojery
 ```
@@ -558,12 +528,10 @@ Kildekode: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Pålogging med en personlig Google-, Apple- eller Microsoft-konto; e-postkoden er borte. Hver reaksjon signeres på enheten din og publiseres i den åpne loggen under et pseudonym.
-- Reaksjoner på fem nye nettsteder: Rotten Tomatoes, TMDB, IMDb, Metacritic og OpenCritic.
-- Flere kontoer på én enhet, hver med egne innstillinger og eget emoji-merke.
-- Reaksjoner gitt uten nett eller under brudd i forbindelsen settes i kø og sendes senere.
-- En utdatert versjon ber deg nå oppdatere i stedet for å feile i stillhet.
-- Rettelser for oppsettet på Facebook, X, Threads, YouTube Shorts, GitHub og GitLab.
+- Nye nettsteder: reager på innlegg på Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr og wonderful.dev, og på spillsider på Steam.
+- Nettleseren kan be deg om å gi tilgang til disse nettstedene etter oppdateringen.
+- Automatisk trykk: 👌 trykker nå på Liker som standard.
+- TMDB: reaksjonsknappen ligger i ikonraden i alle oppsett.
 ```
 
 ## Dutch (nl)
@@ -585,7 +553,7 @@ Voor het bekijken van de tellingen is geen account nodig. Om te reageren meld je
 
 Geen advertenties, geen trackers, geen analyse. Je geschiedenis blijft op je apparaat.
 
-Ondersteunt 14 sites, waaronder Facebook, Instagram, Reddit, YouTube en GitHub: https://emojery.app
+Werkt op Facebook, Instagram, Reddit, YouTube, GitHub en meer. Alle ondersteunde sites: https://emojery.app
 Privacybeleid: https://emojery.app/privacy
 Broncode: https://github.com/khasky/emojery
 ```
@@ -593,12 +561,10 @@ Broncode: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Aanmelden met een persoonlijk Google-, Apple- of Microsoft-account; de e-mailcode is verdwenen. Elke reactie wordt op je apparaat ondertekend en onder een pseudoniem in het open logboek gepubliceerd.
-- Reacties op vijf nieuwe sites: Rotten Tomatoes, TMDB, IMDb, Metacritic en OpenCritic.
-- Meerdere accounts op één apparaat, elk met eigen instellingen en een eigen emoji-kenmerk.
-- Reacties die offline of tijdens een verbroken verbinding worden gegeven, komen in een wachtrij en worden later verstuurd.
-- Een verouderde versie vraagt nu om te updaten in plaats van stil te falen.
-- Correcties voor de lay-out van Facebook, X, Threads, YouTube Shorts, GitHub en GitLab.
+- Nieuwe sites: reageer op berichten op Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr en wonderful.dev, en op gamepagina's van Steam.
+- Na de update kan de browser je vragen om toegang tot deze sites toe te staan.
+- Automatisch indrukken: 👌 drukt nu standaard op Vind ik leuk.
+- TMDB: de reactieknop staat in elke lay-out in de rij met pictogrammen.
 ```
 
 ## Polish (pl)
@@ -620,7 +586,7 @@ Do przeglądania liczników konto nie jest potrzebne. Aby zareagować, zaloguj s
 
 Bez reklam, bez trackerów, bez analityki. Twoja historia zostaje na Twoim urządzeniu.
 
-Obsługuje 14 serwisów, w tym Facebook, Instagram, Reddit, YouTube i GitHub: https://emojery.app
+Działa w serwisach Facebook, Instagram, Reddit, YouTube, GitHub i innych. Wszystkie obsługiwane serwisy: https://emojery.app
 Polityka prywatności: https://emojery.app/privacy
 Kod źródłowy: https://github.com/khasky/emojery
 ```
@@ -628,12 +594,10 @@ Kod źródłowy: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Logowanie osobistym kontem Google, Apple lub Microsoft; kod e-mail zniknął. Każda reakcja jest podpisywana na Twoim urządzeniu i publikowana w otwartym dzienniku pod pseudonimem.
-- Reakcje w pięciu nowych serwisach: Rotten Tomatoes, TMDB, IMDb, Metacritic i OpenCritic.
-- Kilka kont na jednym urządzeniu, każde z własnymi ustawieniami i własnym znakiem emoji.
-- Reakcje dodane offline lub podczas zerwania połączenia trafiają do kolejki i są wysyłane później.
-- Przestarzała wersja prosi teraz o aktualizację zamiast po cichu zawodzić.
-- Poprawki układu na Facebooku, X, Threads, YouTube Shorts, GitHubie i GitLabie.
+- Nowe serwisy: reaguj na wpisy w Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr i wonderful.dev oraz na stronach gier w Steam.
+- Po aktualizacji przeglądarka może poprosić o zgodę na dostęp do tych serwisów.
+- Automatyczne naciskanie: 👌 domyślnie naciska teraz „Lubię to”.
+- TMDB: przycisk reakcji znajduje się w rzędzie ikon w każdym układzie.
 ```
 
 ## Portuguese (Brazil) (pt-BR)
@@ -655,7 +619,7 @@ Não é preciso conta para ver as contagens. Para reagir, entre com uma conta pe
 
 Sem anúncios, sem rastreadores, sem análises. Seu histórico fica no seu dispositivo.
 
-Compatível com 14 sites, incluindo Facebook, Instagram, Reddit, YouTube e GitHub: https://emojery.app
+Funciona no Facebook, Instagram, Reddit, YouTube, GitHub e outros sites. Todos os sites compatíveis: https://emojery.app
 Política de privacidade: https://emojery.app/privacy
 Código-fonte: https://github.com/khasky/emojery
 ```
@@ -663,12 +627,10 @@ Código-fonte: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Login com uma conta pessoal do Google, Apple ou Microsoft; o código por e-mail acabou. Cada reação é assinada no seu dispositivo e publicada no registro aberto sob um pseudônimo.
-- Reações em mais cinco sites: Rotten Tomatoes, TMDB, IMDb, Metacritic e OpenCritic.
-- Várias contas em um dispositivo, cada uma com suas próprias configurações e seu próprio emoji de identificação.
-- Reações feitas offline ou durante uma queda de conexão entram em uma fila e são enviadas depois.
-- Uma versão desatualizada agora pede para atualizar em vez de falhar em silêncio.
-- Correções nos layouts do Facebook, X, Threads, YouTube Shorts, GitHub e GitLab.
+- Novos sites: reaja a publicações do Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr e wonderful.dev e em páginas de jogos da Steam.
+- Após a atualização, o navegador pode pedir permissão para acessar esses sites.
+- Pressionamento automático: 👌 agora pressiona Curtir por padrão.
+- TMDB: o botão de reação fica na linha de ícones em todos os layouts.
 ```
 
 ## Russian (ru)
@@ -690,7 +652,7 @@ Emojery добавляет более 600 эмодзи-реакций рядом
 
 Без рекламы, трекеров и аналитики. Ваша история остаётся на вашем устройстве.
 
-Поддерживаются 14 сайтов, в том числе Facebook, Instagram, Reddit, YouTube и GitHub: https://emojery.app
+Работает на Facebook, Instagram, Reddit, YouTube, GitHub и других сайтах. Все поддерживаемые сайты: https://emojery.app
 Политика конфиденциальности: https://emojery.app/privacy
 Исходный код: https://github.com/khasky/emojery
 ```
@@ -698,12 +660,10 @@ Emojery добавляет более 600 эмодзи-реакций рядом
 Changelog:
 
 ```text
-- Вход через личный аккаунт Google, Apple или Microsoft; код по почте больше не нужен. Каждая реакция подписывается на вашем устройстве и публикуется в открытом журнале под псевдонимом.
-- Реакции ещё на пяти сайтах: Rotten Tomatoes, TMDB, IMDb, Metacritic и OpenCritic.
-- Несколько аккаунтов на одном устройстве, у каждого свои настройки и своя эмодзи-метка.
-- Реакции, поставленные без сети или при обрыве связи, ставятся в очередь и отправляются позже.
-- Устаревшая версия теперь просит обновиться, а не молча перестаёт работать.
-- Исправления вёрстки на Facebook, X, Threads, YouTube Shorts, GitHub и GitLab.
+- Новые сайты: реагируйте на посты в Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr и wonderful.dev, а также на страницах игр в Steam.
+- После обновления браузер может попросить разрешить доступ к этим сайтам.
+- Автонажатие: 👌 теперь по умолчанию нажимает «Нравится».
+- TMDB: кнопка реакции стоит в ряду значков при любой раскладке страницы.
 ```
 
 ## Swedish (sv)
@@ -725,7 +685,7 @@ Du behöver inget konto för att se antalen. För att reagera loggar du in med e
 
 Ingen reklam, inga spårare, ingen analys. Din historik stannar på din enhet.
 
-Stöder 14 webbplatser, bland annat Facebook, Instagram, Reddit, YouTube och GitHub: https://emojery.app
+Fungerar på Facebook, Instagram, Reddit, YouTube, GitHub med flera. Alla webbplatser som stöds: https://emojery.app
 Integritetspolicy: https://emojery.app/privacy
 Källkod: https://github.com/khasky/emojery
 ```
@@ -733,12 +693,10 @@ Källkod: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Inloggning med ett personligt Google-, Apple- eller Microsoft-konto; e-postkoden är borta. Varje reaktion signeras på din enhet och publiceras i den öppna loggen under en pseudonym.
-- Reaktioner på fem nya webbplatser: Rotten Tomatoes, TMDB, IMDb, Metacritic och OpenCritic.
-- Flera konton på en enhet, vart och ett med egna inställningar och egen emoji-markering.
-- Reaktioner som görs offline eller vid ett avbrott köas och skickas senare.
-- En föråldrad version ber dig nu att uppdatera i stället för att tyst misslyckas.
-- Rättningar av layouten på Facebook, X, Threads, YouTube Shorts, GitHub och GitLab.
+- Nya webbplatser: reagera på inlägg på Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr och wonderful.dev samt på spelsidor på Steam.
+- Webbläsaren kan be dig tillåta åtkomst till de här webbplatserna efter uppdateringen.
+- Automatiskt tryck: 👌 trycker nu på Gilla som standard.
+- TMDB: reaktionsknappen sitter i ikonraden i alla layouter.
 ```
 
 ## Thai (th)
@@ -760,7 +718,7 @@ Emojery เพิ่มรีแอคชันอีโมจิกว่า 60
 
 ไม่มีโฆษณา ไม่มีตัวติดตาม ไม่มีการวิเคราะห์ ประวัติของคุณอยู่บนอุปกรณ์ของคุณ
 
-รองรับ 14 เว็บไซต์ รวมถึง Facebook, Instagram, Reddit, YouTube และ GitHub: https://emojery.app
+ใช้ได้บน Facebook, Instagram, Reddit, YouTube, GitHub และอื่น ๆ ดูเว็บไซต์ที่รองรับทั้งหมด: https://emojery.app
 นโยบายความเป็นส่วนตัว: https://emojery.app/privacy
 ซอร์สโค้ด: https://github.com/khasky/emojery
 ```
@@ -768,12 +726,10 @@ Emojery เพิ่มรีแอคชันอีโมจิกว่า 60
 Changelog:
 
 ```text
-- ลงชื่อเข้าใช้ด้วยบัญชี Google, Apple หรือ Microsoft ส่วนตัว ไม่มีรหัสทางอีเมลอีกต่อไป ทุกรีแอคชันลงนามบนอุปกรณ์ของคุณและเผยแพร่ในบันทึกสาธารณะภายใต้นามแฝง
-- รีแอคชันบนอีกห้าเว็บไซต์: Rotten Tomatoes, TMDB, IMDb, Metacritic และ OpenCritic
-- หลายบัญชีบนอุปกรณ์เดียว แต่ละบัญชีมีการตั้งค่าและเครื่องหมายอีโมจิของตัวเอง
-- รีแอคชันที่ทำขณะออฟไลน์หรือการเชื่อมต่อขาดจะเข้าคิวและส่งภายหลัง
-- เวอร์ชันที่ล้าสมัยจะขอให้อัปเดตแทนที่จะล้มเหลวเงียบ ๆ
-- แก้ไขเลย์เอาต์ของ Facebook, X, Threads, YouTube Shorts, GitHub และ GitLab
+- เว็บไซต์ใหม่: แสดงความรู้สึกต่อโพสต์บน Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr และ wonderful.dev รวมถึงหน้าเกมบน Steam
+- หลังอัปเดต เบราว์เซอร์อาจขอสิทธิ์เข้าถึงเว็บไซต์เหล่านี้
+- กดอัตโนมัติ: ตอนนี้ 👌 จะกดถูกใจเป็นค่าเริ่มต้น
+- TMDB: ปุ่มแสดงความรู้สึกอยู่ในแถวไอคอนในทุกเลย์เอาต์
 ```
 
 ## Ukrainian (uk)
@@ -795,7 +751,7 @@ Emojery додає понад 600 емодзі-реакцій поруч із к
 
 Без реклами, трекерів і аналітики. Ваша історія залишається на вашому пристрої.
 
-Підтримується 14 сайтів, зокрема Facebook, Instagram, Reddit, YouTube і GitHub: https://emojery.app
+Працює на Facebook, Instagram, Reddit, YouTube, GitHub та інших сайтах. Усі підтримувані сайти: https://emojery.app
 Політика конфіденційності: https://emojery.app/privacy
 Вихідний код: https://github.com/khasky/emojery
 ```
@@ -803,12 +759,10 @@ Emojery додає понад 600 емодзі-реакцій поруч із к
 Changelog:
 
 ```text
-- Вхід через особистий обліковий запис Google, Apple або Microsoft; код поштою більше не потрібен. Кожна реакція підписується на вашому пристрої та публікується у відкритому журналі під псевдонімом.
-- Реакції ще на п'яти сайтах: Rotten Tomatoes, TMDB, IMDb, Metacritic і OpenCritic.
-- Кілька облікових записів на одному пристрої, у кожного свої налаштування та своя емодзі-позначка.
-- Реакції, поставлені без мережі або під час обриву зв'язку, ставляться в чергу й надсилаються пізніше.
-- Застаріла версія тепер просить оновитися, а не мовчки перестає працювати.
-- Виправлення верстки на Facebook, X, Threads, YouTube Shorts, GitHub і GitLab.
+- Нові сайти: реагуйте на дописи в Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr і wonderful.dev, а також на сторінках ігор у Steam.
+- Після оновлення браузер може попросити дозволити доступ до цих сайтів.
+- Автонатискання: 👌 тепер за замовчуванням натискає «Подобається».
+- TMDB: кнопка реакції стоїть у ряду піктограм за будь-якого макета сторінки.
 ```
 
 ## Vietnamese (vi)
@@ -830,7 +784,7 @@ Không cần tài khoản để xem số lượng. Để bày tỏ cảm xúc, h
 
 Không quảng cáo, không trình theo dõi, không phân tích. Lịch sử của bạn ở lại trên thiết bị của bạn.
 
-Hỗ trợ 14 trang web, bao gồm Facebook, Instagram, Reddit, YouTube và GitHub: https://emojery.app
+Hoạt động trên Facebook, Instagram, Reddit, YouTube, GitHub và nhiều trang khác. Tất cả trang web được hỗ trợ: https://emojery.app
 Chính sách quyền riêng tư: https://emojery.app/privacy
 Mã nguồn: https://github.com/khasky/emojery
 ```
@@ -838,12 +792,10 @@ Mã nguồn: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Đăng nhập bằng tài khoản Google, Apple hoặc Microsoft cá nhân; không còn mã qua email. Mỗi biểu cảm được ký trên thiết bị của bạn và công bố trong nhật ký công khai dưới một bút danh.
-- Biểu cảm trên năm trang web mới: Rotten Tomatoes, TMDB, IMDb, Metacritic và OpenCritic.
-- Nhiều tài khoản trên một thiết bị, mỗi tài khoản có cài đặt và dấu emoji riêng.
-- Biểu cảm thực hiện khi ngoại tuyến hoặc khi mất kết nối được đưa vào hàng đợi và gửi sau.
-- Phiên bản cũ giờ sẽ nhắc bạn cập nhật thay vì lặng lẽ thất bại.
-- Sửa bố cục trên Facebook, X, Threads, YouTube Shorts, GitHub và GitLab.
+- Trang web mới: bày tỏ cảm xúc với bài đăng trên Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr và wonderful.dev, cũng như trên trang trò chơi của Steam.
+- Sau khi cập nhật, trình duyệt có thể yêu cầu bạn cho phép truy cập các trang này.
+- Tự động nhấn: 👌 giờ đây mặc định nhấn Thích.
+- TMDB: nút cảm xúc nằm trong hàng biểu tượng ở mọi bố cục.
 ```
 
 ## Chinese (Simplified) (zh-CN)
@@ -865,7 +817,7 @@ Emojery 在受支持网站的点赞、Star 和投票按钮旁添加 600 多种�
 
 无广告、无追踪器、无分析。你的历史记录保存在你的设备上。
 
-支持 14 个网站，包括 Facebook、Instagram、Reddit、YouTube 和 GitHub：https://emojery.app
+支持 Facebook、Instagram、Reddit、YouTube、GitHub 等网站。所有支持的网站：https://emojery.app
 隐私政策：https://emojery.app/privacy
 源代码：https://github.com/khasky/emojery
 ```
@@ -873,12 +825,10 @@ Emojery 在受支持网站的点赞、Star 和投票按钮旁添加 600 多种�
 Changelog:
 
 ```text
-- 使用个人 Google、Apple 或 Microsoft 账号登录；不再使用邮箱验证码。每条回应都在你的设备上签名，并以化名发布到公开日志。
-- 新增五个网站支持回应：Rotten Tomatoes、TMDB、IMDb、Metacritic 和 OpenCritic。
-- 一台设备可登录多个账号，每个账号都有自己的设置和表情标记。
-- 离线或断网时发出的回应会进入队列，稍后发送。
-- 旧版本现在会提示更新，而不是悄无声息地失败。
-- 修复 Facebook、X、Threads、YouTube Shorts、GitHub 和 GitLab 的布局问题。
+- 新增网站：可对 Bluesky、Mastodon（mastodon.social）、Minds、Truth Social、Tumblr 和 wonderful.dev 的帖子以及 Steam 游戏页面作出回应。
+- 更新后，浏览器可能会请求您允许访问这些网站。
+- 自动按下：👌 现在默认会按下“赞”。
+- TMDB：在所有布局中，回应按钮都位于图标行内。
 ```
 
 ## Chinese (Traditional) (zh-TW)
@@ -900,7 +850,7 @@ Emojery 在支援網站的讚、Star 和投票按鈕旁加入 600 多種表情�
 
 沒有廣告、沒有追蹤器、沒有分析。你的歷史紀錄保留在你的裝置上。
 
-支援 14 個網站，包括 Facebook、Instagram、Reddit、YouTube 和 GitHub：https://emojery.app
+支援 Facebook、Instagram、Reddit、YouTube、GitHub 等網站。所有支援的網站：https://emojery.app
 隱私權政策：https://emojery.app/privacy
 原始碼：https://github.com/khasky/emojery
 ```
@@ -908,10 +858,8 @@ Emojery 在支援網站的讚、Star 和投票按鈕旁加入 600 多種表情�
 Changelog:
 
 ```text
-- 使用個人 Google、Apple 或 Microsoft 帳號登入；不再使用電子郵件驗證碼。每則回應都在你的裝置上簽署，並以化名發佈到公開紀錄。
-- 新增五個網站支援回應：Rotten Tomatoes、TMDB、IMDb、Metacritic 和 OpenCritic。
-- 一台裝置可登入多個帳號，每個帳號都有自己的設定與表情標記。
-- 離線或斷線時送出的回應會排入佇列，稍後再傳送。
-- 舊版本現在會提示更新，而不是悄悄失敗。
-- 修正 Facebook、X、Threads、YouTube Shorts、GitHub 和 GitLab 的版面問題。
+- 新增網站：可對 Bluesky、Mastodon（mastodon.social）、Minds、Truth Social、Tumblr 和 wonderful.dev 的貼文以及 Steam 遊戲頁面作出回應。
+- 更新後，瀏覽器可能會要求您允許存取這些網站。
+- 自動按下：👌 現在預設會按下「讚」。
+- TMDB：在所有版面配置中，回應按鈕都位於圖示列內。
 ```
