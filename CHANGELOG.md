@@ -2,6 +2,31 @@
 
 All notable changes are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org/) and the version scheme is [Semantic Versioning](https://semver.org/).
 
+## [1.2.0](https://github.com/khasky/emojery/compare/v1.1.0...v1.2.0) (2026-12-20)
+
+### Features
+
+* **auth:** cut the sign-in screen to one notice and two agreements ([#89](https://github.com/khasky/emojery/issues/89)) ([48692f2](https://github.com/khasky/emojery/commit/48692f29692448f716be93dedd1c1443fe4fe2f8))
+* **bluesky:** react on posts ([#124](https://github.com/khasky/emojery/issues/124)) ([2b2f571](https://github.com/khasky/emojery/commit/2b2f571b6a2297ee8c83505aa00f351a971686b3))
+* **mastodon:** react on posts ([#125](https://github.com/khasky/emojery/issues/125)) ([030fb75](https://github.com/khasky/emojery/commit/030fb753a73ec2768d43266e72ac82528fd0b39a))
+* **minds:** react on posts ([#126](https://github.com/khasky/emojery/issues/126)) ([13c542e](https://github.com/khasky/emojery/commit/13c542eaabd109c8f2718e03ec5396b9eff66bdb))
+* **onboarding:** close the finished checklist after a 30-second countdown ([#88](https://github.com/khasky/emojery/issues/88)) ([38ac055](https://github.com/khasky/emojery/commit/38ac05514c2463b4f08ff87a6f34a83a7515bbb8))
+* **popup:** press Like for the OK hand emoji by default ([#122](https://github.com/khasky/emojery/issues/122)) ([63481a3](https://github.com/khasky/emojery/commit/63481a384dc29ed46aee2307395fc7ddad142722))
+* **steam:** react on game pages ([#130](https://github.com/khasky/emojery/issues/130)) ([943858d](https://github.com/khasky/emojery/commit/943858de60838f9bc4e3c8987419cc5869ea197d))
+* **truthsocial:** react on posts ([#127](https://github.com/khasky/emojery/issues/127)) ([7609d97](https://github.com/khasky/emojery/commit/7609d97d0dab38b33927266643afe778d76bca07))
+* **tumblr:** react on posts ([#128](https://github.com/khasky/emojery/issues/128)) ([255768e](https://github.com/khasky/emojery/commit/255768eb673f90a51c65f4d724527c5c0ab9d8c7))
+* **wonderful:** react on posts ([#129](https://github.com/khasky/emojery/issues/129)) ([36e9586](https://github.com/khasky/emojery/commit/36e958697f2e6be678f4cbdf63d2435f0d09dd66))
+
+### Bug Fixes
+
+* **auth:** grow the sign-in window Chrome opens too small ([#86](https://github.com/khasky/emojery/issues/86)) ([0574a4d](https://github.com/khasky/emojery/commit/0574a4db6baeb49f257be872d0db27dfa9d11adf))
+* **auth:** offer Apple sign-in in the Opera store build ([#123](https://github.com/khasky/emojery/issues/123)) ([538064e](https://github.com/khasky/emojery/commit/538064e7ce2296a5be7fefae19bdf4ae20fd4881))
+* **auth:** say permanently, not forever, in the public-log agreement ([#99](https://github.com/khasky/emojery/issues/99)) ([7beef42](https://github.com/khasky/emojery/commit/7beef428d90808f0bc7bfaafd5525b9b66eab30e))
+* **auth:** simplify the sign-in consent copy ([#112](https://github.com/khasky/emojery/issues/112)) ([4338191](https://github.com/khasky/emojery/commit/43381919c30b70e6f217d4c181775dc2b05f1f82))
+* **popup:** drag one emoji, not the sprite sheet, in the auto-press editor ([#85](https://github.com/khasky/emojery/issues/85)) ([40c6009](https://github.com/khasky/emojery/commit/40c6009179d633e278d1fdd7c281e4b00574f3a9))
+* **popup:** send an outdated Opera build to Opera Add-ons ([#92](https://github.com/khasky/emojery/issues/92)) ([041fc80](https://github.com/khasky/emojery/commit/041fc80eb26991e142ebe05eb08fbd5bd82b363c))
+* **tmdb:** place the trigger in the icon row on every title layout ([#87](https://github.com/khasky/emojery/issues/87)) ([81b9016](https://github.com/khasky/emojery/commit/81b901648df6d7316a6dbb38445a7e051b985892))
+
 ## [1.1.0](https://github.com/khasky/emojery/compare/v1.0.0...v1.1.0) (2026-11-26)
 
 ### Features
