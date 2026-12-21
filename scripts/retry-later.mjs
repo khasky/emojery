@@ -13,7 +13,8 @@
 // writes its JSON report beside PLAYWRIGHT_JSON_OUTPUT_FILE and is folded into that file, so the
 // skip gates after this step read each test's final outcome.
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { mergeRetry } from "./lib/playwright-report.mjs";
 
@@ -33,6 +34,9 @@ const report = process.env.PLAYWRIGHT_JSON_OUTPUT_FILE;
 const run = (extra, env) => spawnSync(cmd, [...args, ...extra], { stdio: "inherit", env: { ...process.env, ...env } }).status ?? 1;
 
 let code = run([], {});
+// Held in memory across the retries: playwright wipes its output dir at startup, and the report
+// lives in that dir, so a retry deletes the file it is to be folded into.
+let merged = report && existsSync(report) ? readFileSync(report, "utf8") : undefined;
 /** @type {string[]} */
 const recovered = [];
 for (let i = 0; code !== 0 && i < delays.length; i++) {
@@ -41,14 +45,16 @@ for (let i = 0; code !== 0 && i < delays.length; i++) {
   const out = report ? report.replace(/(\.json)?$/, `.retry${i + 1}.json`) : undefined;
   if (out && existsSync(out)) writeFileSync(out, "");
   code = run(["--last-failed"], out ? { PLAYWRIGHT_JSON_OUTPUT_FILE: out } : {});
-  if (report && out && existsSync(report)) {
+  if (report && out && merged !== undefined) {
     try {
-      const base = JSON.parse(readFileSync(report, "utf8"));
+      const base = JSON.parse(merged);
       recovered.push(...mergeRetry(base, JSON.parse(readFileSync(out, "utf8"))));
-      writeFileSync(report, JSON.stringify(base));
+      merged = JSON.stringify(base);
     } catch (e) {
       console.log(`::warning::retry-later: could not fold ${out} into ${report}: ${e instanceof Error ? e.message : String(e)}`);
     }
+    mkdirSync(dirname(report), { recursive: true });
+    writeFileSync(report, merged);
   }
 }
 // A pass that needed a pause is green, but a site that needs one every day is drifting into a
