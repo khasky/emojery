@@ -24,6 +24,7 @@ overrides:
   katex: ^0.18.2 # GHSA-238p-pmpm-9mq7 (markdownlint math, docs lint only)
   markdown-it: ^14.3.3 # GHSA-253c-mchw-3w2r, GHSA-r7fv-28h4-cvq7, GHSA-gfr2-rv44-r23c, GHSA-vfgh-jcmw-g37q
   nanoid: ^3.3.18 # GHSA-2v37-7h3g-55p8
+  parse5: ^8.1.1 # GHSA-wp8c-jm64-5g84 (web-ext>addons-linter>cheerio, `web-ext lint` only)
   postcss: ^8.5.23 # GHSA-r28c-9q8g-f849, GHSA-fxqj-rqcc-2cmp
   proxy-addr: ^2.0.8 # GHSA-jqcg-44mw-7w3h
   qs: ^6.16.1 # GHSA-4mjr-xmp4-gh2g, GHSA-x5fp-wj9c-mxmx, GHSA-6pq8-jhm2-2vcw
