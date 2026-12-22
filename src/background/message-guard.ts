@@ -6,7 +6,7 @@ import { defined } from "../shared/defined";
 import { normalizeLanguageTag } from "../shared/language-tag";
 import { HISTORY_IMPORT_MAX, NOTE_MAX, type PortableHistoryRow, REACTION_BYTES_MAX, type ReactionAction, type RuntimeMessage, TITLE_MAX } from "../shared/messages";
 import { isProviderId } from "../shared/oidc-providers";
-import { ALL_SITES, detectSupportedSite, type SupportedSite, targetUrlBelongsToSite } from "../shared/sites";
+import { ALL_SITES, detectSupportedSite, RETIRED_SITES, type SupportedSite, targetUrlBelongsToSite } from "../shared/sites";
 
 // The sets below are exported for the same reason as the limits further down:
 // message-guard.test.ts and message-guard.fuzz.test.ts drive every boundary case from them,
@@ -111,6 +111,7 @@ export function parseRuntimeMessage(raw: unknown, sender: chrome.runtime.Message
       if (!Array.isArray(raw.rows) || raw.rows.length > HISTORY_IMPORT_MAX) return null;
       const rows: PortableHistoryRow[] = [];
       for (const candidate of raw.rows) {
+        if (isRecord(candidate) && typeof candidate.site === "string" && RETIRED_SITES.has(candidate.site)) continue;
         const row = parsePortableHistoryRow(candidate);
         if (!row) return null;
         rows.push(row);

@@ -209,7 +209,6 @@ Curious what's next? Check the [roadmap](https://emojery.app/roadmap?utm_source=
 | [OpenCritic](https://emojery.app/opencritic-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Games |
 | [Bluesky](https://emojery.app/bluesky-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Posts |
 | [Mastodon](https://emojery.app/mastodon-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Posts on mastodon.social |
-| [Minds](https://emojery.app/minds-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Posts |
 | [Truth Social](https://emojery.app/truthsocial-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Posts |
 | [Tumblr](https://emojery.app/tumblr-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Posts |
 | [wonderful.dev](https://emojery.app/wonderful-reactions?utm_source=github&utm_medium=readme&utm_campaign=emojery&utm_content=supported_sites) | Posts |
