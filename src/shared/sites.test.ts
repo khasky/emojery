@@ -131,7 +131,6 @@ describe("matchPatternsForSite", () => {
       "https://opencritic.com/*",
       "https://bsky.app/*",
       "https://mastodon.social/*",
-      "https://www.minds.com/*",
       "https://truthsocial.com/*",
       "https://www.tumblr.com/*",
       "https://wonderful.dev/*",

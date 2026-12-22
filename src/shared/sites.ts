@@ -118,8 +118,6 @@ export const SUPPORTED_SITES = [
   // One server: status ids are local to the server that shows them, so another server needs
   // an id form of its own.
   { site: "mastodon", label: "Mastodon", hosts: ["mastodon.social"], homeUrl: "https://mastodon.social/" },
-  // The bare apex 301s to www, but still shows up in shared links.
-  { site: "minds", label: "Minds", hosts: ["www.minds.com"], urlHosts: ["minds.com", "www.minds.com"], homeUrl: "https://www.minds.com/" },
   { site: "truthsocial", label: "Truth Social", hosts: ["truthsocial.com"], homeUrl: "https://truthsocial.com/" },
   // The dashboard host only: a blog's own `<name>.tumblr.com` page is a theme of its author's.
   { site: "tumblr", label: "Tumblr", hosts: ["www.tumblr.com"], urlHosts: ["tumblr.com", "www.tumblr.com"], homeUrl: "https://www.tumblr.com/" },
@@ -178,6 +176,10 @@ export function matchPatternsForSite(site: SupportedSite): string[] {
 }
 
 export const ALL_SITE_MATCH_PATTERNS: readonly string[] = SITES.flatMap((s) => matchPatternsForSite(s.site as SupportedSite));
+
+// Sites an earlier release supported. A history export from that release may still
+// carry their rows; an import leaves those rows out and takes the rest.
+export const RETIRED_SITES: ReadonlySet<string> = new Set(["minds"]);
 
 export const ALL_SITES: readonly SupportedSite[] = SUPPORTED_SITES.map((s) => s.site);
 

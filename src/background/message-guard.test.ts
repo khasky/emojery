@@ -337,6 +337,12 @@ describe("parseRuntimeMessage", () => {
     expect(parseRuntimeMessage({ type: "history:stats", since: -1 }, pageSender(), RUNTIME_ID, EXT_BASE)).toBeNull();
   });
 
+  it("leaves rows of a retired site out of an import and keeps the rest", () => {
+    const row = { site: "github", targetId: "khasky/emojery", targetUrl: "https://github.com/khasky/emojery", reaction: "🔥", ts: 1 };
+    const retired = { site: "minds", targetId: "1", targetUrl: "https://www.minds.com/newsfeed/1", reaction: "🔥", ts: 1 };
+    expect(parseRuntimeMessage({ type: "history:import", rows: [retired, row] }, pageSender(), RUNTIME_ID, EXT_BASE)).toEqual({ type: "history:import", rows: [row] });
+  });
+
   it("accepts a valid history import and rejects any malformed row", () => {
     const row = { site: "github", targetId: "owner/repo/issues/1", targetUrl: "https://github.com/owner/repo/issues/1", reaction: "❤️", ts: 1000, action: "add" };
     expect(parseRuntimeMessage({ type: "history:import", rows: [row] }, pageSender(), RUNTIME_ID, EXT_BASE)).toEqual({ type: "history:import", rows: [row] });
