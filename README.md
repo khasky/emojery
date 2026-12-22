@@ -365,10 +365,10 @@ No sponsors yet — [the first spot is open](https://github.com/sponsors/khasky)
 
 ## Credits
 
-- **Emoji artwork** — [Noto Emoji](https://github.com/googlefonts/noto-emoji) © Google LLC, licensed under the [SIL Open Font License 1.1](public/licenses/noto-emoji-OFL.txt). The picker and History tab bundle a WebP sprite sheet rasterized from Noto's SVG glyphs.
+- **Emoji artwork** — Emojery's own set, part of this project and under the same license. The picker and History tab bundle it as one WebP sprite sheet.
 - **Emoji names & search keywords** — Unicode [CLDR](https://cldr.unicode.org/) via [`emojibase-data`](https://github.com/milesj/emojibase). See [docs/localization.md](docs/localization.md).
 
-Full notices for everything shipped inside the extension package (Noto Emoji, `emojibase-data`, Preact) live in [`public/licenses/`](public/licenses/), which WXT copies into every browser build.
+Full notices for everything shipped inside the extension package (`emojibase-data`, Preact) live in [`public/licenses/`](public/licenses/), which WXT copies into every browser build.
 
 ## License
 

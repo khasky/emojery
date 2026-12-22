@@ -3,20 +3,6 @@ is GPL-3.0-or-later; these notices cover only the components shipped inside the
 extension package.
 
 ================================================================================
-Noto Emoji - emoji artwork (emoji-sprite/emoji-sprite.webp)
-================================================================================
-
-Copyright 2013 Google LLC
-https://github.com/googlefonts/noto-emoji
-
-Licensed under the SIL Open Font License, Version 1.1. The full license text is
-in noto-emoji-OFL.txt next to this file.
-
-The bundled WebP sprite is a rasterization of Noto's SVG emoji glyphs; no glyph
-outlines were modified and the Reserved Font Name "Noto" is not used for this
-derivative.
-
-================================================================================
 emojibase-data - emoji names, keywords and metadata (emoji-data/*.json)
 ================================================================================
 
