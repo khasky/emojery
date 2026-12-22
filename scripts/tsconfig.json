@@ -5,9 +5,7 @@
   "//4": "checked against it reported errors the gate never would.",
   "compilerOptions": {
     "target": "ES2022",
-    // build-emoji-sprite.mjs drives a browser through Playwright and runs page
-    // code inside `page.evaluate`, so it needs the DOM lib as well as Node's.
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": ["ES2022"],
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "types": ["node"],

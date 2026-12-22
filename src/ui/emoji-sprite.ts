@@ -158,8 +158,8 @@ async function mintPageOriginUrl(): Promise<string | null> {
   }
 }
 
-// emoji -> linear cell index, derived at runtime: the sheet is rasterized in
-// palette order (scripts/build-emoji-sprite.mjs reads the same categories file), so the
+// emoji -> linear cell index, derived at runtime: the sheet is laid out in
+// palette order (the order of the categories file), so the
 // index IS the position in REACTIONS. Built once, lazily, and only from data every bundle
 // that renders emoji already carries - a shipped table would be a second copy of every
 // palette string in each content script. SPRITE_PALETTE_SIGNATURE pins the two orders

@@ -72,7 +72,7 @@ No `tabs`, `webRequest`/`declarativeNetRequest`, `cookies`, `history`, `bookmark
 
 `icons/*`, `emoji-data/*.json`, and `emoji-sprite/*`, exposed only to the supported-site match patterns. Content scripts fetch the emoji labels and sprite through `chrome.runtime.getURL` instead of bundling them — see [localization.md](localization.md) for why.
 
-The per-origin `matches` gate holds on MV3 only. WXT builds Firefox as MV2, whose flat resource list has no per-origin form, so there the 3 resource groups are reachable from any page that knows the extension's origin — which Firefox randomizes per install, and nothing in the extension publishes it. The files are static, public assets either way: icons, pruned CLDR labels, and the Noto sprite.
+The per-origin `matches` gate holds on MV3 only. WXT builds Firefox as MV2, whose flat resource list has no per-origin form, so there the 3 resource groups are reachable from any page that knows the extension's origin — which Firefox randomizes per install, and nothing in the extension publishes it. The files are static, public assets either way: icons, pruned CLDR labels, and the emoji sprite.
 
 **That "either way" is the load-bearing part, and it is pinned by a test.** Because the MV2 build cannot scope these per origin, the rule is not "scope them properly" but "never list anything here that would matter if any page could read it". `src/shared/web-accessible-resources.test.ts` fails on any addition to the list that is not one of the three known-public asset groups, so a future resource has to be argued for in review rather than inherited by a pattern edit.
 
