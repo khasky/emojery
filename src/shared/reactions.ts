@@ -37,10 +37,9 @@ interface EmojiCategory {
 }
 
 // The palette itself lives in __data__/emoji-categories.json rather than in this
-// file: scripts/build-emoji-sprite.mjs and scripts/copy-emoji-locales.mjs both
-// need the same list at build time (both read it through
-// scripts/lib/emoji-palette.mjs), and reading JSON keeps them off a regex over
-// TypeScript source that any reformat could quietly break.
+// file: scripts/copy-emoji-locales.mjs needs the same list at build time (read
+// through scripts/lib/emoji-palette.mjs), and reading JSON keeps it off a regex
+// over TypeScript source that any reformat could quietly break.
 //
 // JSON widens `nameKey` to `string`, so the cast is the one unchecked step here;
 // reactions.test.ts pins that every key is a real i18n key and every icon belongs

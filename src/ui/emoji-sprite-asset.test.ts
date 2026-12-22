@@ -15,7 +15,7 @@ import { SPRITE_CELL, SPRITE_COLS, SPRITE_FILE, SPRITE_ROWS } from "./__generate
 
 const PUBLIC_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "../../public");
 
-// Headroom over the current sheet for a Noto refresh or a few added emoji;
+// Headroom over the current sheet for an art refresh or a few added emoji;
 // anything that doubles it (a return to PNG, a bigger cell) trips this.
 const SHEET_MAX_BYTES = 1_400_000;
 

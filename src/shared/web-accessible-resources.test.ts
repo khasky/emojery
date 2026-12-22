@@ -13,7 +13,7 @@ import { WEB_ACCESSIBLE_RESOURCES } from "./web-accessible-resources";
 const REVIEWED: Record<string, string> = {
   "icons/*": "the toolbar and store icons - public art",
   "emoji-data/*.json": "CLDR emoji labels, pruned from emojibase-data at build time",
-  "emoji-sprite/*": "the Noto Emoji sheet (SIL OFL 1.1) the picker renders from",
+  "emoji-sprite/*": "the emoji sheet the picker renders from",
 };
 
 describe("web-accessible resources", () => {

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
 // Drift guard between the palette (shared/__data__/emoji-categories.json) and the generated
-// sprite sheet (__generated__/emoji-sprite-map.ts, from `pnpm run gen:emoji-sprite`).
+// sprite sheet (__generated__/emoji-sprite-map.ts).
 //
 // The sheet no longer ships an emoji -> index table: it is laid out in palette order, so
 // ui/emoji-sprite.ts derives the index from REACTIONS instead of carrying a second copy of
@@ -16,7 +16,7 @@ import { REACTIONS } from "../shared/reactions";
 import { SPRITE_COLS, SPRITE_PALETTE_SIGNATURE, SPRITE_PALETTE_SIZE, SPRITE_ROWS } from "./__generated__/emoji-sprite-map";
 import { emojiSpriteCell } from "./emoji-sprite";
 
-/** Mirrors paletteSignature() in scripts/build-emoji-sprite.mjs. Order-sensitive. */
+/** The checksum the sheet builder stamps into emoji-sprite-map.ts. Order-sensitive. */
 function paletteSignature(emojis: readonly string[]): string {
   let hash = 0x811c9dc5;
   for (const unit of emojis.join(" ")) {
@@ -28,18 +28,18 @@ function paletteSignature(emojis: readonly string[]): string {
 
 describe("emoji sprite sheet", () => {
   it("was rasterized from a palette of exactly this many emoji", () => {
-    expect(SPRITE_PALETTE_SIZE, "palette size changed - run `pnpm run gen:emoji-sprite`").toBe(REACTIONS.length);
+    expect(SPRITE_PALETTE_SIZE, "palette size changed - the sheet and its map must be rebuilt").toBe(REACTIONS.length);
   });
 
   it("was rasterized from this palette, in this order", () => {
     // The check the derived index depends on: a reorder keeps the size identical
     // and shifts every cell after the moved emoji.
-    expect(paletteSignature(REACTIONS), "palette contents or order changed - run `pnpm run gen:emoji-sprite`").toBe(SPRITE_PALETTE_SIGNATURE);
+    expect(paletteSignature(REACTIONS), "palette contents or order changed - the sheet and its map must be rebuilt").toBe(SPRITE_PALETTE_SIGNATURE);
   });
 
   it("holds every palette emoji inside the declared grid", () => {
     const capacity = SPRITE_COLS * SPRITE_ROWS;
-    expect(REACTIONS.length, "palette outgrew the sheet - run `pnpm run gen:emoji-sprite`").toBeLessThanOrEqual(capacity);
+    expect(REACTIONS.length, "palette outgrew the sheet - the sheet and its map must be rebuilt").toBeLessThanOrEqual(capacity);
   });
 
   it("resolves the first, a middle and the last palette emoji to their own cells", () => {

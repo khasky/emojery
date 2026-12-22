@@ -85,7 +85,6 @@
     "check": "pnpm compile && pnpm compile:e2e && pnpm compile:scripts && pnpm lint && pnpm lint:docs && pnpm test:coverage && pnpm test:e2e:hermetic && pnpm test:browser && pnpm build && pnpm zip:production && pnpm check:bundle",
     "check:bundle": "node scripts/check-bundle-budget.mjs",
     "copy:emoji-data": "node scripts/copy-emoji-locales.mjs",
-    "gen:emoji-sprite": "node scripts/build-emoji-sprite.mjs",
     "prepare:assets": "pnpm run copy:emoji-data",
     "prerelease": "pnpm check",
     "prepare": "husky",
