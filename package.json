@@ -96,17 +96,17 @@
     "preact": "^11.3.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@guidepup/virtual-screen-reader": "0.33.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "@playwright/mcp": "^0.0.86",
-    "@playwright/test": "^1.65.2",
+    "@playwright/mcp": "^0.0.87",
+    "@playwright/test": "^1.66.0",
     "@preact/preset-vite": "^2.10.6",
     "@types/chrome": "^0.3.10",
     "@types/firefox-webext-browser": "^143.0.1",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@vitest/browser": "^4.1.12",
     "@vitest/browser-playwright": "^4.1.12",
     "@vitest/coverage-v8": "^4.1.12",
@@ -116,12 +116,12 @@
     "esbuild": "0.28.2",
     "fast-check": "4.11.0",
     "husky": "9.1.7",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "markdownlint-cli2": "0.24.2",
-    "playwright": "^1.65.2",
+    "playwright": "^1.66.0",
     "typescript": "^7.0.2",
     "vitest": "^4.1.12",
-    "web-ext": "10.9.0",
+    "web-ext": "10.10.0",
     "wxt": "^0.21.5"
   }
 }
