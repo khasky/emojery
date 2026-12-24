@@ -14,3 +14,27 @@ reason = "minimatch 3 via eslint 9 (web-ext>addons-linter) and commit-and-tag-ve
 [[IgnoredVulns]]
 id = "GHSA-c859-jr93-m5j4"
 reason = "minimatch 10 via web-ext>multimatch 8: dev-only, web-ext's file filter matches build paths with multimatch and escapes them itself; minimatch.escape(), the affected function, is never called. The fix is only in 11.x, which multimatch's ^10 range does not accept and whose matching semantics differ. Accepted 2026-12-16, revisit 2027-03."
+
+[[IgnoredVulns]]
+id = "GHSA-42h4-gpjh-8xhf"
+reason = "domutils 3 via cheerio (web-ext>addons-linter), htmlparser2 (wxt>linkedom) and css-select 5 (@preact/preset-vite): dev-only, parses this repo's own HTML while building and linting; the fix is only in 4.x, which css-select 5 and cheerio-select do not work with. Accepted 2026-12-24, revisit 2027-03."
+
+[[IgnoredVulns]]
+id = "GHSA-5pwf-qwq7-cwxj"
+reason = "domutils 3 via cheerio (web-ext>addons-linter), htmlparser2 (wxt>linkedom) and css-select 5 (@preact/preset-vite): dev-only, parses this repo's own HTML while building and linting; the fix is only in 4.x, which css-select 5 and cheerio-select do not work with. Accepted 2026-12-24, revisit 2027-03."
+
+[[IgnoredVulns]]
+id = "GHSA-67qx-9g9r-35qr"
+reason = "domutils 3 via cheerio (web-ext>addons-linter), htmlparser2 (wxt>linkedom) and css-select 5 (@preact/preset-vite): dev-only, parses this repo's own HTML while building and linting; the fix is only in 4.x, which css-select 5 and cheerio-select do not work with. Accepted 2026-12-24, revisit 2027-03."
+
+[[IgnoredVulns]]
+id = "GHSA-f3vc-4w2g-4762"
+reason = "domutils 3 via cheerio (web-ext>addons-linter), htmlparser2 (wxt>linkedom) and css-select 5 (@preact/preset-vite): dev-only, parses this repo's own HTML while building and linting; the fix is only in 4.x, which css-select 5 and cheerio-select do not work with. Accepted 2026-12-24, revisit 2027-03."
+
+[[IgnoredVulns]]
+id = "GHSA-pvqx-4ghw-x6gp"
+reason = "domutils 3 via cheerio (web-ext>addons-linter), htmlparser2 (wxt>linkedom) and css-select 5 (@preact/preset-vite): dev-only, parses this repo's own HTML while building and linting; the fix is only in 4.x, which css-select 5 and cheerio-select do not work with. Accepted 2026-12-24, revisit 2027-03."
+
+[[IgnoredVulns]]
+id = "GHSA-qx47-vpjg-465w"
+reason = "domutils 3 via cheerio (web-ext>addons-linter), htmlparser2 (wxt>linkedom) and css-select 5 (@preact/preset-vite): dev-only, parses this repo's own HTML while building and linting; the fix is only in 4.x, which css-select 5 and cheerio-select do not work with. Accepted 2026-12-24, revisit 2027-03."

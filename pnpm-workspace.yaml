@@ -14,10 +14,11 @@ overrides:
   browserslist: ^4.28.7 # GHSA-73wf-gq98-2v4g, GHSA-c83g-rgw3-j3cx
   cross-spawn: ^7.1.1 # GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f
   css-what: ^8.1.0 # GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff (build and lint tooling only)
+  "domutils@4": ^4.1.0 # GHSA-42h4-gpjh-8xhf, GHSA-5pwf-qwq7-cwxj, GHSA-67qx-9g9r-35qr, GHSA-f3vc-4w2g-4762, GHSA-pvqx-4ghw-x6gp, GHSA-qx47-vpjg-465w (wxt>linkedom)
   fast-uri: ^3.1.6 # GHSA-v2hh-gcrm-f6hx, GHSA-7p8r-x3mc-p8w7, GHSA-5jgf-p345-68v8, GHSA-f65p-4m7j-42xc, GHSA-fph4-wmhf-6fwf, GHSA-jqff-g426-hqxp
   fast-xml-parser: ^5.10.1 # GHSA-8r6m-32jq-jx6q
   handlebars: ^4.7.10 # GHSA-8r5x-fm3f-whwj, GHSA-p8wg-vrv2-v86f, GHSA-xw65-4hp5-5hc7
-  hono: ^4.13.7 # GHSA-hvrm-45r6-mjfj, GHSA-w62v-xxxg-mg59, GHSA-xgm2-5f3f-mvvc, GHSA-8j4g-w8fx-2239, GHSA-crvj-82cr-hjcx, GHSA-g6gw-c38x-mqfc, GHSA-gqvv-2mrq-wpjv, GHSA-5r4p-p66f-jhc7, GHSA-hxh3-vqpv-xpqv
+  hono: ^4.13.26 # GHSA-hvrm-45r6-mjfj, GHSA-w62v-xxxg-mg59, GHSA-xgm2-5f3f-mvvc, GHSA-8j4g-w8fx-2239, GHSA-crvj-82cr-hjcx, GHSA-g6gw-c38x-mqfc, GHSA-gqvv-2mrq-wpjv, GHSA-5r4p-p66f-jhc7, GHSA-hxh3-vqpv-xpqv, GHSA-fchq-xxfc-3c5m
   ip-address: ^10.7.4 # GHSA-22jq-vg5j-6vgg, GHSA-4xrf-jv44-h6hh, GHSA-mwp4-54f8-5fhr, GHSA-2vr4-cq9g-pvrc, GHSA-rpw4-54j3-4h4q, GHSA-h3mg-xc3c-68pw, GHSA-j6r3-76f7-8jcv, GHSA-rxp7-6hxx-x8q5
   "js-yaml@4": ^4.3.2 # GHSA-52cp-r559-cp3m, GHSA-5p4m-2wfm-xmqj, GHSA-2883-xcg3-v3hh
   "js-yaml@5": ^5.4.1 # GHSA-r3ph-w7gj-g6xm
@@ -68,11 +69,24 @@ allowBuilds:
 # affected function, is never called. The fix is only in 11.x, which multimatch's
 # ^10 range does not accept and whose matching semantics differ; drop both entries
 # once multimatch moves to 11.x. Revisit 2027-03.
+#
+# domutils 3.2.2 (via cheerio under web-ext>addons-linter, htmlparser2 under
+# wxt>linkedom, and css-select 5 under @preact/preset-vite): GHSA-42h4-gpjh-8xhf, GHSA-5pwf-qwq7-cwxj,
+# GHSA-67qx-9g9r-35qr, GHSA-f3vc-4w2g-4762, GHSA-pvqx-4ghw-x6gp,
+# GHSA-qx47-vpjg-465w. Dev-only - it parses this repo's own HTML while building and
+# linting. The fix is only in 4.x, whose exports css-select 5 and cheerio-select
+# do not work with; drop the entries once those parents move to 4.x. Revisit 2027-03.
 auditConfig:
   ignoreGhsas:
     - GHSA-gcqx-w48m-w2h4 # accepted 2026-11-03, revisit 2027-02
     - GHSA-g3hv-75wg-m249 # accepted 2026-11-03, revisit 2027-02
     - GHSA-c859-jr93-m5j4 # accepted 2026-12-16, revisit 2027-03
+    - GHSA-42h4-gpjh-8xhf # accepted 2026-12-24, revisit 2027-03
+    - GHSA-5pwf-qwq7-cwxj # accepted 2026-12-24, revisit 2027-03
+    - GHSA-67qx-9g9r-35qr # accepted 2026-12-24, revisit 2027-03
+    - GHSA-f3vc-4w2g-4762 # accepted 2026-12-24, revisit 2027-03
+    - GHSA-pvqx-4ghw-x6gp # accepted 2026-12-24, revisit 2027-03
+    - GHSA-qx47-vpjg-465w # accepted 2026-12-24, revisit 2027-03
 
 # A transitive dependency may only come from the registry - never a git, http
 # or local reference a compromised publish slipped into someone's manifest.
