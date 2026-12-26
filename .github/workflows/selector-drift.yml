@@ -66,12 +66,13 @@ jobs:
       # everyone to ignore this job, so the tracker reports them as an uncovered
       # gap and names one the day it loads again. X is listed by scenario title,
       # not by `x:` - its status-detail sibling loads every run and carries the
-      # same selector lists, so X keeps its drift signal. All are checked off a CI
+      # same selector lists, so X keeps its drift signal. Truth Social has no such
+      # sibling: both its scenarios are walled. All are checked off a CI
       # IP - see "Not covered here" in e2e/README.md.
       - name: Track consecutive skips
         if: always()
         env:
-          E2E_DRIFT_KNOWN_BLOCKED: "reddit:,x: X profile feed"
+          E2E_DRIFT_KNOWN_BLOCKED: "reddit:,truthsocial:,x: X profile feed"
         run: node scripts/track-selector-drift-skips.mjs test-results/selector-drift.json .selector-drift-state/counters.json
 
       # Saved even when the job fails: the gate itself is what fails it, and a
