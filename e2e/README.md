@@ -114,13 +114,15 @@ The walls below answer the runner's IP rather than its request — no fixture UR
 
 **The X profile feed** (`x: X profile feed`). Since 2026-09-05 `x.com/<user>` fronts a GitHub-hosted runner with Cloudflare's managed challenge — "Performing security verification" and a "Verify you are human" checkbox — instead of the feed. Declared by its scenario TITLE rather than the `x:` site id, because `x: X status detail` loads on every run and carries the SAME `nativeSelectors` and `containerSelectors` (`supported-sites.ts`): X's selector groups stay checked daily, and only the profile surface goes unwatched. The challenge does let a run through every week or so, which is why the tracker waits for a whole threshold of clean runs before it advises dropping the entry.
 
-So these selectors are ours to check, off a CI IP — from any ordinary connection it takes half a minute:
+**Truth Social** (`truthsocial:`). `truthsocial.com` answers a GitHub-hosted runner with the same managed challenge, "Performing security verification", on every run since its scenarios were added (2026-12-20). Both of them skip, so this job checks none of its selectors; from an ordinary connection both load and pass (2026-12-25).
+
+So these selectors are ours to check, off a CI IP — from any ordinary connection it takes about a minute:
 
 ```bash
-pnpm exec playwright test -c e2e/selector-drift/playwright.config.ts -g "reddit|X profile"
+pnpm exec playwright test -c e2e/selector-drift/playwright.config.ts -g "reddit|truthsocial|X profile"
 ```
 
-Worth running before a release and whenever a Reddit or X placement bug is reported. The `site-auth/` bridge suite covers both the same way, on your own browser and IP.
+Worth running before a release and whenever a Reddit, Truth Social or X placement bug is reported. The `site-auth/` bridge suite covers them the same way, on your own browser and IP.
 
 > A separate, non-e2e tier (WebKit + Firefox component tests, `pnpm run test:browser`) lives in `src/`, not here. See [Engine component tests (not e2e)](#engine-component-tests-not-e2e) at the end of this file.
 
