@@ -20,7 +20,9 @@ const IN_STOCK_SELECTORS = ["#rightCol .a-box-group", "#desktop_buybox .a-box-gr
 const OUT_OF_STOCK_SIGNAL_SELECTORS = ["#outOfStockBuyBox_feature_div", "#outOfStock"];
 const OUT_OF_STOCK_SELECTORS = [...OUT_OF_STOCK_SIGNAL_SELECTORS, "#availability_feature_div"];
 
-const PRODUCT_FALLBACK_SELECTORS = ["#title_feature_div", "#title", "#bylineInfo_feature_div", "#centerCol", "#dp-container"];
+// Amazon sometimes answers 200 with the nav, the footer and a `#dp-container` that
+// holds only scripts, so the container counts as a product only once it has content.
+const PRODUCT_FALLBACK_SELECTORS = ["#title_feature_div", "#title", "#bylineInfo_feature_div", "#centerCol", "#dp-container:has(> :not(script, style, link))"];
 
 // Variant widgets ("Size", "Color") update the `/dp/<ASIN>` URL and swap the
 // title/review blocks without navigation - prime a scan from those clicks so a

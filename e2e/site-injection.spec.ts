@@ -564,6 +564,41 @@ for (const site of supportedSiteScenarios) {
   });
 }
 
+// Amazon answers some clients with 200, the real title, nav and footer, and a
+// product container holding nothing but scripts. The live page is emptied in transit
+// here because an ordinary client is served the product. A trigger on that shell
+// reacts to a product nobody can see, and it also keeps isNoActionSurface from
+// recognising the page as one with nothing to mount on.
+test("amazon: a product page served without its product gets no trigger", async () => {
+  const site = supportedSiteScenarios.find((scenario) => scenario.label === "Amazon CA product page");
+  if (!site) throw new Error("Missing Amazon CA product page scenario");
+  const page = await context.newPage();
+  try {
+    let emptied = 0;
+    await page.route(site.url, async (route) => {
+      const response = await route.fetch();
+      const original = await response.text();
+      const body = original.replace(/(<div id="dp-container"[^>]*>)[\s\S]*?(?=<div [^>]*id="navFooter")/, "$1<script></script></div></div>");
+      if (body !== original) emptied += 1;
+      const headers = { ...response.headers() };
+      // The body served here is already decoded.
+      delete headers["content-encoding"];
+      delete headers["content-length"];
+      await route.fulfill({ status: response.status(), headers, body });
+    });
+    const navOk = await safeGoto(page, site.url);
+    await skipWithShot(page, site, !navOk || emptied === 0, "Amazon served no product page to empty (anti-bot / HTTP error)", "empty-product-not-served");
+    await settleFullLoad(page);
+
+    const evidence = await waitForMountEvidence(page, site);
+    expect(evidence.nativeCount, `the product was not removed from the page. ${debugEvidence(evidence)}`).toBe(0);
+    expect(evidence.hostCount, debugEvidence(evidence)).toBe(0);
+    expect(isNoActionSurface(evidence), debugEvidence(evidence)).toBe(true);
+  } finally {
+    await page.close().catch(() => {});
+  }
+});
+
 // Multi-language logged-out coverage for X. Signed out, X exposes NO data-testids; the
 // adapter finds the action row and Like control by each action's stable,
 // language-INDEPENDENT icon name, `svg[data-icon]` or a sprite's `<use href="#icon-heart">` (the
