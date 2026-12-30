@@ -504,7 +504,7 @@ export function Picker({ initial, typography, onPick, onSignIn, portalRoot, subs
 
   return (
     <div class={PICKER_ROOT_CLASS}>
-      <PickerTrigger triggerRef={triggerRef} mine={mine} total={displayTotal} topReactions={sortedEntries.slice(0, COUNTER_TRIO_LIMIT).map(([r]) => r)} open={open} onPointer={onTriggerPointer} onClick={onTriggerClick} onKeyDown={onTriggerKey} />
+      <PickerTrigger triggerRef={triggerRef} mine={mine} total={displayTotal} topReactions={sortedEntries.slice(0, COUNTER_TRIO_LIMIT)} open={open} onPointer={onTriggerPointer} onClick={onTriggerClick} onKeyDown={onTriggerKey} />
 
       {open &&
         createPortal(

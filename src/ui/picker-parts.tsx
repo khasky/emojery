@@ -100,7 +100,7 @@ export const PickerTrigger = ({
   triggerRef: Ref<HTMLButtonElement>;
   mine: Reaction | null;
   total: number;
-  topReactions: Reaction[];
+  topReactions: [Reaction, number | undefined][];
   open: boolean;
   onPointer: (e: MouseEvent | PointerEvent) => void;
   onClick: (e: MouseEvent) => void;
@@ -118,10 +118,14 @@ export const PickerTrigger = ({
     "aria-expanded": open,
   };
   if (total > 0) {
+    const [first, count] = topReactions[0] ?? [];
+    const totalText = formatCount(total);
+    const leadingText = count ? formatCount(count) : totalText;
+    const distinct = leadingText !== totalText;
     return (
-      <button {...shared} class={COUNTER_CLASS} aria-label={t("pickerReactionsAria", String(total))}>
+      <button {...shared} class={COUNTER_CLASS} aria-label={t("pickerReactionsAria", String(total))} aria-description={first && distinct ? `${getEmojiLabel(first)}: ${count}` : undefined}>
         <span class={COUNTER_EMOJIS_CLASS} aria-hidden="true">
-          {topReactions.map((r) => (
+          {topReactions.map(([r]) => (
             <span key={r} data-mine={mine === r}>
               <EmojiImg emoji={r} />
             </span>
@@ -129,7 +133,16 @@ export const PickerTrigger = ({
           <GradientRing />
         </span>
         <span class={COUNTER_TOTAL_CLASS} aria-live="polite">
-          {formatCount(total)}
+          {distinct && topReactions.length > 1 && <span data-trio="true">{totalText}</span>}
+          <span>
+            {leadingText}
+            {distinct && (
+              <>
+                {" "}
+                <span>({totalText})</span>
+              </>
+            )}
+          </span>
         </span>
         <GradientRing />
       </button>

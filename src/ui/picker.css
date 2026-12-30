@@ -84,6 +84,7 @@
 .khasky-emojery-root {
   position: relative;
   display: inline-flex;
+  max-width: 100%;
   align-items: center;
   gap: 0.4em;
 }
@@ -285,6 +286,30 @@
   box-shadow: 0 0 0 0.12em var(--khasky-emojery-selected-bg);
 }
 
+/* A mounted trigger can move between a row and a rail without a render.
+   Switch the count with the emoji stack, not with the number of DOM children. */
+.khasky-emojery-counter-total > [data-trio] + span,
+:host([data-khasky-emojery-layout="icon-column"]) .khasky-emojery-counter-total > [data-trio] {
+  display: none;
+}
+
+:host([data-khasky-emojery-layout="icon-column"]) .khasky-emojery-counter-total > [data-trio] + span {
+  display: inline;
+}
+
+/* The space before the parenthesized total is the only wrap point. When
+   space runs out the whole suffix moves below the single visible line. */
+.khasky-emojery-counter-total {
+  direction: ltr;
+  overflow-wrap: normal;
+  word-break: normal;
+  max-width: 100%;
+  max-height: 1lh;
+  overflow: clip;
+  white-space: normal;
+  text-align: center;
+}
+
 /* Icon-column variant (reels / shorts rails): a VERTICAL rail of round icon
  * buttons with a count beneath each. The adapter opts in via `triggerLayout:
  * "icon-column"`; mount-style.ts then stamps `data-khasky-emojery-layout` plus
@@ -341,7 +366,7 @@
    would overflow the narrow column. */
 :host([data-khasky-emojery-layout="icon-column"]) .khasky-emojery-counter-total {
   font-size: 0.78em;
-  line-height: 1;
+  line-height: 1.4;
   color: var(--khasky-emojery-site-fg, inherit);
 }
 
