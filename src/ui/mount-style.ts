@@ -108,29 +108,40 @@ const ICON_COLUMN_SIZE_MAX_PX = 72;
 // re-blend pass measures again once the rail has laid out.
 const ICON_COLUMN_MEASURABLE_MIN_PX = 16;
 
+// Shorts hides the rail with visibility:hidden during a swipe. Its buttons still
+// have their final boxes, unlike a Like button collapsed by native replacement.
+function iconDiameter(slot: HTMLElement): number | undefined {
+  const rect = resolveControl(slot)?.getBoundingClientRect();
+  if (!rect) return;
+  const size = Math.round(Math.min(rect.width, rect.height));
+  if (size < ICON_COLUMN_MEASURABLE_MIN_PX) return;
+  return Math.min(ICON_COLUMN_SIZE_MAX_PX, Math.max(ICON_COLUMN_SIZE_MIN_PX, size));
+}
+
 // The trigger's form is an ADAPTER decision, not a geometric guess: ordinary pages stack wide
 // links vertically too (an Amazon product column false-positived into a round trigger), so only
 // `triggerLayout: "icon-column"` opts in.
-export function readActionLayout(point: PickerInsertionPoint): ActionLayout {
+export function readActionLayout(point: PickerInsertionPoint, hasIconSize = false): ActionLayout {
   if (point.triggerLayout !== "icon-column") return { iconColumn: false };
 
-  const probes = newProbeCache();
-  const ref = resolveControl(elementsToArray(point.nativeElement)[0] ?? point.anchor) ?? collectNearbyControls(point, probes).find((el) => isVisibleControl(el, probes));
-  const layout: ActionLayout = { iconColumn: true };
-  if (ref) {
-    const rect = probeBox(ref, probes).rect;
-    const size = Math.round(Math.min(rect.width, rect.height));
-    if (size >= ICON_COLUMN_MEASURABLE_MIN_PX) {
-      layout.iconSize = Math.min(ICON_COLUMN_SIZE_MAX_PX, Math.max(ICON_COLUMN_SIZE_MIN_PX, size));
+  const native = elementsToArray(point.nativeElement)[0] ?? point.anchor;
+  let iconSize = iconDiameter(native);
+  // Keep a pre-hide measurement on re-blend. A fresh host on a recycled rail
+  // has none, so measure a sibling without climbing into the player's controls.
+  if (!iconSize && !hasIconSize) {
+    for (const slot of point.anchor.parentElement?.children ?? []) {
+      if (!(slot instanceof HTMLElement) || slot === native || isOwnMountNode(slot)) continue;
+      iconSize = iconDiameter(slot);
+      if (iconSize) break;
     }
   }
-  return layout;
+  return iconSize ? { iconColumn: true, iconSize } : { iconColumn: true };
 }
 
 // Stamp the icon-column layout hint and the measured icon size on the host. Shared by the
 // initial mount and the post-mount re-blend so a rail that lays out late still gets measured.
 export function applyActionLayout(host: HTMLElement, point: PickerInsertionPoint): void {
-  const layout = readActionLayout(point);
+  const layout = readActionLayout(point, !!host.style.getPropertyValue(ICON_SIZE_VAR));
   if (layout.iconColumn) {
     host.setAttribute(LAYOUT_ATTR, "icon-column");
     if (layout.iconSize) {

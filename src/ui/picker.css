@@ -313,8 +313,10 @@
 :host([data-khasky-emojery-layout="icon-column"]) .khasky-emojery-counter-emojis,
 :host([data-khasky-emojery-layout="icon-column"]) .khasky-emojery-trigger-icon {
   box-sizing: border-box;
-  width: var(--khasky-emojery-icon-size, 2.6em);
-  height: var(--khasky-emojery-icon-size, 2.6em);
+  /* The empty icon and counter inherit different font sizes. An em fallback
+     changes the circle when counts arrive before the rail is measurable. */
+  width: var(--khasky-emojery-icon-size, 48px);
+  height: var(--khasky-emojery-icon-size, 48px);
   justify-content: center;
   border-radius: 50%;
   background: var(--khasky-emojery-site-bg, var(--khasky-emojery-hover));

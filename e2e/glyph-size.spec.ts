@@ -20,9 +20,10 @@
 
 import { type BrowserContext, expect, type Page, test } from "@playwright/test";
 import { closeSession, envUrl, evalInBackground } from "./lib/extension";
-import { safeGoto } from "./lib/page-settle";
+import { safeGoto, settlePage } from "./lib/page-settle";
+import { setReplaceNativeFromPopup } from "./lib/popup-probes";
 import { DEEP_QUERY_ALL_SRC } from "./lib/probe-src";
-import { EMOJI_CLASS, GLYPH_H_VAR, HOST_SELECTOR, TRIGGER_ICON_CLASS } from "./lib/selectors";
+import { EMOJI_CLASS, GLYPH_H_VAR, HIDDEN_SELECTOR, HOST_SELECTOR, ICON_SIZE_VAR, MOUNT_ATTR, RING_CLASS, TRIGGER_ICON_CLASS } from "./lib/selectors";
 import type { SupportedSiteScenario } from "./lib/site-evidence";
 import { launchE2eBrowserSession, settleAndRequireMount } from "./lib/site-session";
 import { SUPPORTED_SITE_SCENARIOS } from "./supported-sites";
@@ -294,6 +295,41 @@ for (const site of scenarios) {
     }
   });
 }
+
+test("youtube: the Shorts ring matches the rail after scrolling away and back with native buttons hidden", async () => {
+  const site = YOUTUBE_SURFACES.shorts;
+  if (!site) throw new Error("Missing the YouTube Shorts scenario");
+  const page = await context.newPage();
+  const railFor = (pathname: string) => page.locator(`:is(reel-action-bar-view-model, .ytwReelActionBarViewModelHost):has([${MOUNT_ATTR}="youtube:${pathname.split("/")[2]}"]):visible`);
+  try {
+    await setReplaceNativeFromPopup(context, true);
+    const navOk = await safeGoto(page, site.url);
+    const first = new URL(page.url()).pathname;
+    // The player's share error can trip the generic wall check while Firefox is still mounting.
+    if (navOk && first.startsWith("/shorts/")) await expect(railFor(first).locator(HOST_SELECTOR)).toBeVisible();
+    await settleAndRequireMount(page, site, { navOk, phase: "initial", expectHiddenNative: true });
+    await page.keyboard.press("ArrowDown");
+    await page.waitForURL((url) => url.pathname.startsWith("/shorts/") && url.pathname !== first);
+    await expect(railFor(new URL(page.url()).pathname).locator(HOST_SELECTOR)).toBeVisible();
+    await settlePage(page, site);
+    await page.keyboard.press("ArrowUp");
+    await page.waitForURL((url) => url.pathname === first);
+    await settlePage(page, site);
+
+    const rail = railFor(first);
+    await expect(rail.locator(HIDDEN_SELECTOR).first()).toBeAttached();
+    const native = await rail.evaluate((bar) => Array.from(bar.querySelectorAll("button")).find((button) => button.offsetWidth)?.offsetWidth);
+    expect(native).toBeGreaterThan(0);
+    const host = rail.locator(HOST_SELECTOR);
+    // A fallback can happen to match the native width until the counter replaces the empty icon.
+    expect(await host.evaluate((el, name) => el.style.getPropertyValue(name), ICON_SIZE_VAR)).toBe(`${native}px`);
+    const ring = host.locator(`.${RING_CLASS}:visible`);
+    expect(await ring.evaluate((el: HTMLElement) => [el.offsetWidth, el.offsetHeight])).toEqual([native, native]);
+  } finally {
+    await page.close();
+    await setReplaceNativeFromPopup(context, false);
+  }
+});
 
 // The mechanism, deterministically. The ordered pair below is the user-visible path, but
 // it can only fail on a day when the two YouTube surfaces genuinely draw different icons -
