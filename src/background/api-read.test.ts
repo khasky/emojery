@@ -5,7 +5,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { installFakeChrome, lastFetchCall } from "../test/fixtures";
 
-vi.mock("./identity", () => ({ getLiveAuth: vi.fn() }));
+vi.mock("./identity", () => ({ getAuth: vi.fn(), getLiveAuth: vi.fn() }));
 vi.mock("./votequeue", () => ({
   getQueuedVote: vi.fn(async () => undefined),
   pairKey: (userId: string, t: { site: string; targetId: string }) => `${userId}|${t.site}|${t.targetId}`,
@@ -15,8 +15,8 @@ vi.mock("./votequeue", () => ({
 import type { TargetRef } from "../shared/adapter";
 import { REACTION_BYTES_MAX } from "../shared/messages";
 import { ApiHttpError, apiErrorCode } from "./api-client";
-import { clearFailedReads, clearPendingMineBatch, fetchCount, MINE_BATCH_WINDOW_MS } from "./api-read";
-import { getLiveAuth } from "./identity";
+import { clearFailedReads, clearPendingMineBatch, fetchCount, MINE_BATCH_WINDOW_MS, pollCounts } from "./api-read";
+import { getAuth, getLiveAuth } from "./identity";
 import { getQueuedVote, rememberPairs } from "./votequeue";
 
 const target: TargetRef = {
@@ -36,6 +36,47 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
+});
+
+describe("pollCounts", () => {
+  const second: TargetRef = { ...target, targetId: "2", url: "https://x.com/i/status/2" };
+  const data = { counts: { "🔥": 3 }, total: 3 };
+
+  it("reads a visible feed in one anonymous request without sending page URLs", async () => {
+    vi.mocked(getAuth).mockResolvedValue({ userId: "u", token: "tok" } as never);
+    const fetchMock = vi.fn(async (_url: string) => Response.json({ targets: { "x/2": data, "x/1": { counts: {}, total: 0 } } }));
+    vi.stubGlobal("fetch", fetchMock);
+    const result = await pollCounts([target, second], false);
+    expect(result).toMatchObject({ "x:1": { total: 0 }, "x:2": data });
+    expect(result["x:1"]).not.toHaveProperty("myReaction");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, init] = lastFetchCall(fetchMock);
+    expect(url).toMatch(/\/v2\/counts-batch\?t=x%2F1&t=x%2F2$/);
+    expect(new Headers(init.headers).has("authorization")).toBe(false);
+    expect(init.cache).toBe("no-store");
+  });
+
+  it("keeps a queued removal and rejects malformed counters", async () => {
+    vi.mocked(getAuth).mockResolvedValue({ userId: "u" } as never);
+    vi.mocked(getQueuedVote).mockResolvedValueOnce({ desired: null } as never);
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json(data))
+      .mockResolvedValueOnce(Response.json({ counts: {}, total: -1 }));
+    vi.stubGlobal("fetch", fetchMock);
+    expect(await pollCounts([target], false)).toEqual({});
+    expect(lastFetchCall(fetchMock)[0]).toContain("/v2/counts/x/");
+    await expect(pollCounts([target], false)).rejects.toThrow("malformed counts response");
+  });
+
+  it("reconciles the account marker on a stale tab's return", async () => {
+    vi.mocked(getLiveAuth).mockResolvedValue({ userId: "u", token: "tok" } as never);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => Response.json(url.includes("/v2/mine") ? { reactions: { "x/1": { reaction: "🔥", counter: 1 } } } : data)),
+    );
+    expect(await pollCounts([target], true)).toMatchObject({ "x:1": { ...data, myReaction: "🔥" } });
+  });
 });
 
 describe("fetchCount", () => {

@@ -37,7 +37,7 @@ import {
   TRIGGER_CLASS,
   TRIGGER_ICON_CLASS,
 } from "../shared/dom";
-import { CATEGORIES, REACTIONS } from "../shared/reactions";
+import { CATEGORIES, REACTIONS, type TargetCounts } from "../shared/reactions";
 import { type ChromeShimHandle, installChromeShim } from "../test/chrome-shim";
 import { tk } from "../test/target-key";
 import { mountedNode, pruneDisconnected, registerMountNode, removeMountNode, resetMountRegistryForTests } from "./mount-registry";
@@ -76,7 +76,14 @@ function mountSignedOutPicker(onSignIn: () => void, opts: { autoOpen?: boolean; 
       onPick: opts.onPick ?? (() => true),
       onSignIn,
       ...(opts.autoOpen ? { autoOpen: true } : {}),
-      ...(opts.captureRefresh ? { subscribe: (listeners: { onRefresh: RefreshPush }) => opts.captureRefresh?.(listeners.onRefresh) } : {}),
+      ...(opts.captureRefresh
+        ? {
+            subscribe: (listeners: { onRefresh: RefreshPush }) => {
+              opts.captureRefresh?.(listeners.onRefresh);
+              return undefined;
+            },
+          }
+        : {}),
       portalRoot,
     }),
     container,
@@ -181,6 +188,31 @@ describe("Picker - WebKit render", () => {
     await expect.poll(() => container.querySelector(`.${COUNTER_CLASS}`)).not.toBeNull();
     expect(portalRoot.querySelector('[role="dialog"]'), "count hydration must not close an open popover").not.toBeNull();
     expect(container.querySelector(`.${COUNTER_CLASS}`)!.getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("refreshes a visible count and open breakdown without clearing the selected emoji", async () => {
+    let poll: ((value: TargetCounts) => void) | undefined;
+    render(
+      h(Picker, {
+        initial: { isAuthed: true, myReaction: "🔥", value: { counts: { "🔥": 1 }, total: 1, loaded: 1, hasMore: false } },
+        onPick: () => true,
+        onSignIn: () => {},
+        portalRoot,
+        subscribe: ({ onPoll }) => {
+          poll = onPoll;
+        },
+      }),
+      container,
+    );
+    const counter = container.querySelector<HTMLButtonElement>(`.${COUNTER_CLASS}`)!;
+    await userEvent.click(counter);
+    await expect.poll(() => portalRoot.querySelectorAll(BREAKDOWN_ROW_SELECTOR).length).toBe(1);
+    expect(poll).toBeDefined();
+    poll?.({ counts: { "👍": 2, "🔥": 1 }, total: 3, loaded: 2, hasMore: false });
+    await expect.poll(() => portalRoot.querySelectorAll(BREAKDOWN_ROW_SELECTOR).length).toBe(2);
+    expect(counter.textContent).toContain("3");
+    expect(counter.getAttribute("aria-expanded")).toBe("true");
+    expect(portalRoot.querySelector(`${BREAKDOWN_ROW_SELECTOR}[data-selected="true"]`)?.textContent).toContain("🔥");
   });
 
   it("opens the picker popover into the portal on click", async () => {

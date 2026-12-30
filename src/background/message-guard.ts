@@ -1,17 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
 // Sender trust + payload validation for the background message router.
+import { isValidTargetId } from "@emojery/shared/sites";
 import type { TargetRef } from "../shared/adapter";
 import { defined } from "../shared/defined";
 import { normalizeLanguageTag } from "../shared/language-tag";
-import { HISTORY_IMPORT_MAX, NOTE_MAX, type PortableHistoryRow, REACTION_BYTES_MAX, type ReactionAction, type RuntimeMessage, TITLE_MAX } from "../shared/messages";
+import { HISTORY_IMPORT_MAX, NOTE_MAX, POLL_BATCH_MAX, type PortableHistoryRow, REACTION_BYTES_MAX, type ReactionAction, type RuntimeMessage, TITLE_MAX } from "../shared/messages";
 import { isProviderId } from "../shared/oidc-providers";
 import { ALL_SITES, detectSupportedSite, RETIRED_SITES, type SupportedSite, targetUrlBelongsToSite } from "../shared/sites";
 
 // The sets below are exported for the same reason as the limits further down:
 // message-guard.test.ts and message-guard.fuzz.test.ts drive every boundary case from them,
 // and a hand-copied list keeps passing while quietly leaving whatever it forgot untested.
-export const CONTENT_SCRIPT_MESSAGE_TYPES: ReadonlySet<RuntimeMessage["type"]> = new Set(["vote", "fetchCount", "ui:injected"]);
+export const CONTENT_SCRIPT_MESSAGE_TYPES: ReadonlySet<RuntimeMessage["type"]> = new Set(["vote", "fetchCount", "pollCounts", "ui:injected"]);
 
 // Types only the extension's own pages (popup/auth) send - never content scripts.
 // `auth:signIn` matters most: it is the one exchange that CREATES a credential (it
@@ -80,6 +81,16 @@ export function parseRuntimeMessage(raw: unknown, sender: chrome.runtime.Message
       const limit = parseOptionalInt(raw.limit, 1, FETCH_LIMIT_MAX);
       if (!target || limit === null) return null;
       return defined({ type, target, limit });
+    }
+    case "pollCounts": {
+      if (typeof raw.resume !== "boolean" || !Array.isArray(raw.targets) || !raw.targets.length || raw.targets.length > POLL_BATCH_MAX) return null;
+      const targets: TargetRef[] = [];
+      for (const item of raw.targets) {
+        const target = parseTarget(item, sender);
+        if (!target || !isValidTargetId(target.site, target.targetId) || targets.some((t) => t.targetId === target.targetId)) return null;
+        targets.push(target);
+      }
+      return { type, targets, resume: raw.resume };
     }
     case "report": {
       const site = parseSite(raw.site);

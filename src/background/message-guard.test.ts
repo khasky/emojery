@@ -42,6 +42,16 @@ const EXTENSION_PAGE_TYPES: RuntimeMessage["type"][] = [...EXTENSION_PAGE_MESSAG
 // default.
 const SHARED_TYPES: RuntimeMessage["type"][] = ["auth:status", "auth:openTab"];
 
+it("accepts only a bounded set of distinct targets from the tab's own site for polling", () => {
+  const first = { site: "github", targetId: "owner/repo", url: "https://github.com/owner/repo" };
+  const parse = (targets: unknown[]) => parseRuntimeMessage({ type: "pollCounts", resume: false, targets }, tabSender(), RUNTIME_ID, EXT_BASE);
+  const full = Array.from({ length: 12 }, (_, i) => ({ ...first, targetId: `owner/repo${i}` }));
+  expect(parse(full)).toEqual({ type: "pollCounts", targets: full, resume: false });
+  for (const invalid of [[], [first, first], [...full, first], [first, { ...first, targetId: "bad" }], [first, { site: "x", targetId: "123", url: "https://x.com/i/status/123" }]]) {
+    expect(parse(invalid)).toBeNull();
+  }
+});
+
 describe("isTrustedSender", () => {
   it("classifies every type the guard accepts", () => {
     // The loops below are only exhaustive while this holds. An accepted type that belongs to

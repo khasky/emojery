@@ -64,6 +64,7 @@ interface Initial {
 interface PickerListeners {
   onVote: (b: VoteBroadcast) => void;
   onRefresh: (next: CountsRefresh) => void;
+  onPoll: (value: TargetCounts) => void;
 }
 
 interface Props {
@@ -82,9 +83,8 @@ interface Props {
    *  navigation that detached the previous container (FB reels rebuilding <body>)
    *  can't strand it. */
   portalRoot: HTMLElement | (() => HTMLElement);
-  /** Registers the picker's two inbound channels with the host, once, after the first
-   *  paint: another tab's vote delta and a counts refresh (a server read, an auth change). */
-  subscribe?: (listeners: PickerListeners) => void;
+  /** Subscribes after the first paint and releases the host's observer on unmount. */
+  subscribe?: (listeners: PickerListeners) => (() => void) | undefined;
   /**
    * /react deep-link: when true, the picker opens itself once on mount, exactly
    * as a trigger click would - the popover, signed in or not. Set by the mount
@@ -110,9 +110,9 @@ function useReactionState(initial: Initial) {
     setMine(next);
   };
 
-  const applySnapshot = (value: TargetCounts | undefined, myReaction: Reaction | null): void => {
+  const applySnapshot = (value: TargetCounts | undefined, myReaction: Reaction | null | undefined): void => {
     if (value) setAggregate(value);
-    setMine(myReaction);
+    if (myReaction !== undefined) setMine(myReaction);
   };
 
   return { counts: aggregate.counts, total: aggregate.total, mine, applyDelta, applySnapshot };
@@ -189,8 +189,9 @@ export function Picker({ initial, typography, onPick, onSignIn, portalRoot, subs
   }, []);
 
   useEffect(() => {
-    subscribe?.({
+    return subscribe?.({
       onVote: (b) => applyDelta(b.prevReaction, b.reaction),
+      onPoll: (value) => applySnapshot(value, value.myReaction),
       onRefresh: (next) => {
         applySnapshot(next.value, next.myReaction);
         if (typeof next.authed === "boolean") setAuthed(next.authed);
