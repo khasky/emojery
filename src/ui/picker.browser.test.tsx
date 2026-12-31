@@ -386,7 +386,7 @@ describe("Picker - WebKit render", () => {
     onTestFinished(() => render(null, shadow));
 
     const diameter = (total: number) => {
-      render(h(PickerTrigger, { triggerRef: null, total, mine: null, topReactions: total ? ["🔥"] : [], open: false, onClick: () => {}, onKeyDown: () => {}, onPointer: () => {} }), shadow);
+      render(h(PickerTrigger, { triggerRef: null, total, mine: null, topReactions: total ? [["🔥", total]] : [], open: false, onClick: () => {}, onKeyDown: () => {}, onPointer: () => {} }), shadow);
       const ring = shadow.querySelector<HTMLElement>(`.${total ? COUNTER_EMOJIS_CLASS : TRIGGER_ICON_CLASS} > .${RING_CLASS}`)!;
       expect(ring.offsetWidth).toBeGreaterThan(0);
       expect(ring.offsetHeight).toBe(ring.offsetWidth);
