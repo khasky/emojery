@@ -7,7 +7,7 @@
 //
 // This file pins what must NEVER happen: a foreign authority deriving a live
 // key, a throw, or a canonical URL pointing off-site.
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { detectSupportedSite } from "../shared/sites";
 import { HOSTILE_STRINGS } from "../test/hostile-inputs";
@@ -162,11 +162,11 @@ describe("the derivation holds for URLs nobody wrote down", () => {
   // wearing someone else's tail, or an authority smuggled into a path.
   const spliced = fc.tuple(fc.constantFrom(...pieces), fc.constantFrom(...pieces), fc.nat({ max: 120 })).map(([left, right, cut]) => left.slice(0, cut) + right);
 
-  it("never throws, and never derives a target pointing off its own site", () => {
+  it("never throws, and never derives a target pointing off its own site", async () => {
     // Independent URL and site draws can all miss. fast-check counts examples toward numRuns.
     const examples = [...ACCEPTED, ...NOISY].map(([site, url]): [string, typeof site] => [url, site]);
     let derived = 0;
-    fc.assert(
+    await fc.assert(
       fc.property(fc.oneof(spliced, fc.constantFrom(...pieces), fc.webUrl(), fc.string()), fc.constantFrom(...URL_DERIVABLE_SITES), (url, site) => {
         const target = deriveTargetFromUrl(site, url);
         if (!target) return;
