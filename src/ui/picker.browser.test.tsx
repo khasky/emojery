@@ -15,6 +15,7 @@ import {
   CAT_BTN_CLASS,
   COUNTER_CLASS,
   COUNTER_EMOJIS_CLASS,
+  COUNTER_TOTAL_CLASS,
   EMPTY_CLASS,
   GATE_CANCEL_CLASS,
   GATE_CLASS,
@@ -43,7 +44,7 @@ import { CATEGORIES, REACTIONS, type TargetCounts } from "../shared/reactions";
 import { type ChromeShimHandle, installChromeShim } from "../test/chrome-shim";
 import { tk } from "../test/target-key";
 import { mountedNode, pruneDisconnected, registerMountNode, removeMountNode, resetMountRegistryForTests } from "./mount-registry";
-import { PICKER_STYLESHEET } from "./mount-shadow";
+import { appendPickerStyles, PICKER_STYLESHEET } from "./mount-shadow";
 import { applyPageTypography } from "./mount-style";
 import { Picker } from "./picker";
 import { PickerTrigger } from "./picker-parts";
@@ -385,7 +386,7 @@ describe("Picker - WebKit render", () => {
     onTestFinished(() => render(null, shadow));
 
     const diameter = (total: number) => {
-      render(h(PickerTrigger, { triggerRef: null, total, mine: null, topReactions: total ? ["🔥"] : [], open: false, onClick: () => {}, onKeyDown: () => {}, onPointer: () => {} }), shadow);
+      render(h(PickerTrigger, { triggerRef: null, total, mine: null, topReactions: total ? [["🔥", total]] : [], open: false, onClick: () => {}, onKeyDown: () => {}, onPointer: () => {} }), shadow);
       const ring = shadow.querySelector<HTMLElement>(`.${total ? COUNTER_EMOJIS_CLASS : TRIGGER_ICON_CLASS} > .${RING_CLASS}`)!;
       expect(ring.offsetWidth).toBeGreaterThan(0);
       expect(ring.offsetHeight).toBe(ring.offsetWidth);
@@ -421,6 +422,64 @@ describe("Picker - WebKit render", () => {
     } finally {
       host.remove();
     }
+  });
+});
+
+describe("Picker - visible reaction count", () => {
+  function mountCounts(counts: Record<string, number>, total: number, myReaction: string | null = null) {
+    const host = document.createElement("span");
+    container.appendChild(host);
+    const shadow = host.attachShadow({ mode: "open" });
+    appendPickerStyles(shadow);
+    const loaded = Object.keys(counts).length;
+    const initial = { value: { counts, total, loaded, hasMore: Object.values(counts).reduce((a, b) => a + b, 0) < total }, myReaction, isAuthed: true };
+    render(h(Picker, { initial, onPick: () => true, onSignIn: () => {}, portalRoot }), shadow);
+    onTestFinished(() => render(null, shadow));
+    const label = shadow.querySelector<HTMLElement>(`.${COUNTER_TOTAL_CLASS}`)!;
+    // textContent also includes the inactive layout and any suffix wrapped below the clip.
+    const visibleText = () => {
+      const bounds = label.getBoundingClientRect();
+      const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      let text = "";
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        range.selectNodeContents(node);
+        const rect = range.getBoundingClientRect();
+        if (!rect.width || rect.top >= bounds.bottom) continue;
+        expect(rect.left).toBeGreaterThanOrEqual(host.getBoundingClientRect().left);
+        expect(rect.right).toBeLessThanOrEqual(host.getBoundingClientRect().right);
+        text += node.textContent;
+      }
+      return text.trim();
+    };
+    return { host, label, visibleText };
+  }
+
+  it("switches between the total and the leading emoji count when the same trigger moves to a rail and back", () => {
+    const { host, label, visibleText } = mountCounts({ "🤡": 1, "👎": 2 }, 3, "🤡");
+    expect(visibleText()).toBe("3");
+    host.setAttribute(LAYOUT_ATTR, "icon-column");
+    expect(visibleText()).toBe("2 (3)");
+    expect(label.closest("button")!.getAttribute("aria-label")).toContain("3");
+    host.removeAttribute(LAYOUT_ATTR);
+    expect(visibleText()).toBe("3");
+  });
+
+  it("uses the full total for a single visible emoji in a partial row, without repeating equal counts", () => {
+    expect(mountCounts({ "❤️": 1200 }, 24000).visibleText()).toBe("1.2K (24K)");
+    const { host, visibleText } = mountCounts({ "❤️": 15 }, 15);
+    expect(visibleText()).toBe("15");
+    host.setAttribute(LAYOUT_ATTR, "icon-column");
+    expect(visibleText()).toBe("15");
+  });
+
+  it("keeps the leading count intact and drops the entire suffix only while space is tight", () => {
+    const { host, visibleText } = mountCounts({ "👎": 100000, "🤡": 90000 }, 1000000);
+    host.setAttribute(LAYOUT_ATTR, "icon-column");
+    host.style.width = "48px";
+    expect(visibleText()).toBe("100K");
+    host.style.width = "120px";
+    expect(visibleText()).toBe("100K (1M)");
   });
 });
 
