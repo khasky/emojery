@@ -8,7 +8,7 @@
 // A red run here is a real counterexample, not flake: fast-check prints the failing value and
 // the seed that produced it, and `fc.assert(..., { seed, path })` replays it exactly.
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { NOTE_MAX, type RuntimeMessage, TITLE_MAX } from "../shared/messages";
 import { PROVIDER_ID_MAX } from "../shared/oidc-providers";
@@ -74,9 +74,9 @@ const shapedMessage = fc.record(
 
 /** Runs a property over shapedMessage and fails if it never saw an accepted message: every
  *  "an accepted message satisfies X" check below is vacuous without one. */
-function overAcceptedMessages(sender: chrome.runtime.MessageSender, check: (parsed: RuntimeMessage, raw: Record<string, unknown>) => void): void {
+async function overAcceptedMessages(sender: chrome.runtime.MessageSender, check: (parsed: RuntimeMessage, raw: Record<string, unknown>) => void): Promise<void> {
   let accepted = 0;
-  fc.assert(
+  await fc.assert(
     fc.property(shapedMessage, (raw) => {
       const parsed = parseRuntimeMessage(raw, sender, RUNTIME_ID, EXT_BASE);
       if (!parsed) return;
@@ -118,37 +118,37 @@ function expectWithinDeclaredBounds(msg: RuntimeMessage): void {
 describe("parseRuntimeMessage under generated input", () => {
   // A throw here does not reject the message - it escapes the onMessage listener, so no reply
   // is ever sent and the content script's promise hangs forever.
-  it("returns a verdict for anything at all, never throws", () => {
-    fc.assert(
+  it("returns a verdict for anything at all, never throws", async () => {
+    await fc.assert(
       fc.property(fc.oneof(shapedMessage, hostile), fc.constantFrom(contentScript(), extensionPage(), {} as chrome.runtime.MessageSender), (raw, sender) => {
         parseRuntimeMessage(raw, sender, RUNTIME_ID, EXT_BASE);
       }),
     );
   });
 
-  it("only ever returns the type it was asked for, and only a known one", () => {
-    overAcceptedMessages(contentScript(), (parsed, raw) => {
+  it("only ever returns the type it was asked for, and only a known one", async () => {
+    await overAcceptedMessages(contentScript(), (parsed, raw) => {
       expect(ALL_TYPES).toContain(parsed.type);
       expect(parsed.type).toBe(raw.type);
     });
   });
 
-  it("holds every accepted field inside its declared bound", () => {
-    overAcceptedMessages(contentScript(), expectWithinDeclaredBounds);
-    overAcceptedMessages(extensionPage(), expectWithinDeclaredBounds);
+  it("holds every accepted field inside its declared bound", async () => {
+    await overAcceptedMessages(contentScript(), expectWithinDeclaredBounds);
+    await overAcceptedMessages(extensionPage(), expectWithinDeclaredBounds);
   });
 
-  it("never lets a content script reach an extension-page type", () => {
-    fc.assert(
-      fc.property(shapedMessage, (raw) => {
-        const parsed = parseRuntimeMessage({ ...raw, type: fc.sample(fc.constantFrom(...EXTENSION_PAGE_TYPES), 1)[0] }, contentScript(), RUNTIME_ID, EXT_BASE);
+  it("never lets a content script reach an extension-page type", async () => {
+    await fc.assert(
+      fc.property(shapedMessage, async (raw) => {
+        const parsed = parseRuntimeMessage({ ...raw, type: (await fc.sample(fc.constantFrom(...EXTENSION_PAGE_TYPES), { numRuns: 1 }))[0] }, contentScript(), RUNTIME_ID, EXT_BASE);
         expect(parsed).toBeNull();
       }),
     );
   });
 
-  it("never accepts anything from another extension", () => {
-    fc.assert(
+  it("never accepts anything from another extension", async () => {
+    await fc.assert(
       fc.property(fc.oneof(shapedMessage, hostile), (raw) => {
         expect(parseRuntimeMessage(raw, contentScript({ id: "someoneelse" }), RUNTIME_ID, EXT_BASE)).toBeNull();
       }),
@@ -158,9 +158,9 @@ describe("parseRuntimeMessage under generated input", () => {
   // The gate that keeps one compromised site from writing votes attributed to another: an
   // accepted target always names the site the sender runs on, over https, on a host
   // that belongs to that site.
-  it("only accepts a target the sender is entitled to speak for", () => {
+  it("only accepts a target the sender is entitled to speak for", async () => {
     let withTarget = 0;
-    overAcceptedMessages(contentScript(), (parsed) => {
+    await overAcceptedMessages(contentScript(), (parsed) => {
       const target = (parsed as { target?: { site: string; url: string } }).target;
       if (!target) return;
       withTarget += 1;
@@ -173,7 +173,7 @@ describe("parseRuntimeMessage under generated input", () => {
   // The import path is the one place a target URL does not come from an adapter: it comes out
   // of a file the user was handed. Every accepted row must still be an https link to the site
   // it claims, because the popup renders it as a clickable link.
-  it("holds imported history rows to the same target rules", () => {
+  it("holds imported history rows to the same target rules", async () => {
     let rowsSeen = 0;
     // One malformed row rejects the WHOLE import, so a row here is hostile in one field at a
     // time - otherwise the odds of a fully valid batch are nil and the accepted path, the only
@@ -181,7 +181,7 @@ describe("parseRuntimeMessage under generated input", () => {
     // fields are a GitHub repository, which no other site's rules accept.
     const rowField = <T>(...valid: T[]) => fc.oneof({ arbitrary: fc.constantFrom(...valid) as fc.Arbitrary<unknown>, weight: 12 }, { arbitrary: hostile, weight: 1 });
     const row = fc.record({ site: rowField("github"), targetId: rowField("owner/repo"), targetUrl: rowField("https://github.com/owner/repo"), reaction: rowField("👍", "❤️"), ts: rowField(0, 1_700_000_000_000), action: rowField("add", "remove", "change") });
-    fc.assert(
+    await fc.assert(
       fc.property(fc.array(fc.oneof({ arbitrary: row, weight: 8 }, { arbitrary: hostile, weight: 1 }), { minLength: 1, maxLength: 4 }), (rows) => {
         const parsed = parseRuntimeMessage({ type: "history:import", rows }, extensionPage(), RUNTIME_ID, EXT_BASE) as { rows?: Array<{ site: string; targetUrl: string; ts: number }> } | null;
         if (!parsed?.rows) return;

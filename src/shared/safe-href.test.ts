@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { HOSTILE_STRINGS } from "../test/hostile-inputs";
 import { safeHttpHref } from "./safe-href";
@@ -25,7 +25,7 @@ describe("safeHttpHref", () => {
   // This is the last thing between a stored target URL and an `<a href>` in the popup, so the
   // guarantee has to hold for every string, not only the schemes anyone listed. The shared
   // corpus runs first; the generator then hunts for whatever it does not contain.
-  it("returns nothing but an http(s) URL, for any input at all", () => {
+  it("returns nothing but an http(s) URL, for any input at all", async () => {
     const holds = (raw: string) => {
       const href = safeHttpHref(raw);
       if (href === undefined) return;
@@ -35,12 +35,12 @@ describe("safeHttpHref", () => {
     };
 
     for (const raw of HOSTILE_STRINGS) holds(raw);
-    fc.assert(fc.property(fc.oneof(fc.string(), fc.webUrl(), fc.constantFrom(...HOSTILE_STRINGS)), holds), { numRuns: 500 });
+    await fc.assert(fc.property(fc.oneof(fc.string(), fc.webUrl(), fc.constantFrom(...HOSTILE_STRINGS)), holds), { numRuns: 500 });
   });
 
-  it("still lets ordinary web URLs through, so the property above is not vacuous", () => {
+  it("still lets ordinary web URLs through, so the property above is not vacuous", async () => {
     let accepted = 0;
-    fc.assert(
+    await fc.assert(
       fc.property(fc.webUrl(), (url) => {
         if (safeHttpHref(url) !== undefined) accepted += 1;
       }),
