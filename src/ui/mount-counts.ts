@@ -35,7 +35,7 @@ export async function refreshTarget(cb: RefreshCallback, target: PickerInsertion
   await rereadTarget(cb, target, true);
 }
 
-// One mounted picker re-read from the server: after a sign-in, and when its tab comes back into view.
+// A session refresh needs both the public counts and the account's own marker.
 export async function rereadTarget(cb: RefreshCallback, target: PickerInsertionPoint["target"], authed: boolean): Promise<void> {
   const fresh = (await sendMessage({ type: "fetchCount", target, limit: DEFAULT_BREAKDOWN_LIMIT }).catch(() => null)) as RuntimeResponse | null;
   if (fresh?.type !== "count") return;

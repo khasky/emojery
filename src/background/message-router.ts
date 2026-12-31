@@ -13,7 +13,7 @@ import { setCachedCounts, targetKey } from "../shared/storage";
 import { createTab } from "../shared/webext";
 import { enqueueVote, flushOwnedVotesForSignOut, getFlushState } from "./api";
 import { apiErrorCode } from "./api-client";
-import { fetchCount } from "./api-read";
+import { fetchCount, pollCounts } from "./api-read";
 import { closeAuthTab, hasAuthOrigin, rememberAuthOrigin, returnToAuthOrigin } from "./auth-return";
 import { logBackgroundError } from "./debug";
 import { exportHistory, getHistoryPage, getHistoryStats, importHistory } from "./history";
@@ -112,6 +112,11 @@ const HANDLERS: HandlerTable = {
       },
       apiErrorCode,
     );
+    return ANSWER_LATER;
+  },
+
+  pollCounts: (msg, { sendResponse }) => {
+    respondWith(sendResponse, "pollCounts", async () => ({ type: "counts", data: await pollCounts(msg.targets, msg.resume) }), apiErrorCode);
     return ANSWER_LATER;
   },
 

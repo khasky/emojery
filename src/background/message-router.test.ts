@@ -30,6 +30,7 @@ vi.mock("./votequeue", () => ({
 }));
 vi.mock("./api-client", () => ({ apiErrorCode: vi.fn(() => "unavailable") }));
 vi.mock("./api-read", () => ({
+  pollCounts: vi.fn(async () => ({})),
   fetchCount: vi.fn(async () => ({ counts: {}, total: 0, loaded: 0, hasMore: false })),
 }));
 vi.mock("./auth-return", () => ({
@@ -214,6 +215,14 @@ describe("message router", () => {
     expect(keepAlive).toBe(true);
     await expect(response).resolves.toEqual({ type: "count", data });
     expect(setCachedCounts).toHaveBeenCalledWith({ "github:o/r": { value: data, myReaction: "👍" } }, { skipIfCachedAfter: expect.any(Number) });
+  });
+
+  it("returns a public feed snapshot without overwriting the per-account cache", async () => {
+    const { keepAlive, response } = dispatch({ type: "pollCounts", targets: [target], resume: false });
+    expect(keepAlive).toBe(true);
+    await expect(response).resolves.toEqual({ type: "counts", data: {} });
+    expect(apiRead.pollCounts).toHaveBeenCalledWith([target], false);
+    expect(setCachedCounts).not.toHaveBeenCalled();
   });
 
   it("fetchCount maps a failed read through apiErrorCode", async () => {

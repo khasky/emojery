@@ -4,6 +4,8 @@ import type { SupportedSite, TargetRef } from "./adapter";
 import type { OidcProvider } from "./oidc-providers";
 import type { Reaction, TargetCounts } from "./reactions";
 
+export const POLL_BATCH_MAX = 12;
+
 // Max length of the vote message's `title`. Lives with the message shape, not
 // with either side of the wire: the content script truncates to it before
 // sending (ui/vote-client.ts) and the background rejects a longer one outright
@@ -40,6 +42,7 @@ export type RuntimeMessage =
       title?: string;
     }
   | { type: "fetchCount"; target: TargetRef; limit?: number }
+  | { type: "pollCounts"; targets: TargetRef[]; resume: boolean }
   | {
       type: "report";
       site: string;
@@ -214,6 +217,7 @@ export type SignInRefusal =
 export type RuntimeResponse =
   | { type: "ok" }
   | { type: "count"; data: TargetCounts }
+  | { type: "counts"; data: Record<string, TargetCounts> }
   | { type: "history:page"; items: ReactionHistoryItem[]; cursor: number | null; authed: boolean }
   | { type: "history:stats"; stats: HistoryStats; authed: boolean }
   | { type: "history:export"; rows: PortableHistoryRow[]; authed: boolean }

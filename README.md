@@ -98,7 +98,7 @@ The top 3 come first. Tap "Show more" for the top reactions, or search the whole
 
 **Pick your emoji and it counts for everyone**
 
-Tap any emoji and the public count updates for everyone in real time.
+Your reaction appears immediately. Visible counters check for published reactions every 30 seconds, or once a minute when unchanged. Hidden tabs pause these checks.
 
 </td>
 </tr>

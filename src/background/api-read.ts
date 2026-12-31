@@ -14,7 +14,7 @@ import { DEFAULT_BREAKDOWN_LIMIT } from "../shared/reactions";
 import { targetKey } from "../shared/storage";
 import { ApiHttpError, type ApiReply, apiRequest, isRecord } from "./api-client";
 import { logBackgroundError } from "./debug";
-import { getLiveAuth } from "./identity";
+import { getAuth, getLiveAuth } from "./identity";
 import { normalizeReaction } from "./message-guard";
 import { getQueuedVote, type KnownPair, pairKey, rememberPairs } from "./votequeue";
 
@@ -150,11 +150,15 @@ function wireTargetToken(target: TargetRef): string {
   return `${target.site}/${target.targetId}`;
 }
 
+function targetQuery(targets: readonly TargetRef[]): string {
+  return targets.map((target) => `t=${encodeURIComponent(wireTargetToken(target))}`).join("&");
+}
+
 // Resolves to a (possibly empty) map, never rejects: a missing own-reaction only
 // costs the "you reacted" marker, and the shared promise is awaited by every
 // target in the batch - one rejection would surface as that many failures.
 async function sendMineRequest(token: string, userId: string, targets: readonly TargetRef[]): Promise<Record<string, string>> {
-  const query = targets.map((target) => `t=${encodeURIComponent(wireTargetToken(target))}`).join("&");
+  const query = targetQuery(targets);
   try {
     // `no-store` for the same reason as the counts read below.
     const reply = await apiRequest(`/v2/mine?${query}`, { method: "GET", token, cache: "no-store" });
@@ -215,6 +219,31 @@ function parseTargetCounts(raw: unknown, limit: number): TargetCounts {
 
 function isCount(value: unknown): value is number {
   return typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
+}
+
+// Periodic reads never send a credential. Only returning to a stale tab also
+// reconciles the account, as it did before periodic reads.
+export async function pollCounts(targets: TargetRef[], resume: boolean): Promise<Record<string, TargetCounts>> {
+  const first = targets[0];
+  if (!first) return {};
+  const single = targets.length === 1;
+  const path = single ? countsPath(first.site, first.targetId) : `/v2/counts-batch?${targetQuery(targets)}`;
+  const { body } = await fetchCountsWithRetry(path);
+  const rows = isRecord(body) && isRecord(body.targets) ? body.targets : {};
+  const auth = await (resume ? getLiveAuth() : getAuth());
+  const mine = resume && auth ? await sendMineRequest(auth.token, auth.userId, targets) : undefined;
+  const data: Record<string, TargetCounts> = {};
+  await Promise.all(
+    targets.map(async (target) => {
+      // A published snapshot may predate an optimistic pick or removal.
+      if (auth && (await getQueuedVote(pairKey(auth.userId, target)))) return;
+      const key = targetKey(target);
+      const value = parseTargetCounts(single ? body : rows[wireTargetToken(target)], DEFAULT_BREAKDOWN_LIMIT);
+      if (mine) value.myReaction = mine[key] ?? null;
+      data[key] = value;
+    }),
+  );
+  return data;
 }
 
 async function fetchTargetCountsAndOwnReaction(target: TargetRef, limit: number): Promise<TargetCounts> {
