@@ -21,9 +21,11 @@ import {
   GATE_EMOJI_CLASS,
   GATE_SIGNIN_CLASS,
   GATE_TITLE_CLASS,
+  GLYPH_H_VAR,
   GRID_ITEM_CLASS,
   GRID_ITEM_SELECTOR,
   HOST_CLASS,
+  ICON_SIZE_VAR,
   LAYOUT_ATTR,
   POPOVER_CLASS,
   POPOVER_SCROLL_CLASS,
@@ -44,6 +46,7 @@ import { mountedNode, pruneDisconnected, registerMountNode, removeMountNode, res
 import { PICKER_STYLESHEET } from "./mount-shadow";
 import { applyPageTypography } from "./mount-style";
 import { Picker } from "./picker";
+import { PickerTrigger } from "./picker-parts";
 
 let chromeShim: ChromeShimHandle;
 let container: HTMLDivElement;
@@ -369,6 +372,30 @@ describe("Picker - WebKit render", () => {
       render(null, shadow);
       host.remove();
     }
+  });
+
+  it("keeps the rail ring the same size when counts arrive before the native button is measurable", () => {
+    container.setAttribute(LAYOUT_ATTR, "icon-column");
+    applyPageTypography(container, { fontSize: "14px" });
+    container.style.setProperty(GLYPH_H_VAR, "24px");
+    const shadow = container.attachShadow({ mode: "open" });
+    const style = document.createElement("style");
+    style.textContent = PICKER_STYLESHEET;
+    shadow.appendChild(style);
+    onTestFinished(() => render(null, shadow));
+
+    const diameter = (total: number) => {
+      render(h(PickerTrigger, { triggerRef: null, total, mine: null, topReactions: total ? ["🔥"] : [], open: false, onClick: () => {}, onKeyDown: () => {}, onPointer: () => {} }), shadow);
+      const ring = shadow.querySelector<HTMLElement>(`.${total ? COUNTER_EMOJIS_CLASS : TRIGGER_ICON_CLASS} > .${RING_CLASS}`)!;
+      expect(ring.offsetWidth).toBeGreaterThan(0);
+      expect(ring.offsetHeight).toBe(ring.offsetWidth);
+      return ring.offsetWidth;
+    };
+    const empty = diameter(0);
+    expect(diameter(3)).toBe(empty);
+    container.style.setProperty(ICON_SIZE_VAR, "44px");
+    expect(diameter(1)).toBe(44);
+    expect(diameter(0)).toBe(44);
   });
 
   // The font bounds live ONLY in picker.css: mount-style stamps the page's MEASURED size
