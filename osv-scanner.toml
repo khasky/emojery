@@ -9,7 +9,7 @@ reason = "deepmerge via web-ext>addons-linter: dev-only, merges the linter's own
 
 [[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
-reason = "minimatch 3 via eslint 9 (web-ext>addons-linter) and commit-and-tag-version>dotgitignore: dev-only, expands this repo's own config and ignore globs; the fix is only in 11.x, which neither parent's range accepts. Accepted 2026-11-03, revisit 2027-02."
+reason = "minimatch 10.2.6 via web-ext>multimatch 8: dev-only, web-ext leaves optimizationLevel at its default of 1. The affected code runs only at level 2 or higher. Drop this exception once multimatch resolves to minimatch 11.0.1 or later. Accepted 2026-11-03, revisit 2027-02."
 
 [[IgnoredVulns]]
 id = "GHSA-c859-jr93-m5j4"

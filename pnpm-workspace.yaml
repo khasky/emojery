@@ -60,11 +60,10 @@ allowBuilds:
 # merges the linter's own config objects during `web-ext lint`. No patched release
 # on npm; drop both entries once one ships and resolves here. Revisit 2027-02.
 #
-# minimatch 3.1.5 (via eslint 9 under web-ext>addons-linter, and
-# commit-and-tag-version>dotgitignore): GHSA-g3hv-75wg-m249. Dev-only - it expands
-# this repo's own config and ignore globs. The fix exists only in 11.x, which
-# neither parent's range accepts; drop both entries once they move off 3.x.
-# Revisit 2027-02.
+# minimatch 10.2.6 (via web-ext>multimatch 8): GHSA-g3hv-75wg-m249. Dev-only -
+# web-ext leaves optimizationLevel at its default of 1. The affected code runs
+# only at level 2 or higher. Drop both entries once multimatch resolves to
+# minimatch 11.0.1 or later. Revisit 2027-02.
 #
 # minimatch 10.2.6 (via web-ext>multimatch 8): GHSA-c859-jr93-m5j4. Dev-only - web-ext
 # matches build paths with it and escapes them itself; minimatch.escape(), the
