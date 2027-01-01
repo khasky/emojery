@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import { SITE_NAMES } from "@emojery/shared/sites";
 import { describe, expect, it } from "vitest";
+import vectors from "../adapters/__data__/target-vectors.json";
 import { NOTE_MAX, REACTION_BYTES_MAX, type RuntimeMessage } from "../shared/messages";
 import { PROVIDER_ID_MAX } from "../shared/oidc-providers";
+import { ALL_SITES } from "../shared/sites";
 import { CONTENT_SCRIPT_MESSAGE_TYPES, EXTENSION_PAGE_MESSAGE_TYPES, FETCH_LIMIT_MAX, HISTORY_PAGE_LIMIT_MAX, HISTORY_QUERY_MAX, isExtensionPageSender, isTrustedSender, MESSAGE_TYPES, parseRuntimeMessage, TARGET_COUNT_MAX } from "./message-guard";
 
 const RUNTIME_ID = "abcdefghijklmnopabcdefghijklmnop";
@@ -41,6 +44,31 @@ const EXTENSION_PAGE_TYPES: RuntimeMessage["type"][] = [...EXTENSION_PAGE_MESSAG
 // it to the guard's own accept-list, which is what stops a new type from landing here by
 // default.
 const SHARED_TYPES: RuntimeMessage["type"][] = ["auth:status", "auth:openTab"];
+
+describe("count reads across supported sites", () => {
+  const targets = [
+    ...vectors.urlDerivable,
+    // These adapters also need page data, so the URL vectors cannot supply their IDs.
+    { site: "facebook", targetId: "1234567890", url: "https://www.facebook.com/zuck/posts/1234567890" },
+    { site: "gitlab", targetId: "gitlab-org/gitlab", url: "https://gitlab.com/gitlab-org/gitlab" },
+  ];
+
+  it("covers every active site and matches the installed target rules", () => {
+    expect(new Set(targets.map(({ site }) => site))).toEqual(new Set(ALL_SITES));
+    expect(new Set(SITE_NAMES)).toEqual(new Set(ALL_SITES));
+  });
+
+  it.each(targets)("accepts initial and recurring reads for $site/$targetId", ({ site, targetId, url }) => {
+    const target = { site, targetId, url };
+    const from = tabSender({ url });
+    const initial = { type: "fetchCount", target };
+    expect(parseRuntimeMessage(initial, from, RUNTIME_ID, EXT_BASE)).toEqual(initial);
+    for (const resume of [false, true]) {
+      const poll = { type: "pollCounts", targets: [target], resume };
+      expect(parseRuntimeMessage(poll, from, RUNTIME_ID, EXT_BASE)).toEqual(poll);
+    }
+  });
+});
 
 it("accepts only a bounded set of distinct targets from the tab's own site for polling", () => {
   const first = { site: "github", targetId: "owner/repo", url: "https://github.com/owner/repo" };
