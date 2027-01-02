@@ -91,7 +91,7 @@
     "postinstall": "wxt prepare"
   },
   "dependencies": {
-    "@emojery/shared": "github:khasky/emojery-verifier#ca93f4512c4cf358ec49ffe5316dde1f2211a720&path:/packages/shared",
+    "@emojery/shared": "github:khasky/emojery-verifier#fc890586f8e02ebf62b90e5f779dd4448a1ad49b&path:/packages/shared",
     "emojibase-data": "^18.0.0",
     "preact": "^11.3.0"
   },

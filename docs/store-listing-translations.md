@@ -1,10 +1,10 @@
 # Store Listing Translations
 
-The store listing in every locale the package ships, for stores that ask for a listing per language. Opera, for one, takes its language list from the package's `_locales` and wants a Summary and a Description in each language, not English. One section per shipped locale, for version 1.2.0.
+The store listing in every locale the package ships, for stores that ask for a listing per language. Opera, for one, takes its language list from the package's `_locales` and wants a Summary and a Description in each language, not English. One section per shipped locale, with draft notes for 1.3.0.
 
 - Summary: the locale's `extDescription` from the package; stores that read the manifest fill it in on their own.
 - Description: a shorter version of the English listing in `store-listing-copy.md`, with the public-log disclosure kept.
-- Changelog: the 1.2.0 release notes, without the minor interface item.
+- Changelog: the 1.3.0 release notes from the English listing.
 
 ## Bangla (bn)
 
@@ -33,10 +33,9 @@ Facebook, Instagram, Reddit, YouTube, GitHub ও আরও অনেক সা�
 Changelog:
 
 ```text
-- নতুন সাইট: Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr ও wonderful.dev-এর পোস্টে এবং Steam-এর গেম পেজে প্রতিক্রিয়া দিন।
-- আপডেটের পর ব্রাউজার এই সাইটগুলোতে অ্যাক্সেসের অনুমতি চাইতে পারে।
-- স্বয়ংক্রিয় চাপ: 👌 ইমোজি এখন ডিফল্টভাবে Like চাপে।
-- TMDB: প্রতিটি লেআউটে প্রতিক্রিয়ার বোতাম আইকনের সারিতে থাকে।
+- পৃষ্ঠা আবার না খুললেও পর্দায় দেখা প্রতিক্রিয়ার সংখ্যা আপডেট হয়।
+- প্যালেটে এখন Emojery-র নিজস্ব আঁকা ইমোজি দেখা যায়।
+- Minds আর সমর্থিত নয়।
 ```
 
 ## Danish (da)
@@ -66,10 +65,9 @@ Kildekode: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Nye websteder: reager på opslag på Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr og wonderful.dev samt på spilsider på Steam.
-- Browseren kan bede dig om at give adgang til disse websteder efter opdateringen.
-- Automatisk tryk: 👌 trykker nu som standard på Like.
-- TMDB: reaktionsknappen sidder i ikonrækken i alle layouts.
+- Antallet af reaktioner på skærmen opdateres, uden at du skal genindlæse siden.
+- Paletten viser nu Emojerys egne emojier.
+- Emojery understøtter ikke længere Minds.
 ```
 
 ## German (de)
@@ -99,10 +97,9 @@ Quellcode: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Neue Websites: Reagiere auf Beiträge bei Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr und wonderful.dev sowie auf Spieleseiten bei Steam.
-- Der Browser fragt nach dem Update möglicherweise nach dem Zugriff auf diese Websites.
-- Automatisches Drücken: 👌 drückt jetzt standardmäßig „Gefällt mir“.
-- TMDB: Der Reaktionsbutton sitzt in jedem Layout in der Symbolreihe.
+- Die sichtbaren Reaktionszahlen aktualisieren sich, ohne dass du die Seite neu laden musst.
+- Die Palette zeigt jetzt Emojis im eigenen Design von Emojery.
+- Emojery unterstützt Minds nicht mehr.
 ```
 
 ## English (en)
@@ -132,10 +129,9 @@ Source code: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- New sites: react on Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr and wonderful.dev posts, and on Steam game pages.
-- The browser may ask you to allow access to these sites after the update.
-- Auto-press: the OK hand emoji now presses Like by default.
-- TMDB: the reaction button sits in the icon row on every title layout.
+- Visible reaction counts now update without a page reload.
+- The palette now uses Emojery’s own emoji artwork.
+- Emojery no longer supports Minds.
 ```
 
 ## Spanish (es)
@@ -165,10 +161,9 @@ Código fuente: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Sitios nuevos: reacciona a publicaciones de Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr y wonderful.dev, y en las páginas de juegos de Steam.
-- Tras la actualización, el navegador puede pedirte permiso para acceder a estos sitios.
-- Pulsación automática: 👌 ahora pulsa Me gusta de forma predeterminada.
-- TMDB: el botón de reacción aparece en la fila de iconos en todos los diseños.
+- Los recuentos de reacciones que ves se actualizan sin recargar la página.
+- Los emojis de la paleta ahora tienen diseños propios de Emojery.
+- Emojery ya no es compatible con Minds.
 ```
 
 ## Estonian (et)
@@ -198,10 +193,9 @@ Lähtekood: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Uued saidid: reageeri Bluesky, Mastodoni (mastodon.social), Mindsi, Truth Sociali, Tumblri ja wonderful.dev-i postitustele ning Steami mängulehtedel.
-- Pärast uuendust võib brauser küsida luba neile saitidele juurdepääsuks.
-- Automaatne vajutamine: 👌 vajutab nüüd vaikimisi meeldimise nuppu.
-- TMDB: reaktsiooninupp on igas paigutuses ikoonide reas.
+- Ekraanil kuvatavad reaktsioonide arvud uuenevad lehte uuesti laadimata.
+- Paletil on nüüd Emojery enda kujundatud emojid.
+- Emojery ei toeta enam Mindsi.
 ```
 
 ## Finnish (fi)
@@ -231,10 +225,9 @@ Lähdekoodi: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Uudet sivustot: reagoi julkaisuihin Blueskyssa, Mastodonissa (mastodon.social), Mindsissa, Truth Socialissa, Tumblrissa ja wonderful.devissä sekä Steamin pelisivuilla.
-- Selain voi päivityksen jälkeen pyytää lupaa käyttää näitä sivustoja.
-- Automaattinen painallus: 👌 painaa nyt oletuksena tykkäystä.
-- TMDB: reaktiopainike on kuvakerivillä kaikissa asetteluissa.
+- Näkyvissä olevat reaktiomäärät päivittyvät ilman sivun uudelleenlatausta.
+- Valikoiman emojit ovat nyt Emojeryn oman malliston mukaisia.
+- Emojery ei enää tue Mindsia.
 ```
 
 ## French (fr)
@@ -264,10 +257,9 @@ Code source : https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Nouveaux sites : réagissez aux publications de Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr et wonderful.dev, et sur les pages de jeux de Steam.
-- Après la mise à jour, le navigateur peut vous demander d’autoriser l’accès à ces sites.
-- Appui automatique : 👌 appuie désormais sur J’aime par défaut.
-- TMDB : le bouton de réaction se trouve dans la rangée d’icônes sur toutes les mises en page.
+- Le nombre de réactions affiché se met à jour sans avoir à recharger la page.
+- La palette utilise désormais les émojis dessinés par Emojery.
+- Emojery ne prend plus en charge Minds.
 ```
 
 ## Hindi (hi)
@@ -297,10 +289,9 @@ Facebook, Instagram, Reddit, YouTube, GitHub और अन्य साइटो
 Changelog:
 
 ```text
-- नई साइटें: Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr और wonderful.dev की पोस्ट पर और Steam के गेम पेजों पर प्रतिक्रिया दें।
-- अपडेट के बाद ब्राउज़र इन साइटों के एक्सेस की अनुमति माँग सकता है।
-- अपने आप दबाना: 👌 अब डिफ़ॉल्ट रूप से Like दबाता है।
-- TMDB: हर लेआउट में प्रतिक्रिया बटन आइकन की पंक्ति में रहता है।
+- स्क्रीन पर दिखने वाली प्रतिक्रियाओं की गिनती अब पेज दोबारा लोड किए बिना अपडेट होती है।
+- पैलेट में अब Emojery के अपने डिज़ाइन वाले इमोजी दिखते हैं।
+- Emojery अब Minds पर काम नहीं करता।
 ```
 
 ## Hungarian (hu)
@@ -330,10 +321,9 @@ Forráskód: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Új webhelyek: reagálj a Bluesky, a Mastodon (mastodon.social), a Minds, a Truth Social, a Tumblr és a wonderful.dev bejegyzéseire, valamint a Steam játékoldalain.
-- A frissítés után a böngésző engedélyt kérhet a webhelyek eléréséhez.
-- Automatikus megnyomás: a 👌 mostantól alapértelmezés szerint a Tetszik gombot nyomja meg.
-- TMDB: a reakciógomb minden elrendezésben az ikonsorban van.
+- A képernyőn látható reakciók száma az oldal újratöltése nélkül frissül.
+- A palettán mostantól az Emojery saját tervezésű emojijai láthatók.
+- Az Emojery már nem támogatja a Minds platformot.
 ```
 
 ## Italian (it)
@@ -363,10 +353,9 @@ Codice sorgente: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Nuovi siti: reagisci ai post di Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr e wonderful.dev e alle pagine dei giochi di Steam.
-- Dopo l'aggiornamento il browser può chiederti di consentire l'accesso a questi siti.
-- Pressione automatica: 👌 ora preme Mi piace per impostazione predefinita.
-- TMDB: il pulsante di reazione si trova nella riga delle icone in ogni layout.
+- Il conteggio delle reazioni visibili si aggiorna senza ricaricare la pagina.
+- La tavolozza ora usa le emoji disegnate da Emojery.
+- Emojery non supporta più Minds.
 ```
 
 ## Japanese (ja)
@@ -396,10 +385,9 @@ Facebook、Instagram、Reddit、YouTube、GitHub などで使えます。対応�
 Changelog:
 
 ```text
-- 対応サイトを追加: Bluesky、Mastodon（mastodon.social）、Minds、Truth Social、Tumblr、wonderful.dev の投稿と、Steam のゲームページでリアクションできます。
-- 更新後、これらのサイトへのアクセス許可をブラウザーが求める場合があります。
-- 自動で押す機能: 👌 は既定で「いいね」を押すようになりました。
-- TMDB: どのレイアウトでもリアクションボタンがアイコンの列に表示されます。
+- ページを再読み込みしなくても、画面に表示されているリアクション数が更新されます。
+- パレットの絵文字が Emojery 独自のデザインになりました。
+- Minds のサポートを終了しました。
 ```
 
 ## Korean (ko)
@@ -429,10 +417,9 @@ Facebook, Instagram, Reddit, YouTube, GitHub 등에서 사용할 수 있습니�
 Changelog:
 
 ```text
-- 새 사이트: Bluesky, Mastodon(mastodon.social), Minds, Truth Social, Tumblr, wonderful.dev 게시물과 Steam 게임 페이지에서 반응을 남길 수 있습니다.
-- 업데이트 후 브라우저가 이 사이트들에 대한 접근 권한을 요청할 수 있습니다.
-- 자동 누르기: 이제 👌가 기본으로 좋아요를 누릅니다.
-- TMDB: 모든 레이아웃에서 반응 버튼이 아이콘 줄에 표시됩니다.
+- 페이지를 새로고침하지 않아도 화면에 보이는 반응 수가 업데이트됩니다.
+- 팔레트에 Emojery가 직접 디자인한 이모지가 표시됩니다.
+- Minds 지원을 종료했습니다.
 ```
 
 ## Lithuanian (lt)
@@ -462,10 +449,9 @@ Privatumo politika: https://emojery.app/privacy
 Changelog:
 
 ```text
-- Naujos svetainės: reaguokite į „Bluesky“, „Mastodon“ (mastodon.social), „Minds“, „Truth Social“, „Tumblr“ ir wonderful.dev įrašus bei „Steam“ žaidimų puslapiuose.
-- Po atnaujinimo naršyklė gali paprašyti leisti pasiekti šias svetaines.
-- Automatinis spaudimas: 👌 dabar pagal numatytuosius nustatymus spaudžia „Patinka“.
-- TMDB: reakcijos mygtukas visuose išdėstymuose yra piktogramų eilutėje.
+- Ekrane matomi reakcijų skaičiai atnaujinami iš naujo neįkeliant puslapio.
+- Paletėje dabar rodomi „Emojery“ sukurti jaustukai.
+- „Emojery“ nebepalaiko „Minds“.
 ```
 
 ## Malay (ms)
@@ -495,10 +481,9 @@ Kod sumber: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Laman baharu: beri reaksi pada hantaran Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr dan wonderful.dev, serta pada halaman permainan Steam.
-- Selepas kemas kini, pelayar mungkin meminta kebenaran untuk mengakses laman ini.
-- Tekan automatik: 👌 kini menekan Suka secara lalai.
-- TMDB: butang reaksi berada dalam baris ikon pada setiap reka letak.
+- Bilangan reaksi pada skrin kini dikemas kini tanpa perlu memuatkan semula halaman.
+- Palet kini menggunakan emoji rekaan Emojery sendiri.
+- Emojery tidak lagi menyokong Minds.
 ```
 
 ## Norwegian Bokmål (nb)
@@ -528,10 +513,9 @@ Kildekode: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Nye nettsteder: reager på innlegg på Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr og wonderful.dev, og på spillsider på Steam.
-- Nettleseren kan be deg om å gi tilgang til disse nettstedene etter oppdateringen.
-- Automatisk trykk: 👌 trykker nå på Liker som standard.
-- TMDB: reaksjonsknappen ligger i ikonraden i alle oppsett.
+- Antall reaksjoner på skjermen oppdateres uten at du trenger å laste inn siden på nytt.
+- Paletten viser nå emojier som Emojery selv har tegnet.
+- Emojery støtter ikke lenger Minds.
 ```
 
 ## Dutch (nl)
@@ -561,10 +545,9 @@ Broncode: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Nieuwe sites: reageer op berichten op Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr en wonderful.dev, en op gamepagina's van Steam.
-- Na de update kan de browser je vragen om toegang tot deze sites toe te staan.
-- Automatisch indrukken: 👌 drukt nu standaard op Vind ik leuk.
-- TMDB: de reactieknop staat in elke lay-out in de rij met pictogrammen.
+- De zichtbare aantallen reacties worden bijgewerkt zonder dat je de pagina opnieuw hoeft te laden.
+- Het palet toont nu emoji die Emojery zelf heeft ontworpen.
+- Emojery ondersteunt Minds niet meer.
 ```
 
 ## Polish (pl)
@@ -594,10 +577,9 @@ Kod źródłowy: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Nowe serwisy: reaguj na wpisy w Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr i wonderful.dev oraz na stronach gier w Steam.
-- Po aktualizacji przeglądarka może poprosić o zgodę na dostęp do tych serwisów.
-- Automatyczne naciskanie: 👌 domyślnie naciska teraz „Lubię to”.
-- TMDB: przycisk reakcji znajduje się w rzędzie ikon w każdym układzie.
+- Widoczne liczniki reakcji aktualizują się bez przeładowywania strony.
+- Paleta zawiera teraz emoji zaprojektowane przez Emojery.
+- Emojery nie obsługuje już serwisu Minds.
 ```
 
 ## Portuguese (Brazil) (pt-BR)
@@ -627,10 +609,9 @@ Código-fonte: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Novos sites: reaja a publicações do Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr e wonderful.dev e em páginas de jogos da Steam.
-- Após a atualização, o navegador pode pedir permissão para acessar esses sites.
-- Pressionamento automático: 👌 agora pressiona Curtir por padrão.
-- TMDB: o botão de reação fica na linha de ícones em todos os layouts.
+- A contagem de reações na tela agora é atualizada sem recarregar a página.
+- A paleta agora usa emojis desenhados pela Emojery.
+- A Emojery deixou de oferecer suporte ao Minds.
 ```
 
 ## Russian (ru)
@@ -660,10 +641,9 @@ Emojery добавляет более 600 эмодзи-реакций рядом
 Changelog:
 
 ```text
-- Новые сайты: реагируйте на посты в Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr и wonderful.dev, а также на страницах игр в Steam.
-- После обновления браузер может попросить разрешить доступ к этим сайтам.
-- Автонажатие: 👌 теперь по умолчанию нажимает «Нравится».
-- TMDB: кнопка реакции стоит в ряду значков при любой раскладке страницы.
+- Видимые счётчики реакций обновляются без перезагрузки страницы.
+- В палитре теперь собственные рисунки эмодзи от Emojery.
+- Emojery больше не поддерживает Minds.
 ```
 
 ## Swedish (sv)
@@ -693,10 +673,9 @@ Källkod: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Nya webbplatser: reagera på inlägg på Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr och wonderful.dev samt på spelsidor på Steam.
-- Webbläsaren kan be dig tillåta åtkomst till de här webbplatserna efter uppdateringen.
-- Automatiskt tryck: 👌 trycker nu på Gilla som standard.
-- TMDB: reaktionsknappen sitter i ikonraden i alla layouter.
+- Antalet reaktioner på skärmen uppdateras utan att du behöver ladda om sidan.
+- Paletten visar nu emojier som Emojery har ritat.
+- Emojery stöder inte längre Minds.
 ```
 
 ## Thai (th)
@@ -726,10 +705,9 @@ Emojery เพิ่มรีแอคชันอีโมจิกว่า 60
 Changelog:
 
 ```text
-- เว็บไซต์ใหม่: แสดงความรู้สึกต่อโพสต์บน Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr และ wonderful.dev รวมถึงหน้าเกมบน Steam
-- หลังอัปเดต เบราว์เซอร์อาจขอสิทธิ์เข้าถึงเว็บไซต์เหล่านี้
-- กดอัตโนมัติ: ตอนนี้ 👌 จะกดถูกใจเป็นค่าเริ่มต้น
-- TMDB: ปุ่มแสดงความรู้สึกอยู่ในแถวไอคอนในทุกเลย์เอาต์
+- จำนวนรีแอ็กชันที่เห็นบนหน้าจอจะอัปเดตโดยไม่ต้องโหลดหน้าเว็บใหม่
+- ตอนนี้แผงอีโมจิใช้ภาพที่ Emojery ออกแบบเอง
+- Emojery ไม่รองรับ Minds อีกต่อไป
 ```
 
 ## Ukrainian (uk)
@@ -759,10 +737,9 @@ Emojery додає понад 600 емодзі-реакцій поруч із к
 Changelog:
 
 ```text
-- Нові сайти: реагуйте на дописи в Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr і wonderful.dev, а також на сторінках ігор у Steam.
-- Після оновлення браузер може попросити дозволити доступ до цих сайтів.
-- Автонатискання: 👌 тепер за замовчуванням натискає «Подобається».
-- TMDB: кнопка реакції стоїть у ряду піктограм за будь-якого макета сторінки.
+- Видимі лічильники реакцій оновлюються без перезавантаження сторінки.
+- У палітрі тепер емодзі, які намалювала команда Emojery.
+- Emojery більше не підтримує Minds.
 ```
 
 ## Vietnamese (vi)
@@ -792,10 +769,9 @@ Mã nguồn: https://github.com/khasky/emojery
 Changelog:
 
 ```text
-- Trang web mới: bày tỏ cảm xúc với bài đăng trên Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr và wonderful.dev, cũng như trên trang trò chơi của Steam.
-- Sau khi cập nhật, trình duyệt có thể yêu cầu bạn cho phép truy cập các trang này.
-- Tự động nhấn: 👌 giờ đây mặc định nhấn Thích.
-- TMDB: nút cảm xúc nằm trong hàng biểu tượng ở mọi bố cục.
+- Số lượt bày tỏ cảm xúc trên màn hình tự cập nhật mà không cần tải lại trang.
+- Bảng biểu tượng cảm xúc giờ dùng hình do Emojery tự thiết kế.
+- Emojery không còn hỗ trợ Minds.
 ```
 
 ## Chinese (Simplified) (zh-CN)
@@ -825,10 +801,9 @@ Emojery 在受支持网站的点赞、Star 和投票按钮旁添加 600 多种�
 Changelog:
 
 ```text
-- 新增网站：可对 Bluesky、Mastodon（mastodon.social）、Minds、Truth Social、Tumblr 和 wonderful.dev 的帖子以及 Steam 游戏页面作出回应。
-- 更新后，浏览器可能会请求您允许访问这些网站。
-- 自动按下：👌 现在默认会按下“赞”。
-- TMDB：在所有布局中，回应按钮都位于图标行内。
+- 屏幕上显示的回应数量会自动更新，无需重新加载页面。
+- 表情面板现已采用 Emojery 自己设计的表情图案。
+- Emojery 不再支持 Minds。
 ```
 
 ## Chinese (Traditional) (zh-TW)
@@ -858,8 +833,7 @@ Emojery 在支援網站的讚、Star 和投票按鈕旁加入 600 多種表情�
 Changelog:
 
 ```text
-- 新增網站：可對 Bluesky、Mastodon（mastodon.social）、Minds、Truth Social、Tumblr 和 wonderful.dev 的貼文以及 Steam 遊戲頁面作出回應。
-- 更新後，瀏覽器可能會要求您允許存取這些網站。
-- 自動按下：👌 現在預設會按下「讚」。
-- TMDB：在所有版面配置中，回應按鈕都位於圖示列內。
+- 畫面上顯示的回應數量會自動更新，不必重新載入頁面。
+- 表情符號面板改用 Emojery 自行設計的圖案。
+- Emojery 不再支援 Minds。
 ```

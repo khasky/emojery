@@ -185,16 +185,14 @@ YOUR RIGHTS
 Delete your account from the extension's Account tab: your reactions are removed from the counts and the data the service holds about you is erased; entries already published stay in the log under your pseudonym. You can object at any time to the use of your data for the public log and anti-abuse; deleting your account is the quickest way. Access, rectification, restriction and portability under GDPR/UK GDPR/CCPA/PIPEDA/PIPA. Contact: hello@emojery.app
 ```
 
-## Release notes (AMO and the Opera changelog, 1.2.0)
+## Release notes (AMO and the Opera changelog, 1.3.0)
 
-Opera takes the same text.
+Draft for the next submission. Opera takes the same text.
 
 ```text
-- New sites: react on Bluesky, Mastodon (mastodon.social), Minds, Truth Social, Tumblr and wonderful.dev posts, and on Steam game pages.
-- The browser may ask you to allow access to these sites after the update.
-- Auto-press: the OK hand emoji now presses Like by default.
-- TMDB: the reaction button sits in the icon row on every title layout.
-- The auto-press editor drags one emoji at a time, and the finished setup checklist closes by itself.
+- Visible reaction counts now update without a page reload.
+- The palette now uses Emojery’s own emoji artwork.
+- Emojery no longer supports Minds.
 ```
 
 ## Notes to reviewer (AMO, 3000 characters)

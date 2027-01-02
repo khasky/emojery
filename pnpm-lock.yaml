@@ -47,8 +47,8 @@ importers:
   .:
     dependencies:
       '@emojery/shared':
-        specifier: github:khasky/emojery-verifier#ca93f4512c4cf358ec49ffe5316dde1f2211a720&path:/packages/shared
-        version: https://codeload.github.com/khasky/emojery-verifier/tar.gz/ca93f4512c4cf358ec49ffe5316dde1f2211a720#path:/packages/shared
+        specifier: github:khasky/emojery-verifier#fc890586f8e02ebf62b90e5f779dd4448a1ad49b&path:/packages/shared
+        version: https://codeload.github.com/khasky/emojery-verifier/tar.gz/fc890586f8e02ebf62b90e5f779dd4448a1ad49b#path:/packages/shared
       emojibase-data:
         specifier: ^18.0.0
         version: 18.0.0(emojibase@17.0.0)
@@ -437,9 +437,9 @@ packages:
     engines: {node: '>= 22.12'}
     hasBin: true
 
-  '@emojery/shared@https://codeload.github.com/khasky/emojery-verifier/tar.gz/ca93f4512c4cf358ec49ffe5316dde1f2211a720#path:/packages/shared':
-    resolution: {gitHosted: true, integrity: sha512-V3K+iQD9axp2aYOQXsZ5zq3m2oewQLP1tMgTqiHfT6g6EFb4E7cjkHtZkbjYzngNZ5mx5mEuwKRGnRNLvUUuIQ==, path: /packages/shared, tarball: https://codeload.github.com/khasky/emojery-verifier/tar.gz/ca93f4512c4cf358ec49ffe5316dde1f2211a720}
-    version: 1.0.0
+  '@emojery/shared@https://codeload.github.com/khasky/emojery-verifier/tar.gz/fc890586f8e02ebf62b90e5f779dd4448a1ad49b#path:/packages/shared':
+    resolution: {gitHosted: true, integrity: sha512-ZChbtYjumuCCbBqa+sDX+0YpT7X7KrCQvu2Ot2UmyKCnRB4l7D0y+jBk4qfv2/mxQ7UZESYGGxSUzN94mT3Xlw==, path: /packages/shared, tarball: https://codeload.github.com/khasky/emojery-verifier/tar.gz/fc890586f8e02ebf62b90e5f779dd4448a1ad49b}
+    version: 1.2.0
     engines: {node: '>=22'}
 
   '@esbuild/aix-ppc64@0.25.12':
@@ -4284,7 +4284,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@emojery/shared@https://codeload.github.com/khasky/emojery-verifier/tar.gz/ca93f4512c4cf358ec49ffe5316dde1f2211a720#path:/packages/shared': {}
+  '@emojery/shared@https://codeload.github.com/khasky/emojery-verifier/tar.gz/fc890586f8e02ebf62b90e5f779dd4448a1ad49b#path:/packages/shared': {}
 
   '@esbuild/aix-ppc64@0.25.12':
     optional: true
